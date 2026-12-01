@@ -1,34 +1,9 @@
 import type { CoCurricularSection } from "@/lib/cocurricular-pages-data";
-import khel1 from "@/assets/vidya-khel-1.jpg";
-import khel2 from "@/assets/vidya-khel-2.jpg";
-import khel3 from "@/assets/vidya-khel-3.jpg";
-import khel4 from "@/assets/vidya-khel-4.jpg";
+import { VIDYA_ASSETS } from "@/lib/vidya-gallery";
 import khelYoga from "@/assets/khel-yoga.jpg";
-import anubhav1 from "@/assets/vidya-anubhav-1.jpg";
-import anubhav2 from "@/assets/vidya-anubhav-2.jpg";
-import anubhav3 from "@/assets/vidya-anubhav-3.jpg";
-import anubhav4 from "@/assets/vidya-anubhav-4.jpg";
-import labImg from "@/assets/learning-laboratory.jpg";
 import olympiadImg from "@/assets/learning-olympiad.jpg";
 import examImg from "@/assets/learning-exam-preparation.jpg";
-import industryImg from "@/assets/learning-industry.jpg";
-import samskruti1 from "@/assets/vidya-samskruti-1.jpg";
-import samskruti2 from "@/assets/vidya-samskruti-2.jpg";
-import samskruti3 from "@/assets/vidya-samskruti-3.jpg";
-import samskruti4 from "@/assets/vidya-samskruti-4.jpg";
-import clubPerfImg from "@/assets/samskruti-club-performance.jpg";
-import krishi1 from "@/assets/vidya-krishi-1.jpg";
-import krishi2 from "@/assets/vidya-krishi-2.jpg";
-import krishi4 from "@/assets/vidya-krishi-4.jpg";
-import progPrimary3 from "@/assets/programme-primary-3.jpg";
-import progHigh1 from "@/assets/programme-high-1.jpg";
-import progHigh3 from "@/assets/programme-high-3.jpg";
-import progSenior1 from "@/assets/programme-senior-1.jpg";
-import progSenior2 from "@/assets/programme-senior-2.jpg";
-import progEarly2 from "@/assets/programme-early-2.jpg";
 import heroCampus from "@/assets/hero-campus-drawn.jpg";
-import heroChoir from "@/assets/hero-choir-drawn.jpg";
-import heroCommunity from "@/assets/hero-community-drawn.jpg";
 
 export type CoCurricularPhoto = {
   src: string;
@@ -59,9 +34,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "On the fields & courts",
     galleryTitle: "Active movement built into the school week",
     photos: [
-      { src: khel1, tag: "Outdoor coaching", caption: "Structured morning drills with dedicated sports coaches" },
-      { src: khelYoga, tag: "Mind & balance", caption: "Yoga, breathwork and flexibility sessions across grades" },
-      { src: khel3, tag: "Team spirit", caption: "Inter-house fixtures, athletics relays and seasonal tournaments" },
+      { src: VIDYA_ASSETS.khelRunningRace, tag: "Track & athletics", caption: "Structured track sprints, relays and conditioning with dedicated coaches" },
+      { src: VIDYA_ASSETS.khelKabbadi, tag: "Traditional sports", caption: "Kabaddi, Kho-Kho and outdoor team games building agility and camaraderie" },
+      { src: VIDYA_ASSETS.khelSkatingRink, tag: "Skating & fitness", caption: "Dedicated skating rink, obstacle courses and equestrian training" },
     ],
     highlights: [
       { label: "Participation", value: "Every child", detail: "Timetabled physical education from Nursery to Grade 12" },
@@ -74,9 +49,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Learning by doing",
     galleryTitle: "Inside our nine experiential discovery zones",
     photos: [
-      { src: anubhav1, tag: "Discovery zone", caption: "Hands-on exploration that turns abstract concepts into experience" },
-      { src: anubhav3, tag: "Inquiry & making", caption: "Collaborative prototypes, model building and problem solving" },
-      { src: industryImg, tag: "Real-world readiness", caption: "Connecting classroom theory to enterprise, speech and design" },
+      { src: VIDYA_ASSETS.labVr, tag: "VR Learning Lab", caption: "Virtual reality expeditions that turn science and geography into living scenes" },
+      { src: VIDYA_ASSETS.labAr, tag: "AR Discovery Zone", caption: "Interactive augmented reality models for visual, hands-on inquiry" },
+      { src: VIDYA_ASSETS.anubhavCreativeStudio, tag: "Maker Studio", caption: "Collaborative prototypes, model building and creative problem solving" },
     ],
     highlights: [
       { label: "Approach", value: "Hands-on first", detail: "Concepts explored through models, zones and live inquiry" },
@@ -89,9 +64,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Practical discovery",
     galleryTitle: "Modern, supervised science, math & technology labs",
     photos: [
-      { src: labImg, tag: "Science practicals", caption: "Individual benchwork in Physics, Chemistry and Biology" },
-      { src: anubhav4, tag: "Tech & robotics", caption: "Robotics, electronics, AI thinking and structured coding" },
-      { src: progHigh1, tag: "Guided inquiry", caption: "Lab manuals, observation logs and mentor-led experiments" },
+      { src: VIDYA_ASSETS.labExperiment, tag: "Science practicals", caption: "Supervised benchwork and colourful experiments in Physics, Chemistry and Biology" },
+      { src: VIDYA_ASSETS.labRobotics, tag: "Robotics & AI Lab", caption: "Hands-on robotics, circuits, coding and autonomous sensors" },
+      { src: VIDYA_ASSETS.labRoboticsWorkshop, tag: "Collaborative STEM", caption: "Team workshops where students build, test and refine working prototypes" },
     ],
     highlights: [
       { label: "Access", value: "Weekly lab hours", detail: "Regular practicals rather than end-of-term demonstrations" },
@@ -105,8 +80,8 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryTitle: "Calm, concept-first Olympiad & MUN mentoring",
     photos: [
       { src: olympiadImg, tag: "Olympiad circles", caption: "Non-routine problem solving in Maths, Science and reasoning" },
-      { src: progHigh3, tag: "Peer discussion", caption: "Small-group analytical workshops and collaborative proofs" },
-      { src: progSenior1, tag: "Global diplomacy", caption: "Research, committee debates and resolution drafting in MUN" },
+      { src: VIDYA_ASSETS.anubhavTeamwork, tag: "Peer inquiry", caption: "Small-group analytical workshops and collaborative proofs" },
+      { src: VIDYA_ASSETS.anubhavPresentation, tag: "MUN & diplomacy", caption: "Research, confident presentations and committee debates" },
     ],
     highlights: [
       { label: "Starting point", value: "From Grade 4", detail: "Gentle curiosity-led puzzles before formal competition tracks" },
@@ -120,8 +95,8 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryTitle: "Steady preparation inside the school timetable",
     photos: [
       { src: examImg, tag: "Focused mentoring", caption: "Concept reviews, mock analysis and individual doubt clearing" },
-      { src: progSenior2, tag: "Senior pathways", caption: "Aligned tracks for NEET, JEE, CUET, SAT and IELTS" },
-      { src: olympiadImg, tag: "Analytics & feedback", caption: "Clear topic-level progress shared regularly with parents" },
+      { src: VIDYA_ASSETS.anubhavCareer, tag: "Career pathways", caption: "Aligned tracks for NEET, JEE, CUET, SAT and university admissions" },
+      { src: VIDYA_ASSETS.labExperiment, tag: "Applied mastery", caption: "Deep practical understanding across Physics, Chemistry and Maths" },
     ],
     highlights: [
       { label: "Pacing", value: "Multi-year climb", detail: "Foundation from Grade 6 evolving into Grade 11–12 mastery" },
@@ -134,9 +109,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Character & creativity",
     galleryTitle: "Clubs, student leadership and expressive arts",
     photos: [
-      { src: clubPerfImg, tag: "Performing arts", caption: "Music, dance, theatre and confident stage presence" },
-      { src: samskruti1, tag: "Clubs & societies", caption: "Student-driven clubs spanning literature, eco-action and craft" },
-      { src: heroCommunity, tag: "Student leadership", caption: "House captains, councils and collaborative team projects" },
+      { src: VIDYA_ASSETS.samDanceStudio, tag: "Performing arts", caption: "Music, classical and contemporary dance, theatre and stage presence" },
+      { src: VIDYA_ASSETS.anubhavLeaders, tag: "Student leadership", caption: "House captains, student councils and collaborative team initiatives" },
+      { src: VIDYA_ASSETS.samArtStudio, tag: "Visual arts & clubs", caption: "Vibrant art studios, eco-action, literature and creative societies" },
     ],
     highlights: [
       { label: "Voice", value: "Student councils", detail: "Houses, prefect roles and real campus responsibility" },
@@ -149,9 +124,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Care & green campus",
     galleryTitle: "A safe, airy, student-first campus in Kengeri",
     photos: [
-      { src: heroCampus, tag: "Campus design", caption: "Sunlit classrooms, ventilated corridors and open green lawns" },
-      { src: krishi1, tag: "Eco-friendly grounds", caption: "Tree-lined gardens and calm outdoor learning spaces" },
-      { src: progEarly2, tag: "Attentive care", caption: "Trained staff, infirmary support and child-safe spaces" },
+      { src: VIDYA_ASSETS.labModernSchool, tag: "Modern classrooms", caption: "Sunlit classrooms, airy corridors and student-friendly spaces" },
+      { src: VIDYA_ASSETS.khelPlayground, tag: "Open green grounds", caption: "Safe outdoor play areas, obstacle courses and shaded lawns" },
+      { src: VIDYA_ASSETS.anubhavFeelings, tag: "Emotional wellbeing", caption: "Counselling, empathy circles and attentive care for every learner" },
     ],
     highlights: [
       { label: "Safety", value: "CCTV & protocols", detail: "Verified campus access, attentive staff and safety drills" },
@@ -164,9 +139,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Shared milestones",
     galleryTitle: "Celebrations, exhibitions and memorable field trips",
     photos: [
-      { src: samskruti2, tag: "Annual showcases", caption: "Stage performances, music ensembles and cultural evenings" },
-      { src: heroChoir, tag: "Assemblies & choir", caption: "Morning choirs, festival assemblies and student anchors" },
-      { src: krishi4, tag: "Exhibitions & trips", caption: "Science expos, harvest fairs and guided educational visits" },
+      { src: VIDYA_ASSETS.samStageRehearsal, tag: "Annual showcases", caption: "Stage rehearsals, music ensembles and cultural performances" },
+      { src: VIDYA_ASSETS.samColorfulRangoli, tag: "Festival traditions", caption: "Vibrant rangoli circles, harvest fairs and cultural celebrations" },
+      { src: VIDYA_ASSETS.samTreeTheater, tag: "Outdoor theatre", caption: "Open-air storytelling, exhibitions and guided field visits" },
     ],
     highlights: [
       { label: "Inclusion", value: "Every child on stage", detail: "Showcases designed for broad participation, not a select few" },
@@ -179,9 +154,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Extended support",
     galleryTitle: "Thoughtful programmes built around busy families",
     photos: [
-      { src: progPrimary3, tag: "After-school care", caption: "Supervised study, reading corners and hobby sessions" },
-      { src: khel2, tag: "Evening coaching", caption: "Extended sports practice and seasonal holiday camps" },
-      { src: krishi2, tag: "Parent partnership", caption: "Workshops, open houses and shared community events" },
+      { src: VIDYA_ASSETS.samStorytime, tag: "After-school reading", caption: "Supervised study corners, multilingual storytime and hobby clubs" },
+      { src: VIDYA_ASSETS.khelSkatingPractice, tag: "Evening coaching", caption: "Extended skating, sports coaching and holiday adventure camps" },
+      { src: VIDYA_ASSETS.anubhavStemPreschool, tag: "Enrichment studios", caption: "Hands-on STEM, music, art and parent partnership workshops" },
     ],
     highlights: [
       { label: "Convenience", value: "One safe campus", detail: "After-school enrichment without extra Bengaluru commute" },
@@ -194,9 +169,9 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
     galleryKicker: "Beyond the classroom",
     galleryTitle: "Life across gardens, grounds, labs and stage",
     photos: [
-      { src: krishi2, tag: "Krishi Vidya", caption: "Campus gardens, organic farming and ecological stewardship" },
-      { src: khel4, tag: "Khel Vidya", caption: "Twenty-four sports and daily physical vitality" },
-      { src: samskruti3, tag: "Samskriti Vidya", caption: "Music, theatre, languages and living heritage" },
+      { src: VIDYA_ASSETS.krishiPlanting, tag: "Krishi Vidya", caption: "Campus gardens, organic farming and ecological stewardship" },
+      { src: VIDYA_ASSETS.khelRunningRace, tag: "Khel Vidya", caption: "Twenty-four sports, skating, athletics and daily vitality" },
+      { src: VIDYA_ASSETS.samMusicCircle, tag: "Samskriti Vidya", caption: "Music, dance, theatre, languages and living heritage" },
     ],
     highlights: [
       { label: "Balance", value: "Four Vidyas", detail: "Soil, field, lab and stage woven into the CBSE week" },
@@ -209,24 +184,39 @@ const SECTION_MEDIA: Record<CoCurricularSection, CoCurricularSectionMedia> = {
 
 const SLUG_PHOTO_OVERRIDES: Partial<Record<string, [CoCurricularPhoto, CoCurricularPhoto, CoCurricularPhoto]>> = {
   "outdoor-sports": [
-    { src: khel1, tag: "Field sports", caption: "Morning athletics, cricket, football and team conditioning" },
-    { src: khel3, tag: "Inter-house play", caption: "Regular fixtures that build sportsmanship and resilience" },
-    { src: khel4, tag: "Coaching", caption: "Dedicated coaches tracking stamina, form and teamwork" },
+    { src: VIDYA_ASSETS.khelKoko, tag: "Kho-Kho & Kabaddi", caption: "High-energy outdoor team sports developing speed and strategy" },
+    { src: VIDYA_ASSETS.khelObstacle, tag: "Agility & endurance", caption: "Outdoor obstacle courses, track sprints and team relays" },
+    { src: VIDYA_ASSETS.khelEquestrian, tag: "Equestrian & field", caption: "Guided riding, athletics and coached outdoor training" },
   ],
   "indoor-wellness-olympic-sports": [
     { src: khelYoga, tag: "Yoga & calm", caption: "Guided posture, breathing and quiet focus routines" },
-    { src: khel2, tag: "Indoor courts", caption: "Precision indoor games, badminton, chess and table tennis" },
-    { src: khel4, tag: "Olympic pathway", caption: "Structured conditioning for archery, martial arts and athletics" },
+    { src: VIDYA_ASSETS.khelSkatingPractice, tag: "Skating & precision", caption: "Rink drills, balance and disciplined Olympic-style training" },
+    { src: VIDYA_ASSETS.khelRunning, tag: "Conditioning", caption: "Stamina, flexibility and mindful movement across grades" },
+  ],
+  "immersive-discovery-zones": [
+    { src: VIDYA_ASSETS.labVr, tag: "VR Lab", caption: "Immersive virtual reality classrooms for space, history and biology" },
+    { src: VIDYA_ASSETS.labAr, tag: "AR Zone", caption: "Interactive augmented reality tables that bring 3D concepts to life" },
+    { src: VIDYA_ASSETS.anubhavCreativeLab, tag: "Discovery Lab", caption: "Tactile, curiosity-led exploration zones for every age group" },
   ],
   "technology-ai-maker-labs": [
-    { src: anubhav4, tag: "Robotics & coding", caption: "Building circuits, sensors and autonomous logic models" },
-    { src: anubhav2, tag: "Maker studio", caption: "Prototyping, 3D design thinking and hands-on engineering" },
-    { src: labImg, tag: "STEM integration", caption: "Connecting code and hardware to real science questions" },
+    { src: VIDYA_ASSETS.labRobotics, tag: "Robotics Lab", caption: "Building circuits, sensors and autonomous logic models" },
+    { src: VIDYA_ASSETS.labRoboticsWorkshop, tag: "Collaborative coding", caption: "Peer-led robotics workshops and structured design challenges" },
+    { src: VIDYA_ASSETS.anubhavInnovators, tag: "Maker studio", caption: "Prototyping, 3D design thinking and hands-on engineering" },
   ],
   "creative-speech-enterprise": [
-    { src: clubPerfImg, tag: "Speech & stage", caption: "Debate circles, elocution and confident stage delivery" },
-    { src: industryImg, tag: "Student enterprise", caption: "Budgeting, teamwork and mini-venture showcases" },
-    { src: samskruti4, tag: "Creative studio", caption: "Storytelling, podcasting and collaborative media projects" },
+    { src: VIDYA_ASSETS.anubhavPresentation, tag: "Speech & debate", caption: "Debate circles, elocution and confident classroom presentations" },
+    { src: VIDYA_ASSETS.anubhavAnimalPres, tag: "Student voice", caption: "Young speakers presenting research and creative stories" },
+    { src: VIDYA_ASSETS.anubhavCareer, tag: "Enterprise & career", caption: "Mini-ventures, budgeting and future-skills workshops" },
+  ],
+  "clubs-arts-expression": [
+    { src: VIDYA_ASSETS.samMusicClass, tag: "Music & vocal", caption: "Indian classical, choral singing and rhythm circles" },
+    { src: VIDYA_ASSETS.samDanceClass, tag: "Dance & theatre", caption: "Expressive choreography, stage rehearsals and outdoor drama" },
+    { src: VIDYA_ASSETS.samArtClassroom, tag: "Art & craft", caption: "Painting, pottery, sketching and creative club showcases" },
+  ],
+  "learning-campus-infrastructure": [
+    { src: heroCampus, tag: "Campus architecture", caption: "Purpose-built campus nestled in green surroundings in Kengeri" },
+    { src: VIDYA_ASSETS.labModernSchool, tag: "Smart classrooms", caption: "Bright, well-ventilated rooms designed for collaborative learning" },
+    { src: VIDYA_ASSETS.khelPlayground, tag: "Play & sports grounds", caption: "Spacious outdoor arenas, skating rink and garden zones" },
   ],
 };
 

@@ -358,7 +358,7 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Horizontal scroller — generous card widths so cards never feel cramped */
+/* Horizontal scroller — generous card widths + touch-safe scroll snap */
 .vk-hs {
   display: grid;
   grid-auto-flow: column;
@@ -366,22 +366,34 @@
   gap: 20px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   padding-bottom: 14px;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vk-hs { scroll-behavior: smooth; }
 }
 .vk-hs.vk-hs-wide {
   grid-auto-columns: minmax(390px, 44%);
   gap: 24px;
 }
+.vk-hs.vk-hs-gallery {
+  grid-auto-columns: minmax(300px, 31%);
+  gap: 20px;
+}
 .vk-hs > * { scroll-snap-align: start; }
 @media (max-width: 1024px) {
   .vk-hs { grid-auto-columns: minmax(300px, 48%); }
   .vk-hs.vk-hs-wide { grid-auto-columns: minmax(330px, 68%); }
+  .vk-hs.vk-hs-gallery { grid-auto-columns: minmax(280px, 46%); }
 }
 @media (max-width: 640px) {
   .vk-hs,
-  .vk-hs.vk-hs-wide { grid-auto-columns: minmax(280px, 88%); gap: 14px; }
+  .vk-hs.vk-hs-wide,
+  .vk-hs.vk-hs-gallery { grid-auto-columns: minmax(265px, 86%); gap: 14px; }
 }
 
 /* =========================================================================
@@ -583,16 +595,39 @@
   overflow: hidden;
 }
 .vk-marquee {
-  display: flex;
+  position: relative;
   overflow: hidden;
   white-space: nowrap;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.vk-marquee::before,
+.vk-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.vk-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.vk-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--gold), transparent);
 }
 .vk-marquee-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  animation: vk-mq 38s linear infinite;
+}
+.vk-marquee-set {
+  flex: 0 0 auto;
   display: inline-flex;
   gap: 36px;
   padding-right: 36px;
-  animation: vk-mq 38s linear infinite;
 }
 .vk-marquee:hover .vk-marquee-track { animation-play-state: paused; }
 .vk-marquee span {
@@ -613,7 +648,8 @@
   opacity: 0.4;
 }
 @keyframes vk-mq {
-  to { transform: translateX(-100%); }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 /* Podium rising bars */
@@ -1139,36 +1175,163 @@
   justify-content: flex-end;
   padding: 24px;
 }
-.vk-hub-panel:hover,
-.vk-hub-panel:focus-visible,
-.vk-hub-panels:not(:hover) .vk-hub-panel.is-first {
-  flex: 2.2;
+@media (hover: hover) and (pointer: fine) {
+  .vk-hub-panel:hover,
+  .vk-hub-panel:focus-visible,
+  .vk-hub-panels:not(:hover) .vk-hub-panel.is-first {
+    flex: 2.2;
+  }
+  .vk-hub-panel .vk-hub-more {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 380ms var(--vk-ease), opacity 280ms;
+  }
+  .vk-hub-panel:hover .vk-hub-more,
+  .vk-hub-panel:focus-visible .vk-hub-more,
+  .vk-hub-panels:not(:hover) .vk-hub-panel.is-first .vk-hub-more {
+    max-height: 180px;
+    opacity: 1;
+  }
 }
-.vk-hub-panel .vk-hub-more {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 380ms var(--vk-ease), opacity 280ms;
-}
-.vk-hub-panel:hover .vk-hub-more,
-.vk-hub-panel:focus-visible .vk-hub-more,
-.vk-hub-panels:not(:hover) .vk-hub-panel.is-first .vk-hub-more {
-  max-height: 180px;
-  opacity: 1;
-}
-@media (max-width: 860px) {
+@media (hover: none), (max-width: 1024px) {
   .vk-hub-panels { flex-direction: column; height: auto; min-height: 0; }
-  .vk-hub-panel { min-height: 196px; flex: none !important; }
+  .vk-hub-panel { min-height: 210px; flex: none !important; }
   .vk-hub-panel .vk-hub-more { max-height: none; opacity: 1; }
 }
 
-/* Respect reduced motion globally for Vidya vector animations */
+/* =========================================================================
+   VIDYA DUAL-ROW OPPOSITE INFINITE PHOTO MARQUEE (PURE VISUAL, AUTO-SCROLL)
+   ========================================================================= */
+.vk-pmq {
+  overflow: hidden;
+  padding: clamp(20px, 3vw, 36px) 0;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+}
+.vk-pmq-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.vk-pmq-row {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+.vk-pmq-row::before,
+.vk-pmq-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.vk-pmq-row::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--background), transparent);
+}
+.vk-pmq-row::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--background), transparent);
+}
+.vk-pmq-track {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+}
+.vk-pmq-track.is-left {
+  animation: vk-pmq-left 36s linear infinite;
+}
+.vk-pmq-track.is-right {
+  animation: vk-pmq-right 40s linear infinite;
+}
+.vk-pmq-set {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+  padding-right: 18px;
+}
+.vk-pmq-card {
+  flex: 0 0 auto;
+  width: 440px;
+  height: 310px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+.vk-pmq-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 500ms var(--vk-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vk-pmq-card:hover img {
+    transform: scale(1.04);
+  }
+  .vk-pmq-row:hover .vk-pmq-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes vk-pmq-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes vk-pmq-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+@media (max-width: 1024px) {
+  .vk-pmq-card {
+    width: 360px;
+    height: 256px;
+  }
+}
+@media (max-width: 640px) {
+  .vk-pmq-rows {
+    gap: 12px;
+  }
+  .vk-pmq-row::before,
+  .vk-pmq-row::after {
+    width: 24px;
+  }
+  .vk-pmq-set {
+    gap: 12px;
+    padding-right: 12px;
+  }
+  .vk-pmq-card {
+    width: 290px;
+    height: 210px;
+    border-radius: 12px;
+  }
+}
+
+/* Respect reduced motion globally for Vidya vector animations (keep marquee gently moving) */
 @media (prefers-reduced-motion: reduce) {
-  .vk-page *,
+  .vk-page *:not(.vk-pmq-track),
   .vk-page *::before,
   .vk-page *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .vk-pmq-track.is-left {
+    animation-duration: 56s;
+  }
+  .vk-pmq-track.is-right {
+    animation-duration: 60s;
   }
   .vk-garden .sprout { transform: scaleY(1) !important; }
   .vk-trackfig .lane,

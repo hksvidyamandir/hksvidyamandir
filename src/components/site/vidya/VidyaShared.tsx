@@ -24,8 +24,10 @@ import {
   Wallet,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { CtaBand } from "@/components/site/blocks";
 import { SITE } from "@/lib/site";
+import type { VidyaGalleryPhoto } from "@/lib/vidya-gallery";
 
 export type VidyaTrackId = "krishi" | "khel" | "anubhav" | "samskriti";
 
@@ -528,6 +530,324 @@ export function VidyaFaqSection({
           </Accordion>
         </div>
       </div>
+    </section>
+  );
+}
+
+const MARQUEE_HALF_COUNT = 6;
+
+function buildMarqueeRows(
+  photos: VidyaGalleryPhoto[],
+): [VidyaGalleryPhoto[], VidyaGalleryPhoto[]] {
+  const n = photos.length;
+  if (n === 0) return [[], []];
+
+  const halfStart = n >= 2 ? Math.floor(n / 2) : 0;
+  const rowOne: VidyaGalleryPhoto[] = [];
+  const rowTwo: VidyaGalleryPhoto[] = [];
+
+  for (let i = 0; i < MARQUEE_HALF_COUNT; i++) {
+    const p1 = photos[i % n];
+    const p2 = photos[(halfStart + i) % n];
+    if (p1) rowOne.push(p1);
+    if (p2) rowTwo.push(p2);
+  }
+  return [rowOne, rowTwo];
+}
+
+export function VidyaPhotoMarquee({
+  name,
+  photos,
+}: {
+  name: string;
+  photos: VidyaGalleryPhoto[];
+}) {
+  const [zoomed, setZoomed] = useState<VidyaGalleryPhoto | null>(null);
+
+  if (photos.length === 0) return null;
+
+  const [rowOneHalf, rowTwoHalf] = buildMarqueeRows(photos);
+
+  return (
+    <section className="vk-pmq" aria-label={`${name} photo gallery`}>
+      <div className="vk-pmq-rows">
+        {/* Row 1 — single locked track gliding left (0 -> -50%) */}
+        <div className="vk-pmq-row">
+          <div className="vk-pmq-track is-left">
+            {[0, 1].map((dup) => (
+              <div key={`r1-set-${dup}`} className="vk-pmq-set" aria-hidden={dup === 1 ? true : undefined}>
+                {rowOneHalf.map((photo, idx) => (
+                  <button
+                    key={`r1-${dup}-${idx}-${photo.src}`}
+                    type="button"
+                    tabIndex={dup === 1 ? -1 : 0}
+                    aria-label={`View ${photo.title} photo`}
+                    onClick={() => setZoomed(photo)}
+                    className="vk-pmq-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  >
+                    <img src={photo.src} alt={dup === 0 ? photo.title : ""} loading="eager" />
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Row 2 — single locked track gliding right (-50% -> 0) */}
+        <div className="vk-pmq-row">
+          <div className="vk-pmq-track is-right">
+            {[0, 1].map((dup) => (
+              <div key={`r2-set-${dup}`} className="vk-pmq-set" aria-hidden={dup === 1 ? true : undefined}>
+                {rowTwoHalf.map((photo, idx) => (
+                  <button
+                    key={`r2-${dup}-${idx}-${photo.src}`}
+                    type="button"
+                    tabIndex={dup === 1 ? -1 : 0}
+                    aria-label={`View ${photo.title} photo`}
+                    onClick={() => setZoomed(photo)}
+                    className="vk-pmq-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  >
+                    <img src={photo.src} alt={dup === 0 ? photo.title : ""} loading="eager" />
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <Dialog open={zoomed !== null} onOpenChange={(open) => { if (!open) setZoomed(null); }}>
+        <DialogContent className="max-w-3xl overflow-hidden rounded-2xl border border-border bg-card p-3 sm:p-4">
+          {zoomed && (
+            <>
+              <DialogTitle className="sr-only">{zoomed.title}</DialogTitle>
+              <DialogDescription className="sr-only">{zoomed.caption}</DialogDescription>
+              <div className="overflow-hidden rounded-xl bg-muted">
+                <img
+                  src={zoomed.src}
+                  alt={zoomed.title}
+                  className="max-h-[75dvh] w-full object-contain"
+                />
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
+}
+
+export function VidyaPhotoGallery({
+  kicker,
+  title,
+  lede,
+  photos,
+  id,
+}: {
+  kicker: string;
+  title: string;
+  lede: string;
+  photos: VidyaGalleryPhoto[];
+  id?: string;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const [zoomed, setZoomed] = useState<number | null>(null);
+
+  const scrollByCard = (dir: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    const step = firstCard ? firstCard.getBoundingClientRect().width + 20 : 340;
+    const nextIdx = (active + dir + photos.length) % photos.length;
+    setActive(nextIdx);
+    if (nextIdx === 0 && dir > 0) {
+      el.scrollTo({ left: 0, behavior: "smooth" });
+    } else if (nextIdx === photos.length - 1 && dir < 0) {
+      el.scrollTo({ left: el.scrollWidth, behavior: "smooth" });
+    } else {
+      el.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+  };
+
+  const jumpTo = (idx: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.children[idx] as HTMLElement | undefined;
+    setActive(idx);
+    if (card) {
+      el.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+    }
+  };
+
+  const handleScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const firstCard = el.firstElementChild as HTMLElement | null;
+    if (!firstCard) return;
+    const step = firstCard.getBoundingClientRect().width + 20;
+    if (step <= 0) return;
+    const idx = Math.max(0, Math.min(photos.length - 1, Math.round(el.scrollLeft / step)));
+    if (idx !== active) setActive(idx);
+  };
+
+  const zoomedPhoto = zoomed !== null ? photos[zoomed] : undefined;
+
+  return (
+    <section
+      id={id}
+      className="vk-band vk-ground-paper border-t border-border"
+      aria-roledescription="carousel"
+      aria-label={title}
+    >
+      <div className="container-site">
+        <div className="vk-head">
+          <div>
+            <p className="vk-kicker">{kicker}</p>
+            <h2>{title}</h2>
+          </div>
+          <p className="vk-lede">{lede}</p>
+        </div>
+
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <p className="font-mono text-xs font-medium text-muted-foreground tabular-nums" role="status" aria-live="polite">
+            {String(active + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")} · Swipe or tap any photo
+          </p>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => scrollByCard(-1)}
+              aria-label={`Previous ${title} photo`}
+              className="grid h-11 w-11 touch-manipulation place-items-center rounded-full border border-border bg-card text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.7} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByCard(1)}
+              aria-label={`Next ${title} photo`}
+              className="grid h-11 w-11 touch-manipulation place-items-center rounded-full border border-border bg-card text-navy transition-colors hover:border-navy hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              <ArrowRight className="h-4 w-4" strokeWidth={1.7} />
+            </button>
+          </div>
+        </div>
+
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          tabIndex={0}
+          role="group"
+          aria-label={`${title} slides`}
+          className="vk-hs vk-hs-gallery"
+        >
+          {photos.map((photo, idx) => (
+            <figure
+              key={photo.src}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${idx + 1} of ${photos.length}: ${photo.title}`}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
+            >
+              <button
+                type="button"
+                onClick={() => setZoomed(idx)}
+                aria-label={`View ${photo.title} full size`}
+                className="relative aspect-[4/3] w-full touch-manipulation overflow-hidden text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+              >
+                <img
+                  src={photo.src}
+                  alt={`${photo.title} — ${photo.caption}`}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 [@media(hover:hover)]:group-hover:scale-105"
+                />
+                <span
+                  className="absolute bottom-3 left-3 rounded-full px-3 py-1 text-xs font-semibold text-white"
+                  style={{ backgroundColor: "var(--vt-deep)" }}
+                >
+                  {photo.tag}
+                </span>
+              </button>
+              <figcaption className="flex flex-1 flex-col gap-1.5 p-5">
+                <h3 className="font-display text-lg font-medium leading-snug text-navy">
+                  {photo.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-foreground/90">{photo.caption}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <nav aria-label={`Choose ${title} photo`} className="mt-4 flex flex-wrap justify-center gap-1.5">
+          {photos.map((photo, idx) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => jumpTo(idx)}
+              aria-label={`Show ${photo.title}`}
+              aria-current={idx === active ? "true" : undefined}
+              className="grid h-7 min-w-7 touch-manipulation place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              <span
+                className={`block h-2 rounded-full transition-all ${
+                  idx === active ? "w-6" : "w-2 bg-border"
+                }`}
+                style={idx === active ? { backgroundColor: "var(--vt)" } : undefined}
+              />
+            </button>
+          ))}
+        </nav>
+      </div>
+
+      <Dialog open={zoomed !== null} onOpenChange={(open) => { if (!open) setZoomed(null); }}>
+        <DialogContent className="max-w-3xl overflow-hidden rounded-2xl border border-border bg-card p-3 sm:p-5">
+          {zoomedPhoto && (
+            <>
+              <div className="overflow-hidden rounded-xl bg-muted">
+                <img
+                  src={zoomedPhoto.src}
+                  alt={`${zoomedPhoto.title} — ${zoomedPhoto.caption}`}
+                  className="max-h-[70dvh] w-full object-contain"
+                />
+              </div>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-3 px-1">
+                <div>
+                  <span
+                    className="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                    style={{ backgroundColor: "var(--vt-soft)", color: "var(--vt-deep)" }}
+                  >
+                    {zoomedPhoto.tag}
+                  </span>
+                  <DialogTitle className="mt-1.5 font-display text-xl font-medium text-navy">
+                    {zoomedPhoto.title}
+                  </DialogTitle>
+                  <DialogDescription className="mt-1 text-sm text-foreground">
+                    {zoomedPhoto.caption}
+                  </DialogDescription>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    onClick={() => setZoomed((z) => (z === null ? 0 : (z - 1 + photos.length) % photos.length))}
+                    className="grid h-10 w-10 touch-manipulation place-items-center rounded-full border border-border bg-background text-navy hover:bg-navy hover:text-white"
+                  >
+                    <ArrowLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    onClick={() => setZoomed((z) => (z === null ? 0 : (z + 1) % photos.length))}
+                    className="grid h-10 w-10 touch-manipulation place-items-center rounded-full border border-border bg-background text-navy hover:bg-navy hover:text-white"
+                  >
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

@@ -1,10 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import krishi2 from "@/assets/vidya-krishi-2.jpg";
-import khel1 from "@/assets/vidya-khel-1.jpg";
-import anubhav4 from "@/assets/vidya-anubhav-4.jpg";
-import samskruti1 from "@/assets/vidya-samskruti-1.jpg";
-import samskruti2 from "@/assets/vidya-samskruti-2.jpg";
+import { VIDYA_ASSETS } from "@/lib/vidya-gallery";
 import { seo } from "@/lib/seo";
 import { COCURRICULAR_PAGES } from "@/lib/cocurricular-pages-data";
 import { CardGrid, CtaBand, PillList, Section, SectionHead, Split } from "@/components/site/blocks";
@@ -28,7 +24,7 @@ const TRACK_PANELS = [
     label: "Farming, horticulture & ecology",
     name: "Krishi Vidya",
     to: "/krishi-vidya" as const,
-    image: krishi2,
+    image: VIDYA_ASSETS.krishiPlanting,
     text: "Organic farming, horticulture, composting and environmental science in our campus gardens.",
   },
   {
@@ -37,7 +33,7 @@ const TRACK_PANELS = [
     label: "Sports, fitness & wellbeing",
     name: "Khel Vidya",
     to: "/khel-vidya" as const,
-    image: khel1,
+    image: VIDYA_ASSETS.khelRunningRace,
     text: "Twenty-four sports and disciplines with trained coaches, plus yoga, meditation and Sports Day.",
   },
   {
@@ -46,7 +42,7 @@ const TRACK_PANELS = [
     label: "Experiential learning & labs",
     name: "Anubhav Vidya",
     to: "/anubhav-vidya" as const,
-    image: anubhav4,
+    image: VIDYA_ASSETS.labVr,
     text: "Nine experiential zones and thirteen labs: VR, AR, astronomy, robotics, business and debate.",
   },
   {
@@ -55,7 +51,7 @@ const TRACK_PANELS = [
     label: "Culture, arts & heritage",
     name: "Samskriti Vidya",
     to: "/samskriti-vidya" as const,
-    image: samskruti2,
+    image: VIDYA_ASSETS.samDanceStudio,
     text: "Music, dance, theatre, art, three languages, the festival year and Karnataka's heritage.",
   },
 ] as const;
@@ -173,7 +169,7 @@ function Life() {
       </Section>
 
       <Section tone="cream">
-        <Split image={samskruti1} alt="Students taking part in club activities">
+        <Split image={VIDYA_ASSETS.samArtStudio} alt="Students taking part in club activities">
           <SectionHead eyebrow="Clubs & societies" title="Find your passion" />
           <PillList
             items={[
