@@ -350,7 +350,7 @@
   }
 }
 
-/* High School Ten Bagless Days 3D Flip Cards */
+/* High School Ten Bagless Days 3D Flip Cards — touch-safe toggle */
 .ac-flip {
   perspective: 1000px;
   height: 210px;
@@ -362,10 +362,13 @@
   transform-style: preserve-3d;
   transition: transform 0.7s var(--vk-ease);
 }
-.ac-flip:hover .ac-flip-inner,
-.ac-flip:focus-within .ac-flip-inner,
 .ac-flip.is-flipped .ac-flip-inner {
   transform: rotateY(180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ac-flip:hover .ac-flip-inner {
+    transform: rotateY(180deg);
+  }
 }
 .ac-flip-front,
 .ac-flip-back {

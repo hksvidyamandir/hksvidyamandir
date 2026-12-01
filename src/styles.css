@@ -1146,7 +1146,8 @@
 /* Students speak carousel */
 .stu-section::before { background: linear-gradient(180deg, color-mix(in oklab, var(--navy) 8%, var(--background)), color-mix(in oklab, var(--background) 92%, transparent)); }
 .stu-wrap { position: relative; margin-top: 40px; }
-.stu-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 56px) / 3); gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 4px 28px; scrollbar-width: none; }
+.stu-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 56px) / 3); gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; overscroll-behavior-x: contain; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; padding: 10px 4px 28px; scrollbar-width: none; }
+@media (prefers-reduced-motion: no-preference) { .stu-track { scroll-behavior: smooth; } }
 .stu-track.stu-track-two { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 480px)); justify-content: center; overflow-x: visible; }
 .stu-track::-webkit-scrollbar { display: none; }
 .stu-card { scroll-snap-align: start; }
@@ -1874,25 +1875,33 @@ main {
   }
   .curr-card {
     flex: none !important;
-    min-height: 88px !important;
+    min-height: 84px !important;
     border-radius: 14px !important;
   }
   .curr-card.is-active {
-    min-height: 300px !important;
+    height: auto !important;
+    min-height: 340px !important;
+  }
+  .curr-card.is-active .curr-body {
+    position: relative !important;
+    inset: auto !important;
+    padding: 56px 22px 26px !important;
+    justify-content: flex-end !important;
   }
   .curr-card:not(.is-active) h3 {
     writing-mode: horizontal-tb !important;
     rotate: 0deg !important;
     font-size: 18px !important;
-    margin: 0 !important;
+    margin: 0 0 0 42px !important;
+    min-height: 0 !important;
   }
   .curr-nav {
     display: none !important;
   }
 
-  /* Experience stories carousel: give cards room on narrow screens */
+  /* Experience stories carousel: full card width + clean bottom arrow bar */
   .experience-carousel {
-    padding: 12px 36px 0 !important;
+    padding: 12px 0 60px !important;
   }
   .experience-quote {
     min-height: 220px !important;
@@ -1940,5 +1949,31 @@ main {
     height: 48px !important;
     font-size: 12px !important;
     gap: 6px !important;
+  }
+}
+
+/* Tablet & mobile drawer + touch-device hover fallbacks */
+@media (max-width: 1023px) {
+  body[data-mobile-menu="open"] .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+  }
+  body[data-mobile-menu="open"] footer > .fixed {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@media (hover: none) {
+  .win-label svg {
+    opacity: 1;
+    transform: none;
+  }
+  .fam-card:hover,
+  .loc-card:hover,
+  .beyond-topic:hover,
+  .win-tile:hover {
+    transform: none;
   }
 }

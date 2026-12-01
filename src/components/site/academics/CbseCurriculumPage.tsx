@@ -312,7 +312,11 @@ export function CbseCurriculumPage() {
   }, []);
 
   const scrollStages = (dir: number) => {
-    stagesRef.current?.scrollBy({ left: dir * 380, behavior: "smooth" });
+    const el = stagesRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = first ? first.getBoundingClientRect().width + 20 : 380;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (

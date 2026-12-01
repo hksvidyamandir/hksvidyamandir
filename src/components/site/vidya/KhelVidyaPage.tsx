@@ -8,12 +8,15 @@ import {
   DoodleUnderline,
   MotionToggleButton,
 } from "@/components/site/EducationDoodles";
+import { KHEL_GALLERY } from "@/lib/vidya-gallery";
 import {
   useInViewOnce,
   VidyaEssentials,
   VidyaFaqSection,
   VidyaGlance,
   VidyaGradeFinder,
+  VidyaPhotoGallery,
+  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -342,7 +345,11 @@ export function KhelVidyaPage() {
   const filteredSports = filter === "all" ? SPORTS : SPORTS.filter((s) => s.cat === filter);
 
   const scrollWeek = (dir: number) => {
-    weekRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
+    const el = weekRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = first ? first.getBoundingClientRect().width + 18 : 320;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
@@ -426,18 +433,22 @@ export function KhelVidyaPage() {
 
       <VidyaGlance name="Khel Vidya" items={GLANCE} />
 
+      <VidyaPhotoMarquee name="Khel Vidya" photos={KHEL_GALLERY} />
+
       {/* 2. SPORTS MARQUEE TICKER */}
       <div className="vk-ticker" aria-hidden="true">
         <div className="vk-marquee">
           <div className="vk-marquee-track">
-            {SPORTS.map((s) => (
-              <span key={`m1-${s.name}`}>{s.name}</span>
-            ))}
-          </div>
-          <div className="vk-marquee-track">
-            {SPORTS.map((s) => (
-              <span key={`m2-${s.name}`}>{s.name}</span>
-            ))}
+            <div className="vk-marquee-set">
+              {SPORTS.map((s) => (
+                <span key={`m1-${s.name}`}>{s.name}</span>
+              ))}
+            </div>
+            <div className="vk-marquee-set">
+              {SPORTS.map((s) => (
+                <span key={`m2-${s.name}`}>{s.name}</span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -899,6 +910,14 @@ export function KhelVidyaPage() {
           </div>
         </div>
       </section>
+
+      <VidyaPhotoGallery
+        id="khel-gallery"
+        kicker="On the grounds, rink & track"
+        title="Sports, skating, traditional games & outdoor adventures"
+        lede="Sprint finishes, Kabaddi, Kho-Kho, skating rink drills, obstacle circuits and equestrian confidence across the Khel Vidya week."
+        photos={KHEL_GALLERY}
+      />
 
       <VidyaEssentials
         kit={[

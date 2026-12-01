@@ -15,12 +15,15 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
+import { ANUBHAV_GALLERY } from "@/lib/vidya-gallery";
 import {
   useInViewOnce,
   VidyaEssentials,
   VidyaFaqSection,
   VidyaGlance,
   VidyaGradeFinder,
+  VidyaPhotoGallery,
+  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -494,7 +497,11 @@ export function AnubhavVidyaPage() {
   const breakEven = price > 0 ? Math.ceil(totalCost / price) : 0;
 
   const scrollLabs = (dir: number) => {
-    labsRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
+    const el = labsRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = first ? first.getBoundingClientRect().width + 18 : 320;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
@@ -583,6 +590,8 @@ export function AnubhavVidyaPage() {
       </section>
 
       <VidyaGlance name="Anubhav Vidya" items={GLANCE} />
+
+      <VidyaPhotoMarquee name="Anubhav Vidya" photos={ANUBHAV_GALLERY} />
 
       {/* 1B. ANIMATED 9-ZONE CONSTELLATION & RINGED PLANET SHOWCASE (MOVED BELOW HERO) */}
       <section className="vk-band vk-ground-paper border-b border-border">
@@ -1200,6 +1209,14 @@ export function AnubhavVidyaPage() {
           </p>
         </div>
       </section>
+
+      <VidyaPhotoGallery
+        id="anubhav-gallery"
+        kicker="Inside our discovery zones & labs"
+        title="VR, AR, robotics, science labs & creative studios"
+        lede="Hands-on experiments, robotics workshops, virtual reality explorations, confident presentations and collaborative teamwork."
+        photos={ANUBHAV_GALLERY}
+      />
 
       <VidyaEssentials
         kit={[

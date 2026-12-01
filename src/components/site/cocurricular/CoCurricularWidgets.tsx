@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { RotateCcw, Play, Shuffle } from "lucide-react";
+import { ArrowLeft, ArrowRight, RotateCcw, Play, Shuffle } from "lucide-react";
 import type { CoCurricularWidgetConfig } from "@/lib/cocurricular-pages-data";
 import { Button } from "@/components/ui/button";
 
@@ -962,15 +962,45 @@ function RouteWidget({ config }: { config: CoCurricularWidgetConfig }) {
   );
 }
 
-/* 13. MONTHS SCROLLER (WIDE CARDS) */
+/* 13. MONTHS SCROLLER (WIDE CARDS + TOUCH-SAFE CONTROLS) */
 function MonthsWidget({ config }: { config: CoCurricularWidgetConfig }) {
   const items = (config.items as [string, string, string][]) ?? [];
   const hot = config.hot as number | undefined;
   const note = config.note as string | undefined;
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const slide = (dir: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const card = el.firstElementChild as HTMLElement | null;
+    const step = card ? card.getBoundingClientRect().width + 18 : 300;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
 
   return (
     <div>
-      <div className="cc-months">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <span className="text-xs font-medium text-muted-foreground">Swipe or use arrows to browse</span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => slide(-1)}
+            aria-label="Scroll earlier items"
+            className="grid h-10 w-10 touch-manipulation place-items-center rounded-full border border-border bg-card text-navy transition-colors hover:bg-navy hover:text-white"
+          >
+            <ArrowLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => slide(1)}
+            aria-label="Scroll next items"
+            className="grid h-10 w-10 touch-manipulation place-items-center rounded-full border border-border bg-card text-navy transition-colors hover:bg-navy hover:text-white"
+          >
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+      <div ref={trackRef} tabIndex={0} role="region" aria-label="Scrollable calendar" className="cc-months">
         {items.map(([kicker, title, desc], i) => {
           const isHot = hot === i;
           return (

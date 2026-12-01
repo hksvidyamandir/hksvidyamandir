@@ -7,12 +7,15 @@ import {
   DoodleUnderline,
   MotionToggleButton,
 } from "@/components/site/EducationDoodles";
+import { KRISHI_GALLERY } from "@/lib/vidya-gallery";
 import {
   useInViewOnce,
   VidyaEssentials,
   VidyaFaqSection,
   VidyaGlance,
   VidyaGradeFinder,
+  VidyaPhotoGallery,
+  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -389,6 +392,8 @@ export function KrishiVidyaPage() {
       </section>
 
       <VidyaGlance name="Krishi Vidya" items={GLANCE} />
+
+      <VidyaPhotoMarquee name="Krishi Vidya" photos={KRISHI_GALLERY} />
 
       {/* 1B. ANIMATED GARDEN VECTOR SHOWCASE (MOVED BELOW HERO) */}
       <section className="vk-band vk-ground-paper border-b border-border">
@@ -1086,6 +1091,14 @@ export function KrishiVidyaPage() {
           </figure>
         </div>
       </section>
+
+      <VidyaPhotoGallery
+        id="krishi-gallery"
+        kicker="Inside the Krishi garden"
+        title="From soil preparation to harvest baskets"
+        lede="A closer look at children sowing, watering, observing pollinators, composting and harvesting seasonal crops across our campus beds."
+        photos={KRISHI_GALLERY}
+      />
 
       <VidyaEssentials
         kit={[

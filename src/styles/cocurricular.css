@@ -253,7 +253,7 @@
   to { stroke-dashoffset: 0; }
 }
 
-/* 3D Flip cards */
+/* 3D Flip cards — touch-safe toggle (hover only on fine pointer mice) */
 .cc-flip {
   perspective: 1000px;
   height: 224px;
@@ -265,10 +265,13 @@
   transform-style: preserve-3d;
   transition: transform 0.72s var(--vk-ease);
 }
-.cc-flip:hover .cc-flip-in,
-.cc-flip:focus-within .cc-flip-in,
 .cc-flip.is-on .cc-flip-in {
   transform: rotateY(180deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .cc-flip:hover .cc-flip-in {
+    transform: rotateY(180deg);
+  }
 }
 .cc-flip-f,
 .cc-flip-b {
@@ -390,9 +393,15 @@
   gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   padding-bottom: 12px;
   scrollbar-width: thin;
   -webkit-overflow-scrolling: touch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cc-months { scroll-behavior: smooth; }
 }
 .cc-months > * {
   scroll-snap-align: start;

@@ -8,12 +8,15 @@ import {
   DoodleUnderline,
   MotionToggleButton,
 } from "@/components/site/EducationDoodles";
+import { SAMSKRITI_GALLERY } from "@/lib/vidya-gallery";
 import {
   useInViewOnce,
   VidyaEssentials,
   VidyaFaqSection,
   VidyaGlance,
   VidyaGradeFinder,
+  VidyaPhotoGallery,
+  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -277,7 +280,11 @@ export function SamskritiVidyaPage() {
   };
 
   const scrollMonths = (dir: number) => {
-    monthsRef.current?.scrollBy({ left: dir * 300, behavior: "smooth" });
+    const el = monthsRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = first ? first.getBoundingClientRect().width + 18 : 300;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   };
 
   return (
@@ -376,6 +383,8 @@ export function SamskritiVidyaPage() {
       </section>
 
       <VidyaGlance name="Samskriti Vidya" items={GLANCE} />
+
+      <VidyaPhotoMarquee name="Samskriti Vidya" photos={SAMSKRITI_GALLERY} />
 
       {/* 2. MORPHING THREE-LANGUAGE WELCOME BANNER */}
       <section className="vk-welcome" aria-label="Welcome in three languages">
@@ -967,6 +976,14 @@ export function SamskritiVidyaPage() {
           </div>
         </div>
       </section>
+
+      <VidyaPhotoGallery
+        id="samskriti-gallery"
+        kicker="Music, dance, theatre & heritage"
+        title="Creative expression across studios, stage and festivals"
+        lede="Indian music circles, classical dance studios, outdoor tree theatre, art rooms, multilingual storytime and festive rangoli."
+        photos={SAMSKRITI_GALLERY}
+      />
 
       <VidyaEssentials
         kit={[

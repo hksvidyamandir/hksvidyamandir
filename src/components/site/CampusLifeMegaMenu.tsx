@@ -1,14 +1,20 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { CAMPUS_LIFE_MEGA_MENU } from "@/lib/campus-life-menu";
 
 export function CampusLifeMegaMenu({ onNavigate }: { onNavigate?: () => void }) {
   const [activeId, setActiveId] = useState(CAMPUS_LIFE_MEGA_MENU[0]?.id ?? "experiential-learning");
+  const lastTouch = useRef(0);
   const active = CAMPUS_LIFE_MEGA_MENU.find((c) => c.id === activeId) ?? CAMPUS_LIFE_MEGA_MENU[0]!;
 
   return (
-    <div className="rounded-2xl border border-border bg-muted p-4 shadow-soft lg:p-5">
+    <div
+      onTouchStart={() => {
+        lastTouch.current = Date.now();
+      }}
+      className="rounded-2xl border border-border bg-muted p-4 shadow-soft lg:p-5"
+    >
       <div className="flex items-stretch gap-4 lg:gap-5">
         {/* Left category rail */}
         <div className="flex w-64 shrink-0 flex-col justify-between gap-3">
@@ -21,7 +27,10 @@ export function CampusLifeMegaMenu({ onNavigate }: { onNavigate?: () => void }) 
                   to={cat.to}
                   role="tab"
                   aria-selected={isActive}
-                  onMouseEnter={() => setActiveId(cat.id)}
+                  onMouseEnter={() => {
+                    if (Date.now() - lastTouch.current < 700) return;
+                    setActiveId(cat.id);
+                  }}
                   onFocus={() => setActiveId(cat.id)}
                   onClick={() => {
                     setActiveId(cat.id);
