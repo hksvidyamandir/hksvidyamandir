@@ -22,25 +22,31 @@ export function PageHero({
   showForm?: boolean;
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-border bg-ink">
+    <section className="relative isolate overflow-hidden border-b border-border bg-ink pt-8 pb-12 md:pt-12 md:pb-16">
       <img src={image} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-      <div className="absolute inset-0 -z-10 bg-ink/80" aria-hidden="true" />
-      <div className="container-site py-12 text-navy-foreground sm:py-16 md:py-20">
-        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-navy-foreground/80">
-          <Link to="/" className="transition-colors hover:text-card">
+      <div className="absolute inset-0 -z-10 bg-ink/82" aria-hidden="true" />
+      <div className="container-site text-white">
+        <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/80">
+          <Link to="/" className="transition-colors hover:text-white">
             Home
-          </Link>{" "}
-          <span className="mx-1.5" aria-hidden="true">/</span>
-          <span className="font-medium text-card">{crumb}</span>
+          </Link>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#ffd27a]">{crumb}</span>
         </nav>
 
         <div className={showForm ? "grid items-center gap-8 lg:grid-cols-12 lg:gap-12" : ""}>
           <div className={showForm ? "lg:col-span-7" : ""}>
-            <p className="text-sm font-semibold text-gold">{eyebrow}</p>
-            <h1 className="mt-3 max-w-2xl font-display text-3xl font-medium leading-[1.08] tracking-[-0.015em] text-card sm:text-4xl md:text-5xl">
+            <p className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-[#ffd27a]">
+              <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-[#ffd27a]">
+                {crumb}
+              </span>
+              <span>{eyebrow}</span>
+            </p>
+            <h1 className="mt-4 max-w-2xl font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
               {title}
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-navy-foreground/90 md:text-lg">
+            <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
               {intro}
             </p>
           </div>

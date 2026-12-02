@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
+import { DoodleUnderline } from "@/components/site/EducationDoodles";
 import { ANUBHAV_GALLERY } from "@/lib/vidya-gallery";
 import {
   useInViewOnce,
@@ -23,7 +24,6 @@ import {
   VidyaGlance,
   VidyaGradeFinder,
   VidyaPhotoGallery,
-  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -525,12 +525,16 @@ export function AnubhavVidyaPage() {
 
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-sm font-semibold text-[#ffd27a]">
-                Experiential learning &amp; 13 laboratories
+              <p className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-[#ffd27a]">
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-[#ffd27a]">
+                  Anubhav Vidya
+                </span>
+                <span>Experiential learning &amp; 13 laboratories</span>
               </p>
-              <h1 className="mt-3 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
+              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 Learning you can step inside
               </h1>
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                 Nine experiential zones — VR, AR, astronomy, robotics, AI &amp; entrepreneurship —
                 plus thirteen dedicated laboratories.
@@ -590,8 +594,6 @@ export function AnubhavVidyaPage() {
       </section>
 
       <VidyaGlance name="Anubhav Vidya" items={GLANCE} />
-
-      <VidyaPhotoMarquee name="Anubhav Vidya" photos={ANUBHAV_GALLERY} />
 
       {/* 1B. ANIMATED 9-ZONE CONSTELLATION & RINGED PLANET SHOWCASE (MOVED BELOW HERO) */}
       <section className="vk-band vk-ground-paper border-b border-border">

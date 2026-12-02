@@ -15,6 +15,7 @@ import {
 import { img } from "@/assets/site";
 import { programmePhotos } from "@/lib/programme-photos";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
+import { DoodleUnderline } from "@/components/site/EducationDoodles";
 import {
   VidyaEssentials,
   VidyaFaqSection,
@@ -319,6 +320,7 @@ export function EarlyYearsPage() {
               <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 Small discoveries. A strong beginning.
               </h1>
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                 Play-based, ECCE-aligned learning with Montessori materials and zero exam stress.
               </p>

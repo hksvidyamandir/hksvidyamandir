@@ -5,6 +5,7 @@ import { seo } from "@/lib/seo";
 import { COCURRICULAR_PAGES } from "@/lib/cocurricular-pages-data";
 import { CardGrid, CtaBand, PillList, Section, SectionHead, Split } from "@/components/site/blocks";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
+import { DoodleUnderline } from "@/components/site/EducationDoodles";
 import { CoCurricularWidget } from "@/components/site/cocurricular/CoCurricularWidgets";
 
 export const Route = createFileRoute("/campus-life")({
@@ -60,21 +61,27 @@ function Life() {
   return (
     <div className="vk-page bg-background text-foreground">
       {/* Unified Co-Curricular Hero + Full CRO Form on same ground */}
-      <section className="border-b border-border bg-background pt-10 pb-14 md:pt-14 md:pb-20">
+      <section className="ac-hero pt-8 pb-12 md:pt-12 md:pb-16">
         <div className="container-site">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-muted-foreground">
-            <Link to="/" className="transition-colors hover:text-navy">Home</Link>
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/80">
+            <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-navy">Co-Curricular</span>
+            <span className="font-medium text-[#ffd27a]">Co-Curricular</span>
           </nav>
 
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-sm font-semibold text-cta">Four Vidyas · Nursery to Grade 12</p>
-              <h1 className="mt-3 max-w-[14ch] font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-navy md:text-6xl">
+              <p className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-[#ffd27a]">
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-[#ffd27a]">
+                  Four Vidyas
+                </span>
+                <span>Nursery to Grade 12</span>
+              </p>
+              <h1 className="mt-4 max-w-[14ch] font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 Four ways to grow beyond the classroom
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground">
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                 Every child learns through four timetabled pillars: the soil, the field, the lab and
                 the stage.
               </p>

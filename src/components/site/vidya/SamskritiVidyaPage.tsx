@@ -16,7 +16,6 @@ import {
   VidyaGlance,
   VidyaGradeFinder,
   VidyaPhotoGallery,
-  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -318,12 +317,16 @@ export function SamskritiVidyaPage() {
 
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-sm font-semibold text-[#ffd27a]">
-                Culture, arts &amp; heritage
+              <p className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-[#ffd27a]">
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-[#ffd27a]">
+                  Samskriti Vidya
+                </span>
+                <span>Culture, arts &amp; heritage</span>
               </p>
-              <h1 className="mt-3 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
+              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 Roots that give children wings
               </h1>
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/92 md:text-lg">
                 Music, dance, theatre, visual art, three languages and year-round festivals — with a
                 stage for every child.
@@ -383,8 +386,6 @@ export function SamskritiVidyaPage() {
       </section>
 
       <VidyaGlance name="Samskriti Vidya" items={GLANCE} />
-
-      <VidyaPhotoMarquee name="Samskriti Vidya" photos={SAMSKRITI_GALLERY} />
 
       {/* 2. MORPHING THREE-LANGUAGE WELCOME BANNER */}
       <section className="vk-welcome" aria-label="Welcome in three languages">

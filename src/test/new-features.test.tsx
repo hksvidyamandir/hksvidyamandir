@@ -26,10 +26,10 @@ describe("Homepage EventsCommunity tabs", () => {
     render(<EventsCommunity />);
 
     // Event Day tabs (default folder 0)
-    expect(screen.getByRole("tab", { name: "Union Day – Annual Day" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Annual Day" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Cultural" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Sports" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Awards & Competitions" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Awards" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Fairs & Trips" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Fairs & Trips" }));
@@ -42,8 +42,8 @@ describe("Homepage EventsCommunity tabs", () => {
     expect(screen.getByRole("tab", { name: "Gandhi Jayanti" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Independence Day" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Republic Day" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Kannada Rajyotsava" })).toBeInTheDocument();
-    expect(screen.getByRole("tab", { name: "Festivals & Holidays" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Rajyotsava" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Festivals" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Children's Day" }));
     expect(screen.getByText(/14 November/i)).toBeInTheDocument();

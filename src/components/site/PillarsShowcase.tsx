@@ -2,12 +2,13 @@ import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { img } from "@/assets/site";
 import { VIDYA_ASSETS } from "@/lib/vidya-gallery";
+import pillarKnowLearner from "@/assets/generated/pillar-know-learner.jpg";
+import pillarBuildFoundations from "@/assets/generated/pillar-build-foundations.jpg";
 
 const pillars = [
-  { title: "Know the Learner", image: img.infra2, alt: "HKS Vidyamandir campus", text: "Understand each child's starting point, interests, strengths and support needs.", to: "/about" as const },
-  { title: "Build the Foundations", image: img.high, alt: "Students learning in an HKS classroom", text: "Make concepts clear through teaching, modelling, practice, reading, numeracy and feedback.", to: "/academics" as const },
+  { title: "Know the Learner", image: pillarKnowLearner, alt: "Teacher listening closely to a young HKS learner at their desk", text: "Understand each child's starting point, interests, strengths and support needs.", to: "/about" as const },
+  { title: "Build the Foundations", image: pillarBuildFoundations, alt: "Students building numeracy and literacy foundations in an HKS classroom", text: "Make concepts clear through teaching, modelling, practice, reading, numeracy and feedback.", to: "/academics" as const },
   { title: "Explore Ideas", image: VIDYA_ASSETS.krishiPlanting, alt: "Students planting and exploring in the campus garden", text: "Ask questions, investigate, discuss and connect ideas through age-appropriate inquiry.", to: "/experiential-learning" as const },
   { title: "Apply and Express", image: VIDYA_ASSETS.samStageRehearsal, alt: "HKS students in a stage performance", text: "Use learning through projects, demonstrations, presentations, performance and problem-solving.", to: "/campus-life" as const },
   { title: "Reflect and Grow", image: VIDYA_ASSETS.anubhavFeelings, alt: "HKS students reflecting together in class", text: "Recognise progress, use feedback, set next steps and seek support when needed.", to: "/about" as const },

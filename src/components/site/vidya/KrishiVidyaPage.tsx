@@ -15,7 +15,6 @@ import {
   VidyaGlance,
   VidyaGradeFinder,
   VidyaPhotoGallery,
-  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -315,39 +314,46 @@ export function KrishiVidyaPage() {
   return (
     <div className="vk-page" data-track="krishi">
       {/* 1. UNIFIED HERO + FULL CRO ENQUIRY FORM (SAME BACKGROUND) */}
-      <section className="border-b border-border bg-background pt-8 pb-12 md:pt-12 md:pb-16">
-        <div className="container-site">
-          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-            <Link to="/" className="transition-colors hover:text-navy">Home</Link>
+      <section
+        className="relative overflow-hidden border-b border-border pt-8 pb-12 text-white md:pt-12 md:pb-16"
+        style={{ background: "linear-gradient(135deg, #133622 0%, #1d4d2e 55%, #235e38 100%)" }}
+      >
+        <div className="container-site relative z-10">
+          <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/80">
+            <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/campus-life" className="transition-colors hover:text-navy">Co-Curricular</Link>
+            <Link to="/campus-life" className="transition-colors hover:text-white">Co-Curricular</Link>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-navy">Krishi Vidya</span>
+            <span className="font-medium text-[#ffd27a]">Krishi Vidya</span>
           </nav>
 
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-sm font-semibold text-[#1d4d2e]">
-                Farming, horticulture &amp; ecological care
+              <p className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-[#ffd27a]">
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-[#ffd27a]">
+                  Krishi Vidya
+                </span>
+                <span>Farming, horticulture &amp; ecological care</span>
               </p>
-              <h1 className="mt-3 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-navy sm:text-5xl md:text-6xl">
+              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 Nature becomes the classroom
               </h1>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-foreground md:text-lg">
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                 Weekly organic farming, horticulture, composting and environmental science — built
                 into the timetable from Nursery to Grade 12.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-5">
                 <a
                   href="#seasons"
-                  className="inline-flex items-center gap-2 rounded-lg border border-[#2f7d4a]/30 bg-[#e6f1e6] px-5 py-2.5 text-sm font-semibold text-[#1d4d2e] transition-colors hover:bg-[#2f7d4a] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20"
                 >
                   See what&apos;s growing now
                   <ArrowDown className="h-4 w-4" strokeWidth={1.6} />
                 </a>
                 <Link
                   to="/application-form"
-                  className="inline-flex items-center gap-2 border-b-2 border-[#2f7d4a] pb-1 text-sm font-semibold text-navy transition-colors hover:text-[#2f7d4a]"
+                  className="inline-flex items-center gap-2 border-b-2 border-[#ffd27a] pb-1 text-sm font-medium text-white transition-colors hover:text-[#ffd27a]"
                 >
                   Online Application Form
                   <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
@@ -366,7 +372,7 @@ export function KrishiVidyaPage() {
             </div>
           </div>
 
-          <div className="vk-stats">
+          <div className="vk-stats vk-stats-dark">
             <div>
               <b>K–12</b>
               <span>All grade levels</span>
@@ -392,8 +398,6 @@ export function KrishiVidyaPage() {
       </section>
 
       <VidyaGlance name="Krishi Vidya" items={GLANCE} />
-
-      <VidyaPhotoMarquee name="Krishi Vidya" photos={KRISHI_GALLERY} />
 
       {/* 1B. ANIMATED GARDEN VECTOR SHOWCASE (MOVED BELOW HERO) */}
       <section className="vk-band vk-ground-paper border-b border-border">

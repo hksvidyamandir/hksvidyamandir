@@ -2,18 +2,26 @@ import { useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Expand } from "lucide-react";
 import { img } from "@/assets/site";
+import { VIDYA_ASSETS } from "@/lib/vidya-gallery";
+import utilityLibrary from "@/assets/generated/utility-library.jpg";
+import utilityTransport from "@/assets/generated/utility-transport.jpg";
+import utilityDining from "@/assets/generated/utility-dining.jpg";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
 const photos = [
-  { label: "Early Years (Nursery - Grade 2)", src: img.progMontessori },
-  { label: "Primary School (Grades 3 - 5)", src: img.progElementary },
-  { label: "Middle & High (Grades 6 - 10)", src: img.progCbse },
-  { label: "Senior Secondary (Grades 11 - 12)", src: img.progSenior },
-  { label: "Campus Life", src: img.building },
-  { label: "Science & Technology", src: img.infra1 },
-  { label: "The Arts", src: img.campus3 },
-  { label: "Sports", src: img.campus4 },
+  { label: "Campus Main Building", src: img.building },
+  { label: "Science & Chemistry Labs", src: VIDYA_ASSETS.labExperiment },
+  { label: "Robotics & Coding Lab", src: VIDYA_ASSETS.labRobotics },
+  { label: "VR Learning Lab", src: VIDYA_ASSETS.labVr },
+  { label: "AR Discovery Space", src: VIDYA_ASSETS.labAr },
+  { label: "Makerspace & STEM Studio", src: VIDYA_ASSETS.labRoboticsWorkshop },
+  { label: "Smart Classrooms", src: VIDYA_ASSETS.labModernSchool },
+  { label: "Library & Reading Spaces", src: utilityLibrary },
+  { label: "Skating Rink & Sports Grounds", src: VIDYA_ASSETS.khelSkatingRink },
+  { label: "Organic Krishi Garden", src: VIDYA_ASSETS.krishiPlanting },
+  { label: "Safe School Transport Fleet", src: utilityTransport },
+  { label: "Dining Hall & Campus Utilities", src: utilityDining },
 ];
 
 export function LifeGallery() {
