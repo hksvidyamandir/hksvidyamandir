@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
+import { DoodleUnderline } from "@/components/site/EducationDoodles";
 import {
   VidyaFaqSection,
   VidyaGlance,
@@ -343,6 +344,7 @@ export function CbseCurriculumPage() {
               <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 A CBSE journey from first steps to graduation
               </h1>
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
               <p className="mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                 Built on India&apos;s national 5+3+3+4 framework — from play-based Early Years to
                 Senior Secondary Science &amp; Commerce.

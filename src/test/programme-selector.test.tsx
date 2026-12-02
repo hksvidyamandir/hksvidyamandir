@@ -24,8 +24,8 @@ describe("Programme selection", () => {
       expect(panel.getAttribute("aria-labelledby")).toBe(tab.id);
       expect(within(panel).getByRole("img")).toHaveAttribute("src", images[index]?.[0]?.src);
       const photos = panel.querySelectorAll(".programme-photo-slide img");
-      expect(photos).toHaveLength(6);
-      expect(new Set(Array.from(photos).map(photo => photo.getAttribute("src"))).size).toBe(6);
+      expect(photos).toHaveLength(5);
+      expect(new Set(Array.from(photos).map(photo => photo.getAttribute("src"))).size).toBe(5);
       expect(within(panel).getByRole("link")).toHaveAttribute("href", hrefs[index]);
       expect(screen.getAllByRole("tab").filter(item => item.getAttribute("aria-selected") === "true")).toHaveLength(1);
     });

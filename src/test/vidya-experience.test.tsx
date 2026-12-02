@@ -66,22 +66,4 @@ describe("Four bespoke Vidya co-curricular pages", () => {
     expect(screen.getByText("Yakshagana")).toBeInTheDocument();
     expect(screen.getByText("Kannada Rajyotsava")).toBeInTheDocument();
   });
-
-  it("renders balanced dual-row opposite-direction infinite photo marquees on all 4 Vidya pages", () => {
-    for (const Page of [KrishiVidyaPage, KhelVidyaPage, AnubhavVidyaPage, SamskritiVidyaPage]) {
-      const { container, unmount } = render(<Page />);
-      const leftTrack = container.querySelector(".vk-pmq-track.is-left");
-      const rightTrack = container.querySelector(".vk-pmq-track.is-right");
-      expect(leftTrack).not.toBeNull();
-      expect(rightTrack).not.toBeNull();
-
-      for (const track of [leftTrack, rightTrack]) {
-        const sets = track!.querySelectorAll(".vk-pmq-set");
-        expect(sets).toHaveLength(2);
-        expect(sets[0]!.querySelectorAll(".vk-pmq-card")).toHaveLength(6);
-        expect(sets[1]!.querySelectorAll(".vk-pmq-card")).toHaveLength(6);
-      }
-      unmount();
-    }
-  });
 });

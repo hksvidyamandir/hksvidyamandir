@@ -11,7 +11,7 @@ export const SITE = {
   whatsapp: "https://wa.me/919513001414",
   email: "info@hksvidyamandir.com",
   address: "Survey No. 28, Gram Panchayat, NPKL, S.M. Krishna Rd, near Sulikere, Kengeri, Bengaluru, Karnataka 560060",
-  mapsUrl: "https://maps.app.goo.gl/s7oFBLzwnC6fMonZ6",
+  mapsUrl: "https://share.google/m9bKImJUMNet1FBQM",
   mapsEmbed:
     "https://www.google.com/maps?q=HKS+Vidyamandir,+Survey+No.+28,+NPKL,+S.M.+Krishna+Rd,+near+Sulikere,+Kengeri,+Bengaluru,+Karnataka+560060&ll=12.936901,77.4470444&z=16&output=embed",
   founded: 2010,

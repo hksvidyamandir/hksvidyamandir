@@ -48,19 +48,9 @@ export function HomePage() {
   if (!activeGallery) return null;
   return <div className="hks-home" ref={motionRef}>
     <HeroFilm />
-    <div className="border-b border-border bg-card">
-      <div className="container-site flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-4 text-xs font-medium text-muted-foreground">
-        {["CBSE curriculum", "Nursery to Grade 12", "Holistic learning", "Kengeri, Bengaluru", "Learning since 2010"].map((text, idx) => (
-          <span key={text} className="inline-flex items-center gap-6">
-            {idx > 0 && <span aria-hidden="true" className="text-border">·</span>}
-            <span>{text}</span>
-          </span>
-        ))}
-      </div>
-    </div>
     <RecognitionStrip />
 
-    <section id="welcome" className="home-section home-intro"><div className="container-site"><div className="home-intro-heading"><span className="home-kicker">One school, a world of possibility</span><h2>A childhood full of wonder.<br />A future without limits</h2></div><div className="home-intro-grid"><div className="home-intro-photo"><img src={img.welcome} alt="Students together at HKS Vidyamandir" loading="lazy" /><span className="home-photo-caption">Rooted in Karnataka, ready for the world</span></div><div className="home-intro-text"><h3>Strong roots, stronger wings</h3><p>Since 2010, HKS Group of Institutions has brought together purposeful learning, individual care and the joy of growing up.</p><div className="home-intro-activities"><div><span className="home-intro-icon"><Trophy aria-hidden="true" strokeWidth={1.5} /></span><div><h4>Sports and Fitness</h4><p>Cricket, football, basketball, badminton, athletics, table tennis, yoga and more.</p></div></div><div><span className="home-intro-icon"><Palette aria-hidden="true" strokeWidth={1.5} /></span><div><h4>Arts and Culture</h4><p>Music, dance, visual arts, performances and cultural celebrations.</p></div></div><div><span className="home-intro-icon"><Users aria-hidden="true" strokeWidth={1.5} /></span><div><h4>Clubs and Leadership</h4><p>Public speaking, student clubs, house activities and competitions.</p></div></div></div><Action to="/contact">Contact Us</Action></div></div></div></section>
+    <section id="welcome" className="home-section home-intro"><div className="container-site"><div className="home-intro-heading"><span className="home-kicker">One school, a world of possibility</span><h2>A childhood full of wonder.<br />A future without limits</h2></div><div className="home-intro-grid"><div className="home-intro-photo"><img src={img.building} alt="HKS Vidyamandir school building" loading="lazy" /><span className="home-photo-caption">Rooted in Karnataka, ready for the world</span></div><div className="home-intro-text"><h3>Strong roots, stronger wings</h3><p>Since 2010, HKS Group of Institutions has brought together purposeful learning, individual care and the joy of growing up.</p><div className="home-intro-activities"><div><span className="home-intro-icon"><Trophy aria-hidden="true" strokeWidth={1.5} /></span><div><h4>Sports and Fitness</h4><p>Cricket, football, basketball, badminton, athletics, table tennis, yoga and more.</p></div></div><div><span className="home-intro-icon"><Palette aria-hidden="true" strokeWidth={1.5} /></span><div><h4>Arts and Culture</h4><p>Music, dance, visual arts, performances and cultural celebrations.</p></div></div><div><span className="home-intro-icon"><Users aria-hidden="true" strokeWidth={1.5} /></span><div><h4>Clubs and Leadership</h4><p>Public speaking, student clubs, house activities and competitions.</p></div></div></div><Action to="/contact">Contact Us</Action></div></div></div></section>
 
     <section className="home-advantage"><div className="container-site"><Heading label="The HKS advantage" title="Space to dream, support to soar" /><AdvantageStats /><div className="home-usp-grid">{advantages.map(({ icon, title, text }, i) => <article key={title} data-motion-step={i % 4}><span className="home-usp-icon"><AdvantageIcon kind={icon} /></span><h3>{title.split(" ").map(word => <span key={word}>{word}</span>)}</h3><p>{text}</p></article>)}</div></div></section>
 

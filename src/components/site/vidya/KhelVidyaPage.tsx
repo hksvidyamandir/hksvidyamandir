@@ -16,7 +16,6 @@ import {
   VidyaGlance,
   VidyaGradeFinder,
   VidyaPhotoGallery,
-  VidyaPhotoMarquee,
   VidyaTagline,
   VidyaTail,
   type FaqItem,
@@ -367,12 +366,16 @@ export function KhelVidyaPage() {
 
           <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
-              <p className="text-sm font-semibold text-[#ffd27a]">
-                Sports, fitness &amp; wellbeing
+              <p className="inline-flex flex-wrap items-center gap-2 text-sm font-semibold text-[#ffd27a]">
+                <span className="rounded-full bg-white/12 px-3 py-1 text-xs font-semibold text-[#ffd27a]">
+                  Khel Vidya
+                </span>
+                <span>Sports, fitness &amp; wellbeing</span>
               </p>
-              <h1 className="mt-3 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
+              <h1 className="mt-4 font-display text-4xl font-medium leading-[1.06] tracking-[-0.02em] text-white sm:text-5xl md:text-6xl">
                 Every child finds their game
               </h1>
+              <DoodleUnderline className="mt-3 w-32" color="#ffd27a" />
               <p className="vk-khero-lede mt-4 max-w-xl text-base leading-relaxed text-white/90 md:text-lg">
                 24 sports and wellness disciplines with trained coaches, outdoor grounds, indoor
                 arenas and inter-school teams.
@@ -432,8 +435,6 @@ export function KhelVidyaPage() {
       </section>
 
       <VidyaGlance name="Khel Vidya" items={GLANCE} />
-
-      <VidyaPhotoMarquee name="Khel Vidya" photos={KHEL_GALLERY} />
 
       {/* 2. SPORTS MARQUEE TICKER */}
       <div className="vk-ticker" aria-hidden="true">

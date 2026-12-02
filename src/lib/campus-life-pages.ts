@@ -438,7 +438,7 @@ const PAGES: CampusLifePageData[] = [
     intro: "Focused preparation for IMO, NSO, IEO, ICSO and IGKO alongside Model United Nations (MUN) for research, diplomacy and public speaking.",
     seoTitle: "International Olympiads (IMO, NSO, IEO, ICSO, IGKO) & MUN",
     seoDescription: "Prepare for IMO, NSO, IEO, ICSO, IGKO and Model United Nations (MUN) at HKS Vidyamandir.",
-    heroImage: programmePhotos.high[5]!.src,
+    heroImage: programmePhotos.high[4]!.src,
     splitImage: samskruti1,
     splitAlt: "Students speaking and debating in Model United Nations",
     splitEyebrow: "Global exposure",
