@@ -12,6 +12,7 @@ const COLS = [
     { label: "Experiential Learning", to: "/experiential-learning" },
     { label: "Competitive Exams", to: "/competitive-exams" },
     { label: "Mandatory Public Disclosure", to: "/mandatory-public-disclosure" },
+    { label: "Careers", to: "/careers" },
     { label: "Contact Us", to: "/contact" },
   ] },
   ...NAV.filter((g) => g.children).map((g) => ({ label: g.label, links: g.children!.map((c) => ({ label: c.label, to: c.to })) })),

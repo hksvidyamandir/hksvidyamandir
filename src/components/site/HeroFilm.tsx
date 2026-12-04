@@ -1,62 +1,151 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarPlus, ChevronDown, Pause, Play } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { VisitChooser } from "./VisitChooser";
-import film from "@/assets/hks-hero-clear.mp4.asset.json";
-import poster from "@/assets/hks-hero-poster.jpg.asset.json";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { img } from "@/assets/site";
 
-const scenes = [
-  { word: "Beyond the classroom.", label: "Creativity. Confidence. Expression." },
-  { word: "Room to spread your wings.", label: "Rooted in Karnataka. Ready for the world." },
-  { word: "Growing, together.", label: "One school. A world of possibility." },
-];
+const SLIDES = [
+  {
+    id: "admissions",
+    src: "/media/hks-admissions-hero-banner-v2.mp4",
+    label: "HKS Vidyamandir Admissions Banner",
+    bg: "#091d42",
+    backdropImage: null,
+  },
+  {
+    id: "legacy",
+    src: "/media/hks-legacy-building-banner.mp4",
+    label: "HKS Vidyamandir Campus Legacy Banner",
+    bg: "#101a38",
+    backdropImage: img.building,
+  },
+] as const;
 
 export function HeroFilm() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [scene, setScene] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [active, setActive] = useState(0);
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
+  const count = SLIDES.length;
+  const go = (delta: number) => setActive((idx) => (idx + delta + count) % count);
+
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const apply = () => {
-      setReducedMotion(media.matches);
-      const video = videoRef.current;
-      if (!video) return;
-      if (media.matches) { video.pause(); setPaused(true); }
-      else { void video.play().then(() => setPaused(false)).catch(() => setPaused(true)); }
-    };
-    apply(); media.addEventListener("change", apply);
-    return () => media.removeEventListener("change", apply);
-  }, []);
-  const moveScene = (direction: number) => {
-    const next = (scene + direction + scenes.length) % scenes.length;
-    const video = videoRef.current;
-    if (video) video.currentTime = next * 8;
-    setScene(next);
-  };
-  const toggle = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.paused) void video.play().then(() => setPaused(false)).catch(() => setPaused(true));
-    else { video.pause(); setPaused(true); }
-  };
-  const active = scenes[scene];
-  if (!active) return null;
-  return <section className={`home-hero home-hero-film ${reducedMotion ? "has-reduced-motion" : ""}`} aria-label="Welcome to HKS">
-    <video controlsList="nodownload noplaybackrate" disablePictureInPicture ref={videoRef} className="home-hero-video" src={film.url} poster={poster.url} autoPlay muted loop playsInline preload="auto" aria-label="HKS school life with animated white sketches" onTimeUpdate={e => setScene(Math.min(2, Math.floor(e.currentTarget.currentTime / 8)))} />
-    <div className="home-hero-shade" />
-    <div className="container-site home-hero-content">
+    const vid = videoRefs.current[active];
+    if (!vid) return;
+    vid.muted = true;
+    const p = vid.play();
+    if (p && typeof p.catch === "function") {
+      void p.catch(() => {});
+    }
+  }, [active]);
+
+  return (
+    <section
+      className="relative w-full overflow-hidden bg-[#091d42]"
+      aria-label="HKS Vidyamandir video showcase"
+      aria-roledescription="carousel"
+      onKeyDown={(e) => {
+        if (e.key === "ArrowLeft") go(-1);
+        else if (e.key === "ArrowRight") go(1);
+      }}
+      onTouchStart={(e) => {
+        const t = e.touches[0];
+        if (t) swipeStart.current = { x: t.clientX, y: t.clientY };
+      }}
+      onTouchEnd={(e) => {
+        const start = swipeStart.current;
+        swipeStart.current = null;
+        const t = e.changedTouches[0];
+        if (!start || !t) return;
+        const dx = t.clientX - start.x;
+        const dy = t.clientY - start.y;
+        if (Math.abs(dx) >= 44 && Math.abs(dx) > Math.abs(dy)) {
+          go(dx < 0 ? 1 : -1);
+        }
+      }}
+    >
       <h1 className="sr-only">HKS Vidyamandir</h1>
-      <div className="home-hero-top"><span>Since 2010</span></div>
-      <div className="home-film-caption" key={scene}><p className="home-kicker">{active.label}</p><p className="home-hero-script">{active.word}</p></div>
-      <div className="home-hero-bottom">
-        <VisitChooser>
-          <Button type="button" variant="outline" className="home-visit"><CalendarPlus size={16} /> Schedule a campus visit <ChevronDown size={14} className="home-visit-caret" /></Button>
-        </VisitChooser>
-        <Button asChild className="home-action"><Link to="/admissions">Admissions 2026-27<ArrowUpRight /></Link></Button>
-        <div className="home-slide-controls"><span>0{scene + 1} / 03</span><Button variant="ghost" size="icon" aria-label="Previous banner" onClick={() => moveScene(-1)}><ArrowLeft /></Button><Button variant="ghost" size="icon" aria-label={paused ? "Play banners" : "Pause banners"} onClick={toggle}>{paused ? <Play /> : <Pause />}</Button><Button variant="ghost" size="icon" aria-label="Next banner" onClick={() => moveScene(1)}><ArrowRight /></Button></div>
+
+      <div
+        className="flex w-full transition-transform duration-500 ease-out"
+        style={{ transform: `translateX(-${active * 100}%)` }}
+      >
+        {SLIDES.map((slide, idx) => (
+          <div
+            key={slide.id}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${idx + 1} of ${count}: ${slide.label}`}
+            aria-hidden={active !== idx}
+            style={{ backgroundColor: slide.bg }}
+            className="relative flex w-full shrink-0 items-center justify-center overflow-hidden aspect-video max-h-[calc(100svh-5rem)] lg:max-h-[calc(100svh-8.25rem)]"
+          >
+            {slide.backdropImage && (
+              <img
+                src={slide.backdropImage}
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75"
+              />
+            )}
+            <video
+              ref={(el) => {
+                videoRefs.current[idx] = el;
+              }}
+              src={slide.src}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              controlsList="nodownload noplaybackrate"
+              disablePictureInPicture
+              aria-label={slide.label}
+              className="relative z-10 h-full w-auto max-w-full aspect-video object-contain"
+            />
+          </div>
+        ))}
       </div>
-    </div>
-  </section>;
+
+      {/* Previous / Next slide controls */}
+      <button
+        type="button"
+        onClick={() => go(-1)}
+        aria-label="Previous video slide"
+        className="absolute top-1/2 left-3 z-20 grid h-10 w-10 -translate-y-1/2 touch-manipulation place-items-center rounded-full bg-black/45 text-white backdrop-blur-xs transition hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:left-5 sm:h-11 sm:w-11"
+      >
+        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => go(1)}
+        aria-label="Next video slide"
+        className="absolute top-1/2 right-3 z-20 grid h-10 w-10 -translate-y-1/2 touch-manipulation place-items-center rounded-full bg-black/45 text-white backdrop-blur-xs transition hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold sm:right-5 sm:h-11 sm:w-11"
+      >
+        <ChevronRight className="h-5 w-5" aria-hidden="true" />
+      </button>
+
+      {/* Slide indicator dots */}
+      <div
+        className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2 sm:bottom-5"
+        role="tablist"
+        aria-label="Choose video slide"
+      >
+        {SLIDES.map((slide, idx) => (
+          <button
+            key={slide.id}
+            type="button"
+            role="tab"
+            aria-selected={active === idx}
+            aria-label={`Show slide ${idx + 1}: ${slide.label}`}
+            onClick={() => setActive(idx)}
+            className={`h-2.5 touch-manipulation rounded-full transition-all ${
+              active === idx
+                ? "w-8 bg-gold shadow-xs"
+                : "w-2.5 bg-white/60 hover:bg-white"
+            }`}
+          />
+        ))}
+      </div>
+    </section>
+  );
 }

@@ -17,6 +17,7 @@ import { Route as AnubhavVidyaRouteImport } from './routes/anubhav-vidya'
 import { Route as ApplicationFormRouteImport } from './routes/application-form'
 import { Route as CampusRouteImport } from './routes/campus'
 import { Route as CampusLifeRouteImport } from './routes/campus-life'
+import { Route as CareersRouteImport } from './routes/careers'
 import { Route as CompetitiveExamsRouteImport } from './routes/competitive-exams'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EarlyYearsRouteImport } from './routes/early-years'
@@ -72,6 +73,11 @@ const CampusRoute = CampusRouteImport.update({
 const CampusLifeRoute = CampusLifeRouteImport.update({
   id: '/campus-life',
   path: '/campus-life',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompetitiveExamsRoute = CompetitiveExamsRouteImport.update({
@@ -165,6 +171,7 @@ export interface FileRoutesByFullPath {
   '/application-form': typeof ApplicationFormRoute
   '/campus': typeof CampusRoute
   '/campus-life': typeof CampusLifeRoute
+  '/careers': typeof CareersRoute
   '/competitive-exams': typeof CompetitiveExamsRoute
   '/contact': typeof ContactRoute
   '/early-years': typeof EarlyYearsRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByTo {
   '/application-form': typeof ApplicationFormRoute
   '/campus': typeof CampusRoute
   '/campus-life': typeof CampusLifeRoute
+  '/careers': typeof CareersRoute
   '/competitive-exams': typeof CompetitiveExamsRoute
   '/contact': typeof ContactRoute
   '/early-years': typeof EarlyYearsRoute
@@ -218,6 +226,7 @@ export interface FileRoutesById {
   '/application-form': typeof ApplicationFormRoute
   '/campus': typeof CampusRoute
   '/campus-life': typeof CampusLifeRoute
+  '/careers': typeof CareersRoute
   '/competitive-exams': typeof CompetitiveExamsRoute
   '/contact': typeof ContactRoute
   '/early-years': typeof EarlyYearsRoute
@@ -246,6 +255,7 @@ export interface FileRouteTypes {
     | '/application-form'
     | '/campus'
     | '/campus-life'
+    | '/careers'
     | '/competitive-exams'
     | '/contact'
     | '/early-years'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/application-form'
     | '/campus'
     | '/campus-life'
+    | '/careers'
     | '/competitive-exams'
     | '/contact'
     | '/early-years'
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/application-form'
     | '/campus'
     | '/campus-life'
+    | '/careers'
     | '/competitive-exams'
     | '/contact'
     | '/early-years'
@@ -325,6 +337,7 @@ export interface RootRouteChildren {
   ApplicationFormRoute: typeof ApplicationFormRoute
   CampusRoute: typeof CampusRoute
   CampusLifeRoute: typeof CampusLifeRoute
+  CareersRoute: typeof CareersRoute
   CompetitiveExamsRoute: typeof CompetitiveExamsRoute
   ContactRoute: typeof ContactRoute
   EarlyYearsRoute: typeof EarlyYearsRoute
@@ -399,6 +412,13 @@ declare module '@tanstack/react-router' {
       path: '/campus-life'
       fullPath: '/campus-life'
       preLoaderRoute: typeof CampusLifeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/competitive-exams': {
@@ -525,6 +545,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApplicationFormRoute: ApplicationFormRoute,
   CampusRoute: CampusRoute,
   CampusLifeRoute: CampusLifeRoute,
+  CareersRoute: CareersRoute,
   CompetitiveExamsRoute: CompetitiveExamsRoute,
   ContactRoute: ContactRoute,
   EarlyYearsRoute: EarlyYearsRoute,

@@ -23,6 +23,7 @@ const DIRECTORY_GROUPS = [
       { label: "Admissions Overview & Enquiry", to: "/admissions" },
       { label: "Application Form (Online Admission Kit)", to: "/application-form" },
       { label: "Campus & Infrastructure", to: "/campus" },
+      { label: "Careers — We Are Hiring", to: "/careers" },
       { label: "Contact Us", to: "/contact" },
     ],
   },

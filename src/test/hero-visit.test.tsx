@@ -10,27 +10,34 @@ vi.mock("@tanstack/react-router", () => ({
   ),
 }));
 
-// jsdom has neither ResizeObserver (Radix Popover positioning) nor media playback.
 class ObserverStub { observe() {} unobserve() {} disconnect() {} }
 globalThis.ResizeObserver = ObserverStub as unknown as typeof ResizeObserver;
 HTMLMediaElement.prototype.play = () => Promise.resolve();
 
 afterEach(cleanup);
 
-describe("Hero visit CTA", () => {
-  it("replaces Discover HKS with a Schedule a campus visit button offering two options", () => {
+describe("Homepage two-slide looping video banner", () => {
+  it("renders both looping banner videos and switches between slides via arrows and dots", () => {
     render(<HeroFilm />);
 
-    expect(screen.queryByRole("link", { name: /discover hks/i })).not.toBeInTheDocument();
-    const trigger = screen.getByRole("button", { name: /schedule a campus visit/i });
-    expect(trigger).toHaveAttribute("aria-expanded", "false");
-    expect(screen.queryByRole("link", { name: /schedule a virtual visit/i })).not.toBeInTheDocument();
+    const videos = Array.from(document.querySelectorAll("video"));
+    expect(videos).toHaveLength(2);
+    expect(videos[0]?.getAttribute("src")).toBe("/media/hks-admissions-hero-banner-v2.mp4");
+    expect(videos[1]?.getAttribute("src")).toBe("/media/hks-legacy-building-banner.mp4");
+    expect(videos[0]?.loop).toBe(true);
+    expect(videos[1]?.loop).toBe(true);
 
-    fireEvent.click(trigger);
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs).toHaveLength(2);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    expect(tabs[1]).toHaveAttribute("aria-selected", "false");
 
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: /schedule a virtual visit/i })).toHaveAttribute("href", "/contact?visit=virtual");
-    expect(screen.getByRole("link", { name: /campus tour/i })).toHaveAttribute("href", "/contact?visit=tour");
+    fireEvent.click(screen.getByRole("button", { name: "Next video slide" }));
+    expect(tabs[0]).toHaveAttribute("aria-selected", "false");
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Previous video slide" }));
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
   });
 });
 

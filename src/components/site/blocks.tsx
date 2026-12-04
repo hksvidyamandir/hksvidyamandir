@@ -104,7 +104,7 @@ export function Section({
     navy: "bg-ink text-navy-foreground",
   }[tone];
   return (
-    <section id={id} className={`py-12 sm:py-16 md:py-24 ${t}`}>
+    <section id={id} className={`scroll-mt-24 py-12 sm:py-16 md:py-24 lg:scroll-mt-32 ${t}`}>
       <div className="container-site">{children}</div>
     </section>
   );
