@@ -31,6 +31,7 @@ function safePlay(vid: HTMLVideoElement | null) {
 
 export function HeroFilm() {
   const [active, setActive] = useState(0);
+  const [viewport, setViewport] = useState<"desktop" | "mobile" | null>(null);
   const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
@@ -38,32 +39,24 @@ export function HeroFilm() {
   const go = (delta: number) => setActive((idx) => (idx + delta + count) % count);
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    if (typeof window === "undefined") return;
+    if (typeof window.matchMedia !== "function") {
+      setViewport("desktop");
+      return;
+    }
     const mql = window.matchMedia(DESKTOP_MEDIA);
-
-    const syncSources = (isDesktop: boolean, forceReload: boolean) => {
-      SLIDES.forEach((slide, idx) => {
-        const vid = videoRefs.current[idx];
-        if (!vid) return;
-        const target = isDesktop ? slide.desktopSrc : slide.mobileSrc;
-        const alreadyLoaded = Boolean(vid.currentSrc && vid.currentSrc.endsWith(target));
-        if (forceReload || (!alreadyLoaded && vid.currentSrc)) {
-          vid.src = target;
-          if (typeof vid.load === "function") vid.load();
-          safePlay(vid);
-        }
-      });
+    setViewport(mql.matches ? "desktop" : "mobile");
+    const onChange = (e: MediaQueryListEvent) => {
+      setViewport(e.matches ? "desktop" : "mobile");
     };
-
-    syncSources(mql.matches, false);
-    const onChange = (e: MediaQueryListEvent) => syncSources(e.matches, true);
     mql.addEventListener("change", onChange);
     return () => mql.removeEventListener("change", onChange);
   }, []);
 
   useEffect(() => {
+    if (!viewport) return;
     safePlay(videoRefs.current[active] ?? null);
-  }, [active]);
+  }, [active, viewport]);
 
   return (
     <section
@@ -96,35 +89,43 @@ export function HeroFilm() {
         className="flex w-full transition-transform duration-500 ease-out"
         style={{ transform: `translateX(-${active * 100}%)` }}
       >
-        {SLIDES.map((slide, idx) => (
-          <div
-            key={slide.id}
-            role="group"
-            aria-roledescription="slide"
-            aria-label={`${idx + 1} of ${count}: ${slide.label}`}
-            aria-hidden={active !== idx}
-            style={{ backgroundColor: slide.bg }}
-            className="relative w-full shrink-0 overflow-hidden aspect-[4/5] md:aspect-[1920/760]"
-          >
-            <video
-              ref={(el) => {
-                videoRefs.current[idx] = el;
-              }}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              controlsList="nodownload noplaybackrate"
-              disablePictureInPicture
-              aria-label={slide.label}
-              className="block h-full w-full object-cover"
+        {SLIDES.map((slide, idx) => {
+          const src =
+            viewport === "mobile"
+              ? slide.mobileSrc
+              : viewport === "desktop"
+                ? slide.desktopSrc
+                : undefined;
+
+          return (
+            <div
+              key={slide.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${idx + 1} of ${count}: ${slide.label}`}
+              aria-hidden={active !== idx}
+              style={{ backgroundColor: slide.bg }}
+              className="relative w-full shrink-0 overflow-hidden aspect-[4/5] md:aspect-[1920/760]"
             >
-              <source media={DESKTOP_MEDIA} src={slide.desktopSrc} type="video/mp4" />
-              <source src={slide.mobileSrc} type="video/mp4" />
-            </video>
-          </div>
-        ))}
+              <video
+                key={`${slide.id}-${viewport ?? "init"}`}
+                ref={(el) => {
+                  videoRefs.current[idx] = el;
+                }}
+                src={src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                controlsList="nodownload noplaybackrate"
+                disablePictureInPicture
+                aria-label={slide.label}
+                className="block h-full w-full object-cover"
+              />
+            </div>
+          );
+        })}
       </div>
 
       {/* Previous / Next slide controls */}

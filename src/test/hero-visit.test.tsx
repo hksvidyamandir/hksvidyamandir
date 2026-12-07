@@ -16,40 +16,56 @@ HTMLMediaElement.prototype.play = () => Promise.resolve();
 
 afterEach(cleanup);
 
+function mockViewport(isDesktop: boolean) {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+    matches: isDesktop,
+    media: query,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+  }));
+}
+
 describe("Homepage two-slide looping video banner", () => {
-  it("renders both looping banner videos with desktop and mobile sources and switches slides", () => {
-    render(<HeroFilm />);
+  it("renders both looping banner videos for desktop viewports and switches slides", () => {
+    const origMatchMedia = window.matchMedia;
+    mockViewport(true);
+    try {
+      render(<HeroFilm />);
 
-    const videos = Array.from(document.querySelectorAll("video"));
-    expect(videos).toHaveLength(2);
-    expect(videos[0]?.loop).toBe(true);
-    expect(videos[1]?.loop).toBe(true);
+      const videos = Array.from(document.querySelectorAll("video"));
+      expect(videos).toHaveLength(2);
+      expect(videos[0]?.getAttribute("src")).toBe("/media/hks-admissions-hero-desktop.mp4");
+      expect(videos[1]?.getAttribute("src")).toBe("/media/hks-legacy-hero-desktop.mp4");
+      expect(videos[0]?.loop).toBe(true);
+      expect(videos[1]?.loop).toBe(true);
 
-    const firstSources = Array.from(videos[0]?.querySelectorAll("source") ?? []);
-    expect(firstSources.map((s) => s.getAttribute("src"))).toEqual([
-      "/media/hks-admissions-hero-desktop.mp4",
-      "/media/hks-admissions-hero-mobile.mp4",
-    ]);
-    expect(firstSources[0]?.getAttribute("media")).toBe("(min-width: 768px)");
+      const tabs = screen.getAllByRole("tab");
+      expect(tabs).toHaveLength(2);
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[1]).toHaveAttribute("aria-selected", "false");
 
-    const secondSources = Array.from(videos[1]?.querySelectorAll("source") ?? []);
-    expect(secondSources.map((s) => s.getAttribute("src"))).toEqual([
-      "/media/hks-legacy-hero-desktop.mp4",
-      "/media/hks-legacy-hero-mobile.mp4",
-    ]);
-    expect(secondSources[0]?.getAttribute("media")).toBe("(min-width: 768px)");
+      fireEvent.click(screen.getByRole("button", { name: "Next video slide" }));
+      expect(tabs[0]).toHaveAttribute("aria-selected", "false");
+      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
 
-    const tabs = screen.getAllByRole("tab");
-    expect(tabs).toHaveLength(2);
-    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
-    expect(tabs[1]).toHaveAttribute("aria-selected", "false");
+      fireEvent.click(screen.getByRole("button", { name: "Previous video slide" }));
+      expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "Next video slide" }));
-    expect(tabs[0]).toHaveAttribute("aria-selected", "false");
-    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
-
-    fireEvent.click(screen.getByRole("button", { name: "Previous video slide" }));
-    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+  it("loads the mobile 1080x1350 videos when viewport is under 768px", () => {
+    const origMatchMedia = window.matchMedia;
+    mockViewport(false);
+    try {
+      render(<HeroFilm />);
+      const videos = Array.from(document.querySelectorAll("video"));
+      expect(videos[0]?.getAttribute("src")).toBe("/media/hks-admissions-hero-mobile.mp4");
+      expect(videos[1]?.getAttribute("src")).toBe("/media/hks-legacy-hero-mobile.mp4");
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
   });
 });
 
