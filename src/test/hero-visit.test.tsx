@@ -17,15 +17,27 @@ HTMLMediaElement.prototype.play = () => Promise.resolve();
 afterEach(cleanup);
 
 describe("Homepage two-slide looping video banner", () => {
-  it("renders both looping banner videos and switches between slides via arrows and dots", () => {
+  it("renders both looping banner videos with desktop and mobile sources and switches slides", () => {
     render(<HeroFilm />);
 
     const videos = Array.from(document.querySelectorAll("video"));
     expect(videos).toHaveLength(2);
-    expect(videos[0]?.getAttribute("src")).toBe("/media/hks-admissions-hero-banner-v2.mp4");
-    expect(videos[1]?.getAttribute("src")).toBe("/media/hks-legacy-building-banner.mp4");
     expect(videos[0]?.loop).toBe(true);
     expect(videos[1]?.loop).toBe(true);
+
+    const firstSources = Array.from(videos[0]?.querySelectorAll("source") ?? []);
+    expect(firstSources.map((s) => s.getAttribute("src"))).toEqual([
+      "/media/hks-admissions-hero-desktop.mp4",
+      "/media/hks-admissions-hero-mobile.mp4",
+    ]);
+    expect(firstSources[0]?.getAttribute("media")).toBe("(min-width: 768px)");
+
+    const secondSources = Array.from(videos[1]?.querySelectorAll("source") ?? []);
+    expect(secondSources.map((s) => s.getAttribute("src"))).toEqual([
+      "/media/hks-legacy-hero-desktop.mp4",
+      "/media/hks-legacy-hero-mobile.mp4",
+    ]);
+    expect(secondSources[0]?.getAttribute("media")).toBe("(min-width: 768px)");
 
     const tabs = screen.getAllByRole("tab");
     expect(tabs).toHaveLength(2);
