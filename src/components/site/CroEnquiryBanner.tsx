@@ -1,13 +1,14 @@
 import { useId, useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
-  CheckCircle2,
   Clock,
+  Loader2,
   Phone,
   ShieldCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { saveLastSubmission, submitToGoogleSheet } from "@/lib/google-sheets";
 import { SITE } from "@/lib/site";
 
 const GRADES = [
@@ -59,6 +60,7 @@ export function HeroEnquiryCard({
   accentColor = "var(--navy)",
 }: HeroEnquiryCardProps) {
   const formId = useId();
+  const navigate = useNavigate();
   const [parent, setParent] = useState("");
   const [phone, setPhone] = useState("");
   const [student, setStudent] = useState("");
@@ -66,10 +68,11 @@ export function HeroEnquiryCard({
   const [goal, setGoal] = useState<string>(GOALS[0]);
   const [notes, setNotes] = useState("");
   const [error, setError] = useState("");
-  const [refCode, setRefCode] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     const cleanName = parent.trim();
     const digits = phone.replace(/\D/g, "");
 
@@ -87,8 +90,8 @@ export function HeroEnquiryCard({
     }
 
     setError("");
+    setSubmitting(true);
     const code = `HKS-${String(Math.floor(1000 + Math.random() * 9000))}`;
-    setRefCode(code);
 
     const msg = [
       `Hello HKS Vidyamandir Admissions (${code}),`,
@@ -104,23 +107,39 @@ export function HeroEnquiryCard({
       .join("\n");
 
     try {
-      window.open(
-        `${SITE.whatsapp}?text=${encodeURIComponent(msg)}`,
-        "_blank",
-        "noopener,noreferrer",
-      );
+      await submitToGoogleSheet({
+        formType: "hero_enquiry",
+        refId: code,
+        data: {
+          context,
+          goal,
+          parent: cleanName,
+          phone: phone.trim(),
+          student: student.trim(),
+          grade,
+          notes: notes.trim(),
+        },
+      });
     } catch {
-      // ignore popup blocks in test environments
+      // Proceed to thank-you page even if network sync fails
     }
-  };
 
-  const resetForm = () => {
-    setRefCode(null);
-    setParent("");
-    setPhone("");
-    setStudent("");
-    setNotes("");
-    setError("");
+    saveLastSubmission({
+      formType: "hero_enquiry",
+      refId: code,
+      name: cleanName,
+      whatsappText: msg,
+      details: [
+        { label: "Parent / Guardian", value: cleanName },
+        ...(student.trim() ? [{ label: "Student", value: student.trim() }] : []),
+        { label: "Grade Applying For", value: grade },
+        { label: "Request", value: goal },
+        { label: "Mobile / WhatsApp", value: phone.trim() },
+      ],
+    });
+
+    setSubmitting(false);
+    void navigate({ to: "/thank-you", search: { type: "hero_enquiry", ref: code } });
   };
 
   const labelClass = "mb-1 block text-xs font-semibold text-navy";
@@ -138,39 +157,7 @@ export function HeroEnquiryCard({
         style={{ backgroundColor: accentColor }}
       />
       <div className="p-5 sm:p-6">
-        {refCode ? (
-          <div className="space-y-4 py-4">
-            <div className="flex items-start gap-3">
-              <CheckCircle2
-                className="mt-0.5 h-6 w-6 shrink-0 text-[#2f7d4a]"
-                strokeWidth={1.8}
-              />
-              <div>
-                <p className="font-display text-xl font-medium text-navy">
-                  Enquiry received ({refCode})
-                </p>
-                <p className="mt-1 text-sm leading-relaxed text-foreground">
-                  WhatsApp is ready for our admissions desk. We will contact you within 2 working
-                  hours regarding <strong className="font-semibold text-navy">{grade}</strong>.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              <Button asChild className="h-10 rounded-lg px-4 text-sm font-semibold">
-                <Link to="/application-form">Complete Online Application</Link>
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={resetForm}
-                className="h-10 rounded-lg px-4 text-sm font-medium"
-              >
-                Submit Another
-              </Button>
-            </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
+        <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
             <div>
               <h2 className="font-display text-xl font-medium leading-tight text-navy sm:text-2xl">
                 {title}
@@ -304,10 +291,20 @@ export function HeroEnquiryCard({
 
             <Button
               type="submit"
+              disabled={submitting}
               className="h-11 w-full rounded-lg bg-cta text-sm font-semibold text-cta-foreground transition-colors hover:bg-navy hover:text-white"
             >
-              {ctaLabel}
-              <ArrowRight className="ml-1.5 h-4 w-4" strokeWidth={1.7} />
+              {submitting ? (
+                <>
+                  <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  {ctaLabel}
+                  <ArrowRight className="ml-1.5 h-4 w-4" strokeWidth={1.7} />
+                </>
+              )}
             </Button>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-[11.5px] text-muted-foreground">
@@ -328,7 +325,6 @@ export function HeroEnquiryCard({
               </a>
             </div>
           </form>
-        )}
       </div>
     </div>
   );

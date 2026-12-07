@@ -1,8 +1,11 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AdmissionKitForm } from "@/components/site/AdmissionKitForm";
 import { EventsCommunity } from "@/components/site/EventsCommunity";
+import { readLastSubmission } from "@/lib/google-sheets";
 import { NAV } from "@/lib/site";
+
+const mockNavigate = vi.fn();
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, ...props }: { children: React.ReactNode; to: string }) => (
@@ -10,6 +13,7 @@ vi.mock("@tanstack/react-router", () => ({
       {children}
     </a>
   ),
+  useNavigate: () => mockNavigate,
 }));
 
 afterEach(cleanup);
@@ -51,7 +55,9 @@ describe("Homepage EventsCommunity tabs", () => {
 });
 
 describe("Interactive 5-step AdmissionKitForm", () => {
-  it("validates Step 1, steps through all 5 stages, and submits with a reference number", () => {
+  it("validates Step 1, steps through all 5 stages, and redirects to /thank-you", async () => {
+    mockNavigate.mockReset();
+    window.sessionStorage.clear();
     render(<AdmissionKitForm />);
 
     // Step 1 validation check
@@ -104,7 +110,17 @@ describe("Interactive 5-step AdmissionKitForm", () => {
     }
 
     fireEvent.click(screen.getByRole("button", { name: /Complete & generate application/i }));
-    expect(screen.getByText(/Admission Kit prepared for Aarav Rao/i)).toBeInTheDocument();
-    expect(screen.getByText(/Application Reference · HKS-/i)).toBeInTheDocument();
+
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: "/thank-you",
+          search: expect.objectContaining({ type: "admission_kit" }),
+        }),
+      );
+    });
+    const summary = readLastSubmission();
+    expect(summary?.refId).toMatch(/^HKS-/);
+    expect(summary?.whatsappText).toContain("Aarav Rao");
   });
 });

@@ -1,6 +1,8 @@
 import { useId, useState, type FormEvent } from "react";
-import { CheckCircle2, Clock, Phone, Send, ShieldCheck } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
+import { Clock, Loader2, Phone, Send, ShieldCheck } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { saveLastSubmission, submitToGoogleSheet } from "@/lib/google-sheets";
 import { Button } from "@/components/ui/button";
 
 const grades = ["Nursery", "LKG", "UKG", ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)];
@@ -15,14 +17,58 @@ export function EnquiryForm({
   visit?: keyof typeof visitLabels | undefined;
 }) {
   const id = useId();
-  const [sent, setSent] = useState(false);
+  const navigate = useNavigate();
+  const [submitting, setSubmitting] = useState(false);
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
+    setSubmitting(true);
+
     const f = new FormData(e.currentTarget);
-    const msg = `Hello HKS Vidyamandir, I'd like to enquire about admission.\nParent: ${f.get("parent")}\nStudent: ${f.get("student")}\nGrade: ${f.get("grade")}\nPhone: ${f.get("phone")}${visit ? `\nVisit requested: ${visitLabels[visit]}` : ""}\n${f.get("message") || ""}`;
-    window.open(`${SITE.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank");
-    setSent(true);
+    const parent = String(f.get("parent") ?? "").trim();
+    const student = String(f.get("student") ?? "").trim();
+    const grade = String(f.get("grade") ?? "").trim();
+    const phone = String(f.get("phone") ?? "").trim();
+    const message = String(f.get("message") ?? "").trim();
+    const refId = `HKS-ENQ-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    const msg = `Hello HKS Vidyamandir, I'd like to enquire about admission (${refId}).\nParent: ${parent}\nStudent: ${student}\nGrade: ${grade}\nPhone: ${phone}${visit ? `\nVisit requested: ${visitLabels[visit]}` : ""}${message ? `\n${message}` : ""}`;
+
+    try {
+      await submitToGoogleSheet({
+        formType: "enquiry",
+        refId,
+        data: {
+          formTitle: title,
+          visit: visit ? visitLabels[visit] : "",
+          parent,
+          phone,
+          student,
+          grade,
+          message,
+        },
+      });
+    } catch {
+      // Proceed to thank-you page even if network sync fails
+    }
+
+    saveLastSubmission({
+      formType: "enquiry",
+      refId,
+      name: parent,
+      whatsappText: msg,
+      details: [
+        { label: "Parent / Guardian", value: parent },
+        { label: "Student", value: student },
+        { label: "Grade Applying For", value: grade },
+        { label: "Phone / WhatsApp", value: phone },
+        ...(visit ? [{ label: "Visit Requested", value: visitLabels[visit] }] : []),
+      ],
+    });
+
+    setSubmitting(false);
+    void navigate({ to: "/thank-you", search: { type: "enquiry", ref: refId } });
   }
 
   const labelClass = "mb-1.5 block text-xs font-semibold text-navy";
@@ -133,21 +179,21 @@ export function EnquiryForm({
 
         <Button
           type="submit"
+          disabled={submitting}
           className="h-11 w-full gap-2 rounded-lg bg-navy text-sm font-semibold text-navy-foreground hover:bg-cta hover:text-cta-foreground"
         >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          Send Enquiry
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Submitting...
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" aria-hidden="true" />
+              Send Enquiry
+            </>
+          )}
         </Button>
-
-        {sent && (
-          <p
-            role="status"
-            className="flex items-center gap-2 rounded-lg border border-[#2f7d4a]/25 bg-[#e6f1e6] px-3.5 py-2.5 text-sm font-medium text-[#1d4d2e]"
-          >
-            <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-            WhatsApp has opened with your enquiry.
-          </p>
-        )}
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">
           <a

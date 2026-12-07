@@ -33,6 +33,7 @@ import { Route as SeniorSecondaryRouteImport } from './routes/senior-secondary'
 import { Route as SitemapRouteImport } from './routes/sitemap'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as CampusLifeSlugRouteImport } from './routes/campus-life_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -156,6 +157,11 @@ const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
   path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CampusLifeSlugRoute = CampusLifeSlugRouteImport.update({
   id: '/campus-life_/$slug',
   path: '/campus-life/$slug',
@@ -187,6 +193,7 @@ export interface FileRoutesByFullPath {
   '/sitemap': typeof SitemapRoute
   '/sports': typeof SportsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/thank-you': typeof ThankYouRoute
   '/campus-life/$slug': typeof CampusLifeSlugRoute
 }
 export interface FileRoutesByTo {
@@ -214,6 +221,7 @@ export interface FileRoutesByTo {
   '/sitemap': typeof SitemapRoute
   '/sports': typeof SportsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/thank-you': typeof ThankYouRoute
   '/campus-life/$slug': typeof CampusLifeSlugRoute
 }
 export interface FileRoutesById {
@@ -242,6 +250,7 @@ export interface FileRoutesById {
   '/sitemap': typeof SitemapRoute
   '/sports': typeof SportsRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
+  '/thank-you': typeof ThankYouRoute
   '/campus-life_/$slug': typeof CampusLifeSlugRoute
 }
 export interface FileRouteTypes {
@@ -271,6 +280,7 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sports'
     | '/terms-and-conditions'
+    | '/thank-you'
     | '/campus-life/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -298,6 +308,7 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sports'
     | '/terms-and-conditions'
+    | '/thank-you'
     | '/campus-life/$slug'
   id:
     | '__root__'
@@ -325,6 +336,7 @@ export interface FileRouteTypes {
     | '/sitemap'
     | '/sports'
     | '/terms-and-conditions'
+    | '/thank-you'
     | '/campus-life_/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -353,6 +365,7 @@ export interface RootRouteChildren {
   SitemapRoute: typeof SitemapRoute
   SportsRoute: typeof SportsRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
+  ThankYouRoute: typeof ThankYouRoute
   CampusLifeSlugRoute: typeof CampusLifeSlugRoute
 }
 
@@ -526,6 +539,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/campus-life_/$slug': {
       id: '/campus-life_/$slug'
       path: '/campus-life/$slug'
@@ -561,6 +581,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapRoute: SitemapRoute,
   SportsRoute: SportsRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
+  ThankYouRoute: ThankYouRoute,
   CampusLifeSlugRoute: CampusLifeSlugRoute,
 }
 export const routeTree = rootRouteImport

@@ -1,13 +1,17 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { HeroFilm } from "@/components/site/HeroFilm";
 import { EnquiryForm } from "@/components/site/EnquiryForm";
+import { readLastSubmission } from "@/lib/google-sheets";
+
+const mockNavigate = vi.fn();
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, search, ...props }: { children: React.ReactNode; to: string; search?: { visit?: string } }) => (
     <a href={search?.visit ? `${to}?visit=${search.visit}` : to} {...props}>{children}</a>
   ),
+  useNavigate: () => mockNavigate,
 }));
 
 class ObserverStub { observe() {} unobserve() {} disconnect() {} }
@@ -70,8 +74,9 @@ describe("Homepage two-slide looping video banner", () => {
 });
 
 describe("Visit enquiry", () => {
-  it("passes the requested visit type into the enquiry message", () => {
-    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+  it("saves visit enquiry details and redirects to /thank-you", async () => {
+    mockNavigate.mockReset();
+    window.sessionStorage.clear();
     render(<EnquiryForm title="Schedule a virtual visit" visit="virtual" />);
 
     fireEvent.change(screen.getByPlaceholderText("Parent's name"), { target: { value: "Anitha" } });
@@ -80,8 +85,16 @@ describe("Visit enquiry", () => {
     fireEvent.change(screen.getAllByRole("combobox")[0]!, { target: { value: "Grade 5" } });
     fireEvent.submit(screen.getByRole("button", { name: /send enquiry/i }).closest("form")!);
 
-    const url = String(open.mock.calls[0]?.[0] ?? "");
-    expect(decodeURIComponent(url)).toContain("Visit requested: Virtual visit (online)");
-    open.mockRestore();
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: "/thank-you",
+          search: expect.objectContaining({ type: "enquiry" }),
+        }),
+      );
+    });
+
+    const summary = readLastSubmission();
+    expect(summary?.whatsappText).toContain("Visit requested: Virtual visit (online)");
   });
 });

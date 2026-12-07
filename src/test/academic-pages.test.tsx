@@ -1,6 +1,7 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
+import { readLastSubmission } from "@/lib/google-sheets";
 import { CbseCurriculumPage } from "@/components/site/academics/CbseCurriculumPage";
 import { EarlyYearsPage } from "@/components/site/academics/EarlyYearsPage";
 import { PrimaryPage } from "@/components/site/academics/PrimaryPage";
@@ -8,12 +9,15 @@ import { HighSchoolPage } from "@/components/site/academics/HighSchoolPage";
 import { SeniorSecondaryPage } from "@/components/site/academics/SeniorSecondaryPage";
 import { CompetitiveExamsPage } from "@/components/site/academics/CompetitiveExamsPage";
 
+const mockNavigate = vi.fn();
+
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, ...props }: { children: React.ReactNode; to: string }) => (
     <a href={to} {...props}>
       {children}
     </a>
   ),
+  useNavigate: () => mockNavigate,
 }));
 
 class Obs {
@@ -37,8 +41,9 @@ afterEach(() => {
 });
 
 describe("HeroEnquiryCard and 6 Bespoke Academic Pages", () => {
-  it("validates and submits HeroEnquiryCard with reference code", () => {
-    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+  it("validates and submits HeroEnquiryCard then redirects to /thank-you", async () => {
+    mockNavigate.mockReset();
+    window.sessionStorage.clear();
     render(<HeroEnquiryCard context="Early Years" defaultGrade="Nursery" />);
 
     fireEvent.click(screen.getByRole("button", { name: /Request Callback & Fee Guide/i }));
@@ -55,8 +60,17 @@ describe("HeroEnquiryCard and 6 Bespoke Academic Pages", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: /Request Callback & Fee Guide/i }));
 
-    expect(screen.getByText(/Enquiry received \(HKS-/i)).toBeInTheDocument();
-    expect(openSpy).toHaveBeenCalledTimes(1);
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: "/thank-you",
+          search: expect.objectContaining({ type: "hero_enquiry" }),
+        }),
+      );
+    });
+    const summary = readLastSubmission();
+    expect(summary?.refId).toMatch(/^HKS-/);
+    expect(summary?.name).toBe("Priya Rao");
   });
 
   it("renders CBSE Curriculum with interactive DOB Stage Finder and Growth Pathway", () => {

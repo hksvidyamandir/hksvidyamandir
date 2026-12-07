@@ -1,9 +1,12 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CareerApplicationForm } from "@/components/site/CareerApplicationForm";
 import { CareersPage } from "@/routes/careers";
 import { ALL_CAREER_ROLES, CAREER_DEPARTMENTS, MAX_CV_SIZE_BYTES, validateCvFile } from "@/lib/careers-data";
+import { readLastSubmission } from "@/lib/google-sheets";
 import { NAV } from "@/lib/site";
+
+const mockNavigate = vi.fn();
 
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (opts: unknown) => opts,
@@ -12,6 +15,7 @@ vi.mock("@tanstack/react-router", () => ({
       {children}
     </a>
   ),
+  useNavigate: () => mockNavigate,
 }));
 
 afterEach(cleanup);
@@ -65,7 +69,9 @@ describe("CareerApplicationForm with CV upload", () => {
     ).toBeInTheDocument();
   });
 
-  it("validates required fields, accepts a PDF CV upload, and generates a reference on submit", () => {
+  it("validates required fields, accepts a PDF CV upload, and redirects to /thank-you on submit", async () => {
+    mockNavigate.mockReset();
+    window.sessionStorage.clear();
     render(<CareerApplicationForm />);
 
     // Submitting empty form shows validation errors including CV error
@@ -108,12 +114,19 @@ describe("CareerApplicationForm with CV upload", () => {
     // Submit form
     fireEvent.click(screen.getByRole("button", { name: /Submit Application & CV/i }));
 
-    expect(screen.getByText(/Application Reference · HKS-CAR-/i)).toBeInTheDocument();
-    expect(screen.getByText(/Application ready for Ananya Rao/i)).toBeInTheDocument();
-    expect(screen.getAllByText("Ananya_Rao_CV.pdf").length).toBeGreaterThan(0);
-    expect(screen.getByRole("link", { name: /Email HR & Attach CV/i })).toHaveAttribute(
-      "href",
-      expect.stringContaining("mailto:info@hksvidyamandir.com"),
-    );
+    await waitFor(() => {
+      expect(mockNavigate).toHaveBeenCalledWith(
+        expect.objectContaining({
+          to: "/thank-you",
+          search: expect.objectContaining({ type: "career" }),
+        }),
+      );
+    });
+
+    const summary = readLastSubmission();
+    expect(summary?.refId).toMatch(/^HKS-CAR-/);
+    expect(summary?.name).toBe("Ananya Rao");
+    expect(summary?.cvName).toContain("Ananya_Rao_CV.pdf");
+    expect(summary?.mailtoHref).toContain("mailto:info@hksvidyamandir.com");
   });
 });

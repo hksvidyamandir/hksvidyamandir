@@ -1,11 +1,10 @@
 import { useEffect, useId, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import {
   AlertCircle,
-  CheckCircle2,
   Clock,
   FileText,
-  Mail,
-  MessageCircle,
+  Loader2,
   Phone,
   Send,
   ShieldCheck,
@@ -20,6 +19,11 @@ import {
   formatFileSize,
   validateCvFile,
 } from "@/lib/careers-data";
+import {
+  fileToBase64,
+  saveLastSubmission,
+  submitToGoogleSheet,
+} from "@/lib/google-sheets";
 import { SITE } from "@/lib/site";
 
 type FormValues = {
@@ -48,13 +52,6 @@ const INITIAL_VALUES: FormValues = {
   noticePeriod: "Immediate",
   portfolioUrl: "",
   coverNote: "",
-};
-
-type SubmittedSummary = {
-  refId: string;
-  values: FormValues;
-  cvName: string;
-  cvSize: string;
 };
 
 function validateField(key: FieldKey, values: FormValues, cvFile: File | null): string | null {
@@ -104,6 +101,7 @@ function validateField(key: FieldKey, values: FormValues, cvFile: File | null): 
 
 export function CareerApplicationForm({ selectedRole }: { selectedRole?: string }) {
   const id = useId();
+  const navigate = useNavigate();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const formRef = useRef<HTMLFormElement | null>(null);
 
@@ -116,7 +114,7 @@ export function CareerApplicationForm({ selectedRole }: { selectedRole?: string 
   const [touched, setTouched] = useState<Partial<Record<FieldKey, boolean>>>({});
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({});
   const [announcement, setAnnouncement] = useState("");
-  const [submitted, setSubmitted] = useState<SubmittedSummary | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     if (!selectedRole) return;
@@ -127,7 +125,6 @@ export function CareerApplicationForm({ selectedRole }: { selectedRole?: string 
       delete next.role;
       return next;
     });
-    setSubmitted(null);
   }, [selectedRole]);
 
   const fieldCls =
@@ -210,8 +207,9 @@ export function CareerApplicationForm({ selectedRole }: { selectedRole?: string 
     setAnnouncement("CV file removed.");
   }
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (submitting) return;
 
     const requiredKeys: FieldKey[] = [
       "fullName",
@@ -244,146 +242,69 @@ export function CareerApplicationForm({ selectedRole }: { selectedRole?: string 
       return;
     }
 
+    setSubmitting(true);
     const refId = `HKS-CAR-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const summary: SubmittedSummary = {
-      refId,
-      values: { ...values },
-      cvName: cvFile!.name,
-      cvSize: formatFileSize(cvFile!.size),
-    };
-    setSubmitted(summary);
-    setAnnouncement(`Application received with reference ${refId}.`);
-  }
+    const selectedFile = cvFile!;
+    const cvSize = formatFileSize(selectedFile.size);
+    let cvUrl: string | undefined;
 
-  function buildSummaryText(sub: SubmittedSummary): string {
-    return [
-      `HKS Vidyamandir Career Application (${sub.refId})`,
-      `Role: ${sub.values.role}`,
-      `Name: ${sub.values.fullName}`,
-      `Email: ${sub.values.email}`,
-      `Phone: ${sub.values.phone}`,
-      `Experience: ${sub.values.experience}`,
-      `Qualification: ${sub.values.qualification}`,
-      `Location: ${sub.values.city || "Bengaluru"}`,
-      `Notice Period: ${sub.values.noticePeriod}`,
-      `CV File Attached: ${sub.cvName} (${sub.cvSize})`,
-      sub.values.portfolioUrl ? `LinkedIn / Portfolio: ${sub.values.portfolioUrl}` : "",
-      sub.values.coverNote ? `Note: ${sub.values.coverNote}` : "",
+    try {
+      const cvBase64 = await fileToBase64(selectedFile);
+      const res = await submitToGoogleSheet({
+        formType: "career",
+        refId,
+        data: {
+          ...values,
+          cvName: selectedFile.name,
+          cvMimeType: selectedFile.type || "application/pdf",
+          cvBase64,
+        },
+      });
+      cvUrl = res.cvUrl;
+    } catch {
+      // Proceed to thank-you page even if network sync fails
+    }
+
+    const summaryBody = [
+      `HKS Vidyamandir Career Application (${refId})`,
+      `Role: ${values.role}`,
+      `Name: ${values.fullName}`,
+      `Email: ${values.email}`,
+      `Phone: ${values.phone}`,
+      `Experience: ${values.experience}`,
+      `Qualification: ${values.qualification}`,
+      `Location: ${values.city || "Bengaluru"}`,
+      `Notice Period: ${values.noticePeriod}`,
+      `CV File Attached: ${selectedFile.name} (${cvSize})`,
+      cvUrl ? `CV Link: ${cvUrl}` : "",
+      values.portfolioUrl ? `LinkedIn / Portfolio: ${values.portfolioUrl}` : "",
+      values.coverNote ? `Note: ${values.coverNote}` : "",
     ]
       .filter(Boolean)
       .join("\n");
-  }
 
-  function resetForm() {
-    setValues({ ...INITIAL_VALUES, role: selectedRole ?? "" });
-    setCvFile(null);
-    if (fileInputRef.current) fileInputRef.current.value = "";
-    setTouched({});
-    setErrors({});
-    setSubmitted(null);
-  }
-
-  if (submitted) {
-    const summaryBody = buildSummaryText(submitted);
     const mailtoHref = `mailto:${SITE.email}?subject=${encodeURIComponent(
-      `Career Application: ${submitted.values.role} — ${submitted.values.fullName} (${submitted.refId})`,
-    )}&body=${encodeURIComponent(
-      `${summaryBody}\n\n(Please attach your CV file "${submitted.cvName}" before sending this email.)`,
-    )}`;
-    const whatsappHref = `${SITE.whatsapp}?text=${encodeURIComponent(summaryBody)}`;
+      `Career Application: ${values.role} — ${values.fullName} (${refId})`,
+    )}&body=${encodeURIComponent(summaryBody)}`;
 
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
-      >
-        <div
-          aria-hidden="true"
-          className="h-1.5 w-full bg-gradient-to-r from-[#2f7d4a] via-teal to-gold"
-        />
-        <div className="space-y-6 p-6 sm:p-8">
-          <div className="flex items-start gap-4">
-            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e6f1e6] text-[#1d4d2e]">
-              <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="font-mono text-xs font-semibold tracking-wide text-muted-foreground">
-                Application Reference · {submitted.refId}
-              </p>
-              <h3 className="mt-1 font-display text-2xl font-medium text-navy sm:text-3xl">
-                Application ready for {submitted.values.fullName}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                Your application for <strong className="text-navy">{submitted.values.role}</strong>{" "}
-                with CV <strong className="text-navy">{submitted.cvName}</strong> ({submitted.cvSize})
-                has been recorded. Send it directly to our HR team by email or WhatsApp below so we
-                can fast-track your review.
-              </p>
-            </div>
-          </div>
+    saveLastSubmission({
+      formType: "career",
+      refId,
+      name: values.fullName,
+      whatsappText: summaryBody,
+      mailtoHref,
+      cvName: `${selectedFile.name} (${cvSize})`,
+      cvUrl,
+      details: [
+        { label: "Position", value: values.role },
+        { label: "Experience & Qualification", value: `${values.experience} · ${values.qualification}` },
+        { label: "Contact", value: `${values.phone} · ${values.email}` },
+        { label: "Availability", value: values.noticePeriod },
+      ],
+    });
 
-          <dl className="grid gap-3 rounded-xl border border-border bg-background p-4 text-sm sm:grid-cols-2">
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">Position</dt>
-              <dd className="mt-0.5 font-semibold text-navy">{submitted.values.role}</dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">Attached CV</dt>
-              <dd className="mt-0.5 flex items-center gap-1.5 font-semibold text-navy">
-                <FileText className="h-4 w-4 shrink-0 text-cta" aria-hidden="true" />
-                <span className="truncate">{submitted.cvName}</span>
-                <span className="shrink-0 text-xs font-normal text-muted-foreground">
-                  ({submitted.cvSize})
-                </span>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">Experience &amp; Qualification</dt>
-              <dd className="mt-0.5 text-foreground">
-                {submitted.values.experience} · {submitted.values.qualification}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs font-medium text-muted-foreground">Contact &amp; Availability</dt>
-              <dd className="mt-0.5 text-foreground">
-                {submitted.values.phone} · {submitted.values.noticePeriod}
-              </dd>
-            </div>
-          </dl>
-
-          <div className="flex flex-wrap gap-3">
-            <Button
-              asChild
-              className="h-11 gap-2 rounded-lg bg-navy px-5 text-sm font-semibold text-navy-foreground hover:bg-cta hover:text-cta-foreground"
-            >
-              <a href={mailtoHref}>
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                Email HR &amp; Attach CV
-              </a>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="h-11 gap-2 rounded-lg border-navy/25 px-5 text-sm font-semibold text-navy hover:bg-cream"
-            >
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="h-4 w-4 text-[#2f7d4a]" aria-hidden="true" />
-                Send Summary on WhatsApp
-              </a>
-            </Button>
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={resetForm}
-              className="h-11 rounded-lg px-4 text-sm font-medium text-muted-foreground hover:text-navy"
-            >
-              Submit another application
-            </Button>
-          </div>
-        </div>
-      </div>
-    );
+    setSubmitting(false);
+    void navigate({ to: "/thank-you", search: { type: "career", ref: refId } });
   }
 
   return (
@@ -803,10 +724,20 @@ export function CareerApplicationForm({ selectedRole }: { selectedRole?: string 
 
         <Button
           type="submit"
+          disabled={submitting}
           className="h-12 w-full gap-2 rounded-lg bg-navy text-sm font-semibold text-navy-foreground hover:bg-cta hover:text-cta-foreground"
         >
-          <Send className="h-4 w-4" aria-hidden="true" />
-          Submit Application &amp; CV
+          {submitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Uploading CV &amp; Submitting...
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" aria-hidden="true" />
+              Submit Application &amp; CV
+            </>
+          )}
         </Button>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 text-xs text-muted-foreground">

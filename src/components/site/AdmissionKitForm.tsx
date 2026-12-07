@@ -1,16 +1,16 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { MotionConfig, motion } from "motion/react";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
-  CheckCircle2,
+  Loader2,
   Plus,
-  Printer,
   Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { saveLastSubmission, submitToGoogleSheet } from "@/lib/google-sheets";
 import { SITE } from "@/lib/site";
 
 const GRADES = [
@@ -395,10 +395,11 @@ function YesNoToggle({
 }
 
 export function AdmissionKitForm() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [data, setData] = useState<AdmissionFormState>(INITIAL_STATE);
   const [error, setError] = useState<string | null>(null);
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const patch = <K extends keyof AdmissionFormState>(key: K, value: AdmissionFormState[K]) => {
     setError(null);
@@ -480,21 +481,49 @@ export function AdmissionKitForm() {
     );
   }
 
-  function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
+    if (submitting) return;
     const err = validateStep(4);
     if (err) {
       setError(err);
       return;
     }
+    setSubmitting(true);
     const ref = `HKS-${data.enrollmentYear.slice(0, 4)}-${Math.floor(1000 + Math.random() * 9000)}`;
-    setSubmittedRef(ref);
-  }
 
-  function openWhatsAppSummary() {
+    try {
+      await submitToGoogleSheet({
+        formType: "admission_kit",
+        refId: ref,
+        data: {
+          enrollmentYear: data.enrollmentYear,
+          entryClass: data.entryClass,
+          fullName,
+          gender: data.gender,
+          dob: data.dob,
+          ageJune1,
+          motherName: data.motherName,
+          motherMobile: data.motherMobile,
+          motherEmail: data.motherEmail,
+          fatherName: data.fatherName,
+          fatherMobile: data.fatherMobile,
+          fatherEmail: data.fatherEmail,
+          permanentAddress: data.permanentAddress,
+          prevSchoolName: data.prevSchoolName,
+          secondLanguage: data.secondLanguage,
+          transportRequired: data.transportRequired,
+          parentSignName: data.parentSignName,
+          raw: data,
+        },
+      });
+    } catch {
+      // Proceed to thank-you page even if network sync fails
+    }
+
     const parentContact = data.motherMobile || data.fatherMobile;
     const summary = [
-      `HKS Vidyamandir Online Admission Application (${submittedRef ?? "Draft"})`,
+      `HKS Vidyamandir Online Admission Application (${ref})`,
       `Learner: ${fullName} (${data.gender}, DOB: ${data.dob}, Age on 1 Jun: ${ageJune1})`,
       `Entry Class: ${data.entryClass} · Academic Year: ${data.enrollmentYear}`,
       `Parents: ${[data.motherName, data.fatherName].filter(Boolean).join(" & ")}`,
@@ -502,78 +531,25 @@ export function AdmissionKitForm() {
       `Second Language: ${data.secondLanguage} · Transport: ${data.transportRequired}`,
       `Undertaking signed by: ${data.parentSignName}`,
     ].join("\n");
-    window.open(`${SITE.whatsapp}?text=${encodeURIComponent(summary)}`, "_blank", "noopener,noreferrer");
-  }
 
-  if (submittedRef) {
-    return (
-      <div className="rounded-xl border border-border bg-card p-8 md:p-10">
-        <div className="flex items-start gap-4">
-          <CheckCircle2 className="mt-1 h-7 w-7 shrink-0 text-navy" strokeWidth={1.5} />
-          <div>
-            <p className="font-mono text-xs tabular-nums text-muted-foreground">
-              Application Reference · {submittedRef}
-            </p>
-            <h3 className="mt-1 font-display text-2xl font-medium text-navy md:text-3xl">
-              Admission Kit prepared for {fullName}
-            </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Your 5-step Students Admission Kit details have been compiled. Send this summary to
-              our admissions desk on WhatsApp or print a copy to carry along with your original
-              documents during your campus visit.
-            </p>
-          </div>
-        </div>
+    saveLastSubmission({
+      formType: "admission_kit",
+      refId: ref,
+      name: data.parentSignName || fullName,
+      whatsappText: summary,
+      details: [
+        { label: "Learner", value: fullName },
+        { label: "Entry Class & Year", value: `${data.entryClass} · ${data.enrollmentYear}` },
+        { label: "Parent / Guardian", value: data.parentSignName },
+        {
+          label: "Second Language & Transport",
+          value: `${data.secondLanguage} · Transport: ${data.transportRequired}`,
+        },
+      ],
+    });
 
-        <dl className="mt-6 grid gap-4 border-y border-border py-6 text-sm sm:grid-cols-3">
-          <div>
-            <dt className="text-xs text-muted-foreground">Entry Class &amp; Year</dt>
-            <dd className="mt-1 font-medium text-navy">
-              {data.entryClass} · {data.enrollmentYear}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Parent / Guardian</dt>
-            <dd className="mt-1 font-medium text-navy">{data.parentSignName}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-muted-foreground">Second Language &amp; Transport</dt>
-            <dd className="mt-1 font-medium text-navy">
-              {data.secondLanguage} · Transport: {data.transportRequired}
-            </dd>
-          </div>
-        </dl>
-
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Button
-            type="button"
-            onClick={openWhatsAppSummary}
-            className="h-10 rounded-lg bg-navy px-5 text-sm font-medium text-navy-foreground hover:bg-navy/90"
-          >
-            Send summary to Admissions (WhatsApp)
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => window.print()}
-            className="h-10 rounded-lg border-border px-4 text-sm font-medium text-navy"
-          >
-            <Printer className="mr-2 h-4 w-4" strokeWidth={1.5} />
-            Print copy
-          </Button>
-          <button
-            type="button"
-            onClick={() => {
-              setSubmittedRef(null);
-              setStep(0);
-            }}
-            className="ml-auto text-sm font-medium text-muted-foreground hover:text-navy"
-          >
-            Edit application
-          </button>
-        </div>
-      </div>
-    );
+    setSubmitting(false);
+    void navigate({ to: "/thank-you", search: { type: "admission_kit", ref } });
   }
 
   return (
@@ -1850,10 +1826,20 @@ export function AdmissionKitForm() {
             ) : (
               <Button
                 type="submit"
+                disabled={submitting}
                 className="h-10 rounded-lg bg-navy px-6 text-sm font-medium text-navy-foreground hover:bg-navy/90"
               >
-                Complete &amp; generate application
-                <Check className="ml-1.5 h-4 w-4" strokeWidth={1.5} />
+                {submitting ? (
+                  <>
+                    <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden="true" />
+                    Submitting application...
+                  </>
+                ) : (
+                  <>
+                    Complete &amp; generate application
+                    <Check className="ml-1.5 h-4 w-4" strokeWidth={1.5} />
+                  </>
+                )}
               </Button>
             )}
           </div>

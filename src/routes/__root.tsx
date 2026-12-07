@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
+import { captureAttribution } from "@/lib/google-sheets";
 import { SITE } from "@/lib/site";
 
 function NotFoundComponent() {
@@ -145,6 +146,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useEffect(() => {
+    captureAttribution();
     const block = (e: Event) => e.preventDefault();
     const blockKeys = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") e.preventDefault(); };
     const blockDrag = (e: DragEvent) => { if (e.target instanceof HTMLImageElement || e.target instanceof HTMLVideoElement) e.preventDefault(); };
