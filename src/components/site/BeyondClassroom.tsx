@@ -39,23 +39,21 @@ export function BeyondClassroom() {
       <TabsList className="beyond-tabs" aria-label="Explore the four Vidyas">{groups.map(({ id, name, Icon }) => <TabsTrigger key={id} value={id} className="beyond-tab"><Icon /><span>{name}</span></TabsTrigger>)}</TabsList>
       {groups.map(({ id, name, to, subtitle, topics }) => <TabsContent key={id} value={id} className="beyond-panel">
         <div className="beyond-panel-heading">
-          <div>
-            <h3>{subtitle}</h3>
-            <span className="mt-1 block text-xs text-muted-foreground">{name} / {String(topics.length).padStart(2, "0")} co-curricular experiences</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link to={to} className="inline-flex items-center gap-1.5 text-sm font-bold text-navy transition hover:text-cta">
-              Explore {name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link to="/campus-life" className="inline-flex items-center gap-1.5 rounded-full border border-border px-3.5 py-1.5 text-xs font-semibold text-foreground transition hover:border-navy hover:text-navy">
-              All Co-Curricular
-            </Link>
-          </div>
+          <h3>{subtitle}</h3>
+          <span>{name} / {String(topics.length).padStart(2, "0")} co-curricular experiences</span>
         </div>
         <div className="beyond-topics">{topics.map((topic, index) => <article key={topic.title} className="beyond-topic">
           <div className="beyond-topic-photo"><img src={topic.image} alt={topic.alt} loading="lazy" width={756} height={756} /><span>{String(index + 1).padStart(2, "0")} / {name}</span></div>
           <div className="beyond-topic-copy"><span className="beyond-topic-label">{name}</span><h4>{topic.title}</h4><p>{topic.text}</p><Button asChild variant="ghost" className="beyond-topic-action"><Link to={topic.to} aria-label={`Explore ${topic.title}`}>Explore more<ArrowRight aria-hidden="true" /></Link></Button></div>
         </article>)}</div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <Link to={to} className="inline-flex items-center gap-1.5 text-sm font-bold text-navy transition hover:text-cta">
+            Explore {name} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link to="/campus-life" className="inline-flex items-center gap-1.5 rounded-full border border-border px-4 py-1.5 text-xs font-semibold text-foreground transition hover:border-navy hover:text-navy">
+            All Co-Curricular
+          </Link>
+        </div>
       </TabsContent>)}
     </Tabs>
   </div></section>;

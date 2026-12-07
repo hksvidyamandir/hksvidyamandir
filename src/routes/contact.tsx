@@ -32,14 +32,16 @@ function Contact() {
     <>
       <PageHero crumb="Contact" eyebrow="Get in touch" title="We'd love to welcome you" intro="Education for a better tomorrow - reach out, visit, or send us an enquiry." image={img.building} showForm={false} />
       <Section>
-        <div className="grid grid-cols-1 md:grid-cols-none gap-10 lg:grid-cols-2">
-          <div className="min-w-0 md:min-w-auto space-y-4">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2">
+          <div className="min-w-0 space-y-4">
             {cards.map((c) => {
               const inner = (<><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cream text-primary">{c.i}</span><span className="min-w-0 md:min-w-auto"><span className="block text-sm font-bold uppercase tracking-wider text-flame">{c.t}</span><span className="block text-navy font-semibold [overflow-wrap:anywhere] md:[overflow-wrap:break-word]">{c.v}</span></span></>);
               return c.h ? <a key={c.t} href={c.h} target={c.h.startsWith("http") ? "_blank" : undefined} rel="noreferrer" className="grid grid-cols-[auto_minmax(0,1fr)] md:flex gap-4 rounded-2xl border border-border bg-card p-5 hover:shadow-soft transition">{inner}</a> : <div key={c.t} className="grid grid-cols-[auto_minmax(0,1fr)] md:flex gap-4 rounded-2xl border border-border bg-card p-5">{inner}</div>;
             })}
           </div>
-          <EnquiryForm title={visit ? visitTitles[visit] : "Send us a message"} visit={visit} />
+          <div className="min-w-0 lg:sticky lg:top-28">
+            <EnquiryForm title={visit ? visitTitles[visit] : "Send us a message"} visit={visit} />
+          </div>
         </div>
         <iframe title="Map to HKS Vidyamandir" src={SITE.mapsEmbed} loading="lazy" className="mt-12 h-[420px] w-full rounded-3xl border-0 shadow-soft" />
       </Section>

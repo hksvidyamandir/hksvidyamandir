@@ -62,5 +62,6 @@ export const NAV: NavGroup[] = [
     ],
   },
   { label: "Admissions", to: "/admissions" },
+  { label: "Careers", to: "/careers" },
   { label: "Contact", to: "/contact" },
 ];
