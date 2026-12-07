@@ -1,23 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { img } from "@/assets/site";
 
 const SLIDES = [
   {
     id: "admissions",
-    src: "/media/hks-admissions-hero-banner-v2.mp4",
+    desktopSrc: "/media/hks-admissions-hero-desktop.mp4",
+    mobileSrc: "/media/hks-admissions-hero-mobile.mp4",
     label: "HKS Vidyamandir Admissions Banner",
     bg: "#091d42",
-    backdropImage: null,
   },
   {
     id: "legacy",
-    src: "/media/hks-legacy-building-banner.mp4",
+    desktopSrc: "/media/hks-legacy-hero-desktop.mp4",
+    mobileSrc: "/media/hks-legacy-hero-mobile.mp4",
     label: "HKS Vidyamandir Campus Legacy Banner",
     bg: "#101a38",
-    backdropImage: img.building,
   },
 ] as const;
+
+const DESKTOP_MEDIA = "(min-width: 768px)";
+
+function safePlay(vid: HTMLVideoElement | null) {
+  if (!vid) return;
+  vid.muted = true;
+  const p = vid.play();
+  if (p && typeof p.catch === "function") {
+    void p.catch(() => {});
+  }
+}
 
 export function HeroFilm() {
   const [active, setActive] = useState(0);
@@ -28,13 +38,31 @@ export function HeroFilm() {
   const go = (delta: number) => setActive((idx) => (idx + delta + count) % count);
 
   useEffect(() => {
-    const vid = videoRefs.current[active];
-    if (!vid) return;
-    vid.muted = true;
-    const p = vid.play();
-    if (p && typeof p.catch === "function") {
-      void p.catch(() => {});
-    }
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mql = window.matchMedia(DESKTOP_MEDIA);
+
+    const syncSources = (isDesktop: boolean, forceReload: boolean) => {
+      SLIDES.forEach((slide, idx) => {
+        const vid = videoRefs.current[idx];
+        if (!vid) return;
+        const target = isDesktop ? slide.desktopSrc : slide.mobileSrc;
+        const alreadyLoaded = Boolean(vid.currentSrc && vid.currentSrc.endsWith(target));
+        if (forceReload || (!alreadyLoaded && vid.currentSrc)) {
+          vid.src = target;
+          if (typeof vid.load === "function") vid.load();
+          safePlay(vid);
+        }
+      });
+    };
+
+    syncSources(mql.matches, false);
+    const onChange = (e: MediaQueryListEvent) => syncSources(e.matches, true);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    safePlay(videoRefs.current[active] ?? null);
   }, [active]);
 
   return (
@@ -76,21 +104,12 @@ export function HeroFilm() {
             aria-label={`${idx + 1} of ${count}: ${slide.label}`}
             aria-hidden={active !== idx}
             style={{ backgroundColor: slide.bg }}
-            className="relative flex w-full shrink-0 items-center justify-center overflow-hidden aspect-video max-h-[calc(100svh-5rem)] lg:max-h-[calc(100svh-8.25rem)]"
+            className="relative w-full shrink-0 overflow-hidden aspect-[4/5] md:aspect-[1920/760]"
           >
-            {slide.backdropImage && (
-              <img
-                src={slide.backdropImage}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover blur-2xl brightness-75"
-              />
-            )}
             <video
               ref={(el) => {
                 videoRefs.current[idx] = el;
               }}
-              src={slide.src}
               autoPlay
               muted
               loop
@@ -99,8 +118,11 @@ export function HeroFilm() {
               controlsList="nodownload noplaybackrate"
               disablePictureInPicture
               aria-label={slide.label}
-              className="relative z-10 h-full w-auto max-w-full aspect-video object-contain"
-            />
+              className="block h-full w-full object-cover"
+            >
+              <source media={DESKTOP_MEDIA} src={slide.desktopSrc} type="video/mp4" />
+              <source src={slide.mobileSrc} type="video/mp4" />
+            </video>
           </div>
         ))}
       </div>
