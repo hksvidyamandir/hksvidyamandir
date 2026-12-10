@@ -59,8 +59,8 @@ export function SchoolChat() {
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-2 px-4 pb-3 text-xs font-semibold text-navy">
           <Link to="/admissions" onClick={close}>Admissions</Link>
-          <Link to="/academics" onClick={close}>Academics</Link>
-          <Link to="/campus-life" onClick={close}>Campus Life</Link>
+          <Link to="/cbse-school-academics-in-bangalore" onClick={close}>Academics</Link>
+          <Link to="/co-curricular-activities-in-schools-in-bangalore" onClick={close}>Campus Life</Link>
           <Link to="/contact" search={{ visit: "virtual" }} onClick={close}>Virtual visit</Link>
           <Link to="/contact" search={{ visit: "tour" }} onClick={close}>Campus tour</Link>
           <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">Speak with our team ↗</a>

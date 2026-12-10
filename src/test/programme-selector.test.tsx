@@ -10,7 +10,7 @@ afterEach(cleanup);
 
 describe("Programme selection", () => {
   const choices = ["Early Years", "Primary", "High School", "Senior Secondary"];
-  const hrefs = ["/early-years", "/primary", "/high-school", "/senior-secondary"];
+  const hrefs = ["/preschool-in-bangalore", "/cbse-class-5-4-3-schools-in-bangalore", "/cbse-class-10-9-8-7-6-schools-in-bangalore", "/cbse-class-11-12-schools-in-bangalore"];
   const images = [programmePhotos.early, programmePhotos.primary, programmePhotos.high, programmePhotos.senior];
   choices.forEach((name, index) => {
     it(`shows only the linked detail and matching photo for ${name}`, () => {

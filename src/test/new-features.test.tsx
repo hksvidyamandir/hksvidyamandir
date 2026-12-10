@@ -20,7 +20,7 @@ afterEach(cleanup);
 
 describe("Navigation Co-Curricular rename", () => {
   it("labels the former Campus Life menu item as Co-Curricular", () => {
-    expect(NAV.some((g) => g.label === "Co-Curricular" && g.to === "/campus-life")).toBe(true);
+    expect(NAV.some((g) => g.label === "Co-Curricular" && g.to === "/co-curricular-activities-in-schools-in-bangalore")).toBe(true);
     expect(NAV.some((g) => g.label === "Campus Life")).toBe(false);
   });
 });

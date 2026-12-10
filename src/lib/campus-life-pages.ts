@@ -194,8 +194,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Environmental and Sustainability Learning Zone", text: "Hands-on learning about nature, ecology, conservation and sustainable living." },
     ],
     relatedLinks: [
-      { label: "Creative, Speech & Enterprise", to: "/campus-life/creative-speech-enterprise" },
-      { label: "All Experiential Learning", to: "/experiential-learning" },
+      { label: "Creative, Speech & Enterprise", to: "/cbse-school-public-speaking-programs-in-bangalore" },
+      { label: "All Experiential Learning", to: "/experiential-learning-schools-in-bangalore" },
     ],
   },
   {
@@ -228,8 +228,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Heritage and Cultural Learning Zone", text: "Celebrating Karnataka's and India's rich art, history, music and cultural heritage." },
     ],
     relatedLinks: [
-      { label: "Immersive & Discovery Zones", to: "/campus-life/immersive-discovery-zones" },
-      { label: "Samskriti Vidya", to: "/samskriti-vidya" },
+      { label: "Immersive & Discovery Zones", to: "/international-schools-with-vr-rooms-in-bangalore" },
+      { label: "Samskriti Vidya", to: "/arts-culture-school-in-bangalore" },
     ],
   },
 
@@ -274,8 +274,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Maker Space and Design Lab", text: "Building real prototypes with tools, materials and design thinking." },
     ],
     relatedLinks: [
-      { label: "Core Science & Math Labs", to: "/campus-life/core-science-math-labs" },
-      { label: "Technology, AI & Maker Labs", to: "/campus-life/technology-ai-maker-labs" },
+      { label: "Core Science & Math Labs", to: "/cbse-school-science-labs-in-bangalore" },
+      { label: "Technology, AI & Maker Labs", to: "/cbse-school-coding-classes-in-bangalore" },
     ],
   },
   {
@@ -311,8 +311,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "STEM Labs", text: "Integrated science and mathematics problem-solving workshops." },
     ],
     relatedLinks: [
-      { label: "Technology, AI & Maker Labs", to: "/campus-life/technology-ai-maker-labs" },
-      { label: "All Laboratories", to: "/campus-life/laboratories" },
+      { label: "Technology, AI & Maker Labs", to: "/cbse-school-coding-classes-in-bangalore" },
+      { label: "All Laboratories", to: "/cbse-school-labs-in-bangalore" },
     ],
   },
   {
@@ -348,8 +348,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Maker Space and Design Lab", text: "Building real objects with design thinking, tools and prototyping." },
     ],
     relatedLinks: [
-      { label: "Core Science & Math Labs", to: "/campus-life/core-science-math-labs" },
-      { label: "Anubhav Vidya", to: "/anubhav-vidya" },
+      { label: "Core Science & Math Labs", to: "/cbse-school-science-labs-in-bangalore" },
+      { label: "Anubhav Vidya", to: "/stem-schools-in-bangalore" },
     ],
   },
 
@@ -386,8 +386,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Student Achievements & Recognition", text: "Celebrating participation, growth, medals and academic milestones." },
     ],
     relatedLinks: [
-      { label: "Preparation & Grade 4+ Tracks", to: "/campus-life/olympiad-tracks" },
-      { label: "International Olympiads & MUN", to: "/campus-life/international-olympiads-mun" },
+      { label: "Preparation & Grade 4+ Tracks", to: "/imo-nso-olympiad-classes-in-bangalore" },
+      { label: "International Olympiads & MUN", to: "/model-united-nations-schools-in-bangalore" },
     ],
   },
   {
@@ -425,8 +425,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "General Knowledge Olympiad (Grade 4+)", text: "Current affairs, world awareness and analytical trivia from Grade 4." },
     ],
     relatedLinks: [
-      { label: "International Olympiads & MUN", to: "/campus-life/international-olympiads-mun" },
-      { label: "Competitive Exams", to: "/competitive-exams" },
+      { label: "International Olympiads & MUN", to: "/model-united-nations-schools-in-bangalore" },
+      { label: "Competitive Exams", to: "/competitive-exam-school-in-bangalore" },
     ],
   },
   {
@@ -461,8 +461,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Model United Nations (MUN)", text: "Research, diplomacy, resolution drafting and public speaking." },
     ],
     relatedLinks: [
-      { label: "Preparation & Grade 4+ Tracks", to: "/campus-life/olympiad-tracks" },
-      { label: "International Exams & Admissions", to: "/campus-life/international-exams" },
+      { label: "Preparation & Grade 4+ Tracks", to: "/imo-nso-olympiad-classes-in-bangalore" },
+      { label: "International Exams & Admissions", to: "/sat-ielts-coaching-school-in-bangalore" },
     ],
   },
 
@@ -502,8 +502,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Adventure & Outdoor Activities", text: "Outdoor challenges and camps that build resilience and teamwork." },
     ],
     relatedLinks: [
-      { label: "Indoor, Wellness & Olympic Sports", to: "/campus-life/indoor-wellness-olympic-sports" },
-      { label: "Khel Vidya", to: "/khel-vidya" },
+      { label: "Indoor, Wellness & Olympic Sports", to: "/indoor-sports-yoga-schools-in-bangalore" },
+      { label: "Khel Vidya", to: "/school-sports-programs-in-bangalore" },
     ],
   },
   {
@@ -541,8 +541,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Other Olympic Sports", text: "Structured exposure to Olympic-style individual and team disciplines." },
     ],
     relatedLinks: [
-      { label: "Coaching & Outdoor Sports", to: "/campus-life/outdoor-sports" },
-      { label: "Sports & Fitness", to: "/sports" },
+      { label: "Coaching & Outdoor Sports", to: "/outdoor-sports-coaching-schools-in-bangalore" },
+      { label: "Sports & Fitness", to: "/cbse-schools-with-sports-facilities-in-bangalore" },
     ],
   },
 
@@ -578,8 +578,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Mock Tests & Performance Assessments", text: "Regular practice tests with detailed progress feedback and mentoring." },
     ],
     relatedLinks: [
-      { label: "International Exams & Admissions", to: "/campus-life/international-exams" },
-      { label: "Competitive Exams Overview", to: "/competitive-exams" },
+      { label: "International Exams & Admissions", to: "/sat-ielts-coaching-school-in-bangalore" },
+      { label: "Competitive Exams Overview", to: "/competitive-exam-school-in-bangalore" },
     ],
   },
   {
@@ -614,8 +614,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "TOEFL & IELTS", text: "Academic English proficiency coaching for study and work abroad." },
     ],
     relatedLinks: [
-      { label: "National Exams & Foundations", to: "/campus-life/national-exams" },
-      { label: "Senior Secondary", to: "/senior-secondary" },
+      { label: "National Exams & Foundations", to: "/neet-jee-cuet-coaching-school-in-bangalore" },
+      { label: "Senior Secondary", to: "/cbse-class-11-12-schools-in-bangalore" },
     ],
   },
 
@@ -650,8 +650,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Community Engagement", text: "Service projects that build compassion, civic awareness and responsibility." },
     ],
     relatedLinks: [
-      { label: "Leadership & Life Skills", to: "/campus-life/leadership-life-skills" },
-      { label: "Clubs, Arts & Expression", to: "/campus-life/clubs-arts-expression" },
+      { label: "Leadership & Life Skills", to: "/life-skills-leadership-school-in-bangalore" },
+      { label: "Clubs, Arts & Expression", to: "/school-clubs-arts-activities-in-bangalore" },
     ],
   },
   {
@@ -689,8 +689,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Student Leadership Council", text: "Giving students an active voice in shaping school life." },
     ],
     relatedLinks: [
-      { label: "Clubs, Arts & Expression", to: "/campus-life/clubs-arts-expression" },
-      { label: "Krishi Vidya", to: "/krishi-vidya" },
+      { label: "Clubs, Arts & Expression", to: "/school-clubs-arts-activities-in-bangalore" },
+      { label: "Krishi Vidya", to: "/schools-with-organic-farming-in-bangalore" },
     ],
   },
   {
@@ -728,8 +728,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Art & Craft", text: "Drawing, painting, sculpture and hands-on craftwork." },
     ],
     relatedLinks: [
-      { label: "Leadership & Life Skills", to: "/campus-life/leadership-life-skills" },
-      { label: "Samskriti Vidya", to: "/samskriti-vidya" },
+      { label: "Leadership & Life Skills", to: "/life-skills-leadership-school-in-bangalore" },
+      { label: "Samskriti Vidya", to: "/arts-culture-school-in-bangalore" },
     ],
   },
 
@@ -768,8 +768,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Safety & Security Measures", text: "CCTV monitoring, trained security staff and a protected campus perimeter." },
     ],
     relatedLinks: [
-      { label: "Learning & Campus Infrastructure", to: "/campus-life/learning-campus-infrastructure" },
-      { label: "Health, Support & Safety", to: "/campus-life/health-support-safety" },
+      { label: "Learning & Campus Infrastructure", to: "/smart-classroom-schools-in-bangalore" },
+      { label: "Health, Support & Safety", to: "/school-health-safety-in-bangalore" },
     ],
   },
   {
@@ -802,7 +802,7 @@ const PAGES: CampusLifePageData[] = [
       { title: "Cafeteria & Dining Facilities", text: "Clean, hygienic dining spaces supporting healthy daily habits." },
     ],
     relatedLinks: [
-      { label: "Health, Support & Safety", to: "/campus-life/health-support-safety" },
+      { label: "Health, Support & Safety", to: "/school-health-safety-in-bangalore" },
       { label: "Campus & Gallery", to: "/campus" },
     ],
   },
@@ -836,7 +836,7 @@ const PAGES: CampusLifePageData[] = [
       { title: "Safety & Security Measures", text: "CCTV monitoring, trained security staff and strict campus entry protocols." },
     ],
     relatedLinks: [
-      { label: "Learning & Campus Infrastructure", to: "/campus-life/learning-campus-infrastructure" },
+      { label: "Learning & Campus Infrastructure", to: "/smart-classroom-schools-in-bangalore" },
       { label: "Contact & Visit Us", to: "/contact" },
     ],
   },
@@ -874,8 +874,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Newsletters & Student Initiatives", text: "Regular school newsletters and community projects led by students." },
     ],
     relatedLinks: [
-      { label: "Celebrations, Exhibitions & Trips", to: "/campus-life/celebrations-exhibitions-trips" },
-      { label: "Recognition, Tours & Initiatives", to: "/campus-life/recognition-tours-initiatives" },
+      { label: "Celebrations, Exhibitions & Trips", to: "/school-field-trips-exhibitions-in-bangalore" },
+      { label: "Recognition, Tours & Initiatives", to: "/school-awards-recognition-in-bangalore" },
     ],
   },
   {
@@ -911,8 +911,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Workshops & Guest Lectures", text: "Interactive sessions with visiting authors, scientists and mentors." },
     ],
     relatedLinks: [
-      { label: "Recognition, Tours & Initiatives", to: "/campus-life/recognition-tours-initiatives" },
-      { label: "Samskriti Vidya", to: "/samskriti-vidya" },
+      { label: "Recognition, Tours & Initiatives", to: "/school-awards-recognition-in-bangalore" },
+      { label: "Samskriti Vidya", to: "/arts-culture-school-in-bangalore" },
     ],
   },
   {
@@ -947,7 +947,7 @@ const PAGES: CampusLifePageData[] = [
       { title: "Student Projects & Initiatives", text: "Encouraging learners to lead social, green and creative projects." },
     ],
     relatedLinks: [
-      { label: "Celebrations, Exhibitions & Trips", to: "/campus-life/celebrations-exhibitions-trips" },
+      { label: "Celebrations, Exhibitions & Trips", to: "/school-field-trips-exhibitions-in-bangalore" },
       { label: "Admissions", to: "/admissions" },
     ],
   },
@@ -988,8 +988,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Day Care & Extended Care", text: "Safe, supervised care before and after regular school hours." },
     ],
     relatedLinks: [
-      { label: "After-School, Camps & Care", to: "/campus-life/after-school-camps-care" },
-      { label: "Enrichment & Parent Sessions", to: "/campus-life/enrichment-parent-sessions" },
+      { label: "After-School, Camps & Care", to: "/summer-camp-for-kids-in-bangalore" },
+      { label: "Enrichment & Parent Sessions", to: "/parenting-workshops-in-bangalore" },
     ],
   },
   {
@@ -1023,7 +1023,7 @@ const PAGES: CampusLifePageData[] = [
       { title: "Day Care & Extended Care", text: "Safe, warm, supervised care before and after regular school timings." },
     ],
     relatedLinks: [
-      { label: "Enrichment & Parent Sessions", to: "/campus-life/enrichment-parent-sessions" },
+      { label: "Enrichment & Parent Sessions", to: "/parenting-workshops-in-bangalore" },
       { label: "Contact Admissions", to: "/contact" },
     ],
   },
@@ -1057,8 +1057,8 @@ const PAGES: CampusLifePageData[] = [
       { title: "Parent Workshops", text: "Interactive sessions on study habits, screen balance and managing exam stress." },
     ],
     relatedLinks: [
-      { label: "After-School, Camps & Care", to: "/campus-life/after-school-camps-care" },
-      { label: "All Additional Services", to: "/campus-life/additional-services" },
+      { label: "After-School, Camps & Care", to: "/summer-camp-for-kids-in-bangalore" },
+      { label: "All Additional Services", to: "/after-school-programs-in-bangalore" },
     ],
   },
 ];

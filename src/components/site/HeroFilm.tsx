@@ -83,7 +83,9 @@ export function HeroFilm() {
         }
       }}
     >
-      <h1 className="sr-only">HKS Vidyamandir</h1>
+      <h1 className="sr-only">
+        Best CBSE Schools in Bangalore — HKS Vidyamandir, Kengeri (Nursery to Grade 12)
+      </h1>
 
       <div
         className="flex w-full transition-transform duration-500 ease-out"

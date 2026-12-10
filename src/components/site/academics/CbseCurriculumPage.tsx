@@ -37,23 +37,23 @@ const GLANCE: GlanceItem[] = [
 const DOB_STAGES: ReadonlyArray<{
   grade: string;
   stage: string;
-  to: "/early-years" | "/primary" | "/high-school" | "/senior-secondary";
+  to: "/preschool-in-bangalore" | "/cbse-class-5-4-3-schools-in-bangalore" | "/cbse-class-10-9-8-7-6-schools-in-bangalore" | "/cbse-class-11-12-schools-in-bangalore";
 }> = [
-  { grade: "Nursery", stage: "Early Years", to: "/early-years" },
-  { grade: "LKG", stage: "Early Years", to: "/early-years" },
-  { grade: "UKG", stage: "Early Years", to: "/early-years" },
-  { grade: "Grade 1", stage: "Early Years", to: "/early-years" },
-  { grade: "Grade 2", stage: "Early Years", to: "/early-years" },
-  { grade: "Grade 3", stage: "Primary", to: "/primary" },
-  { grade: "Grade 4", stage: "Primary", to: "/primary" },
-  { grade: "Grade 5", stage: "Primary", to: "/primary" },
-  { grade: "Grade 6", stage: "Middle School", to: "/high-school" },
-  { grade: "Grade 7", stage: "Middle School", to: "/high-school" },
-  { grade: "Grade 8", stage: "Middle School", to: "/high-school" },
-  { grade: "Grade 9", stage: "High School", to: "/high-school" },
-  { grade: "Grade 10", stage: "High School", to: "/high-school" },
-  { grade: "Grade 11", stage: "Senior Secondary", to: "/senior-secondary" },
-  { grade: "Grade 12", stage: "Senior Secondary", to: "/senior-secondary" },
+  { grade: "Nursery", stage: "Early Years", to: "/preschool-in-bangalore" },
+  { grade: "LKG", stage: "Early Years", to: "/preschool-in-bangalore" },
+  { grade: "UKG", stage: "Early Years", to: "/preschool-in-bangalore" },
+  { grade: "Grade 1", stage: "Early Years", to: "/preschool-in-bangalore" },
+  { grade: "Grade 2", stage: "Early Years", to: "/preschool-in-bangalore" },
+  { grade: "Grade 3", stage: "Primary", to: "/cbse-class-5-4-3-schools-in-bangalore" },
+  { grade: "Grade 4", stage: "Primary", to: "/cbse-class-5-4-3-schools-in-bangalore" },
+  { grade: "Grade 5", stage: "Primary", to: "/cbse-class-5-4-3-schools-in-bangalore" },
+  { grade: "Grade 6", stage: "Middle School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" },
+  { grade: "Grade 7", stage: "Middle School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" },
+  { grade: "Grade 8", stage: "Middle School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" },
+  { grade: "Grade 9", stage: "High School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" },
+  { grade: "Grade 10", stage: "High School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" },
+  { grade: "Grade 11", stage: "Senior Secondary", to: "/cbse-class-11-12-schools-in-bangalore" },
+  { grade: "Grade 12", stage: "Senior Secondary", to: "/cbse-class-11-12-schools-in-bangalore" },
 ];
 
 const FIVE_STAGES = [
@@ -61,7 +61,7 @@ const FIVE_STAGES = [
     grades: "Nursery – Grade 2",
     title: "Early Years",
     color: "#0f8a84",
-    to: "/early-years" as const,
+    to: "/preschool-in-bangalore" as const,
     desc: "A five-year, flexible, activity-based foundation guided by ECCE principles, with continuous assessment through observation and documentation.",
     subjects: [
       "Creative expression",
@@ -76,7 +76,7 @@ const FIVE_STAGES = [
     grades: "Grades 3 – 5",
     title: "Primary School",
     color: "#2c6fd1",
-    to: "/primary" as const,
+    to: "/cbse-class-5-4-3-schools-in-bangalore" as const,
     desc: "Play, exploration and activity-based learning with light, concept-focused textbooks, building strong foundations while nurturing curiosity.",
     subjects: [
       "English literacy",
@@ -92,7 +92,7 @@ const FIVE_STAGES = [
     grades: "Grades 6 – 8",
     title: "Middle School",
     color: "#b4451f",
-    to: "/high-school" as const,
+    to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" as const,
     desc: "Deeper concepts across science, maths, arts and social sciences, plus hands-on vocational crafts, ten bagless days and future-ready subjects like app development, coding and AI.",
     subjects: [
       "Mathematics",
@@ -109,7 +109,7 @@ const FIVE_STAGES = [
     grades: "Grades 9 – 10",
     title: "High School",
     color: "#8a3315",
-    to: "/high-school" as const,
+    to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" as const,
     desc: "A multi-disciplinary framework that sharpens critical thinking and subject expertise, with vocational pathways and cultural exchange modules.",
     subjects: [
       "English",
@@ -124,7 +124,7 @@ const FIVE_STAGES = [
     grades: "Grades 11 – 12",
     title: "Senior Secondary",
     color: "#0e5a8a",
-    to: "/senior-secondary" as const,
+    to: "/cbse-class-11-12-schools-in-bangalore" as const,
     desc: "Focused Science and Commerce streams with career counselling and integrated competitive exam preparation, for universities in India and abroad.",
     subjects: [
       "Physics",
@@ -328,7 +328,7 @@ export function CbseCurriculumPage() {
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/80">
             <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/academics" className="transition-colors hover:text-white">Academics</Link>
+            <Link to="/cbse-school-academics-in-bangalore" className="transition-colors hover:text-white">Academics</Link>
             <span aria-hidden="true">/</span>
             <span className="font-medium text-[#ffd27a]">CBSE Curriculum</span>
           </nav>

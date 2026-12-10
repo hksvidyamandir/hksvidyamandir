@@ -143,11 +143,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Additional services",
-        "to": "/campus-life/additional-services"
+        "to": "/after-school-programs-in-bangalore"
       },
       {
         "label": "Overview"
@@ -159,17 +159,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Extended services for busy families and extra talents, from after school study and sports coaching to camps, workshops and parent sessions.",
     "subnav": [
       {
-        "to": "/campus-life/additional-services",
+        "to": "/after-school-programs-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/after-school-camps-care",
+        "to": "/summer-camp-for-kids-in-bangalore",
         "active": false,
         "label": "After school and camps"
       },
       {
-        "to": "/campus-life/enrichment-parent-sessions",
+        "to": "/parenting-workshops-in-bangalore",
         "active": false,
         "label": "Enrichment and parents"
       }
@@ -300,19 +300,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/after-school-camps-care",
+        "to": "/summer-camp-for-kids-in-bangalore",
         "kicker": "In this section",
         "title": "After school, camps and care",
         "desc": "An afternoon after the bell"
       },
       {
-        "to": "/campus-life/enrichment-parent-sessions",
+        "to": "/parenting-workshops-in-bangalore",
         "kicker": "In this section",
         "title": "Enrichment and parent sessions",
         "desc": "Workshop themes for parents"
       },
       {
-        "to": "/khel-vidya",
+        "to": "/school-sports-programs-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Khel Vidya",
         "desc": "Coaching batches and camps"
@@ -364,11 +364,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Additional services",
-        "to": "/campus-life/additional-services"
+        "to": "/after-school-programs-in-bangalore"
       },
       {
         "label": "After school and camps"
@@ -380,17 +380,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Supervised after school study, batch sports coaching, holiday camps, weekend workshops and extended day care.",
     "subnav": [
       {
-        "to": "/campus-life/additional-services",
+        "to": "/after-school-programs-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/after-school-camps-care",
+        "to": "/summer-camp-for-kids-in-bangalore",
         "active": true,
         "label": "After school and camps"
       },
       {
-        "to": "/campus-life/enrichment-parent-sessions",
+        "to": "/parenting-workshops-in-bangalore",
         "active": false,
         "label": "Enrichment and parents"
       }
@@ -509,19 +509,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/additional-services",
+        "to": "/after-school-programs-in-bangalore",
         "kicker": "Section overview",
         "title": "Additional services",
         "desc": "Plan your family's week"
       },
       {
-        "to": "/campus-life/enrichment-parent-sessions",
+        "to": "/parenting-workshops-in-bangalore",
         "kicker": "In this section",
         "title": "Enrichment and parents",
         "desc": "Workshop themes"
       },
       {
-        "to": "/sports",
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore",
         "kicker": "Sports",
         "title": "Sports and PE",
         "desc": "All disciplines"
@@ -625,11 +625,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Events",
-        "to": "/campus-life/events-achievements"
+        "to": "/school-events-achievements-in-bangalore"
       },
       {
         "label": "Celebrations and trips"
@@ -641,17 +641,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Community traditions, hands on exhibitions, inter-school contests, guest workshops and excursions.",
     "subnav": [
       {
-        "to": "/campus-life/events-achievements",
+        "to": "/school-events-achievements-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/celebrations-exhibitions-trips",
+        "to": "/school-field-trips-exhibitions-in-bangalore",
         "active": true,
         "label": "Celebrations and trips"
       },
       {
-        "to": "/campus-life/recognition-tours-initiatives",
+        "to": "/school-awards-recognition-in-bangalore",
         "active": false,
         "label": "Recognition and tours"
       }
@@ -763,19 +763,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/events-achievements",
+        "to": "/school-events-achievements-in-bangalore",
         "kicker": "Section overview",
         "title": "Events and achievements",
         "desc": "The school year"
       },
       {
-        "to": "/campus-life/recognition-tours-initiatives",
+        "to": "/school-awards-recognition-in-bangalore",
         "kicker": "In this section",
         "title": "Recognition and tours",
         "desc": "Study tour map"
       },
       {
-        "to": "/krishi-vidya",
+        "to": "/schools-with-organic-farming-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Krishi Vidya",
         "desc": "Pet Day in detail"
@@ -918,11 +918,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Clubs and development",
-        "to": "/campus-life/student-development"
+        "to": "/personality-development-school-in-bangalore"
       },
       {
         "label": "Clubs and arts"
@@ -934,17 +934,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Clubs spanning debate, writing, literature, environment, entrepreneurship, photography, film, music, theatre and art.",
     "subnav": [
       {
-        "to": "/campus-life/student-development",
+        "to": "/personality-development-school-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/leadership-life-skills",
+        "to": "/life-skills-leadership-school-in-bangalore",
         "active": false,
         "label": "Leadership and life skills"
       },
       {
-        "to": "/campus-life/clubs-arts-expression",
+        "to": "/school-clubs-arts-activities-in-bangalore",
         "active": true,
         "label": "Clubs and arts"
       }
@@ -1028,19 +1028,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/student-development",
+        "to": "/personality-development-school-in-bangalore",
         "kicker": "Section overview",
         "title": "Student development",
         "desc": "The whole child compass"
       },
       {
-        "to": "/campus-life/leadership-life-skills",
+        "to": "/life-skills-leadership-school-in-bangalore",
         "kicker": "In this section",
         "title": "Leadership and life skills",
         "desc": "Nine programmes"
       },
       {
-        "to": "/samskriti-vidya",
+        "to": "/arts-culture-school-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Samskriti Vidya",
         "desc": "Find your stage"
@@ -1255,11 +1255,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Laboratories",
-        "to": "/campus-life/laboratories"
+        "to": "/cbse-school-labs-in-bangalore"
       },
       {
         "label": "Core science and maths"
@@ -1271,17 +1271,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Well equipped labs for physics, chemistry, biology, maths, astronomy, environmental science and STEM practicals.",
     "subnav": [
       {
-        "to": "/campus-life/laboratories",
+        "to": "/cbse-school-labs-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/core-science-math-labs",
+        "to": "/cbse-school-science-labs-in-bangalore",
         "active": true,
         "label": "Core science and maths"
       },
       {
-        "to": "/campus-life/technology-ai-maker-labs",
+        "to": "/cbse-school-coding-classes-in-bangalore",
         "active": false,
         "label": "Technology, AI and maker"
       }
@@ -1365,19 +1365,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/laboratories",
+        "to": "/cbse-school-labs-in-bangalore",
         "kicker": "Section overview",
         "title": "Laboratories",
         "desc": "All 14 labs"
       },
       {
-        "to": "/campus-life/technology-ai-maker-labs",
+        "to": "/cbse-school-coding-classes-in-bangalore",
         "kicker": "In this section",
         "title": "Technology, AI and maker labs",
         "desc": "Coding, robotics and invention"
       },
       {
-        "to": "/high-school",
+        "to": "/cbse-class-10-9-8-7-6-schools-in-bangalore",
         "kicker": "Academics",
         "title": "High School",
         "desc": "Labs in Grades 6 to 10"
@@ -1492,11 +1492,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Experiential learning",
-        "to": "/experiential-learning"
+        "to": "/experiential-learning-schools-in-bangalore"
       },
       {
         "label": "Creative, speech and enterprise"
@@ -1508,17 +1508,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Studios where students express ideas through art, design, speaking, debate, business and heritage.",
     "subnav": [
       {
-        "to": "/experiential-learning",
+        "to": "/experiential-learning-schools-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/immersive-discovery-zones",
+        "to": "/international-schools-with-vr-rooms-in-bangalore",
         "active": false,
         "label": "Immersive zones"
       },
       {
-        "to": "/campus-life/creative-speech-enterprise",
+        "to": "/cbse-school-public-speaking-programs-in-bangalore",
         "active": true,
         "label": "Creative, speech and enterprise"
       }
@@ -1616,19 +1616,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/experiential-learning",
+        "to": "/experiential-learning-schools-in-bangalore",
         "kicker": "Section overview",
         "title": "Experiential learning",
         "desc": "All zones and labs"
       },
       {
-        "to": "/campus-life/immersive-discovery-zones",
+        "to": "/international-schools-with-vr-rooms-in-bangalore",
         "kicker": "In this section",
         "title": "Immersive and discovery zones",
         "desc": "VR, AR and astronomy"
       },
       {
-        "to": "/samskriti-vidya",
+        "to": "/arts-culture-school-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Samskriti Vidya",
         "desc": "Arts, festivals and heritage"
@@ -1721,11 +1721,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Additional services",
-        "to": "/campus-life/additional-services"
+        "to": "/after-school-programs-in-bangalore"
       },
       {
         "label": "Enrichment and parents"
@@ -1737,17 +1737,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Music, dance, spoken languages, remedial and booster classes, and workshops for parents.",
     "subnav": [
       {
-        "to": "/campus-life/additional-services",
+        "to": "/after-school-programs-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/after-school-camps-care",
+        "to": "/summer-camp-for-kids-in-bangalore",
         "active": false,
         "label": "After school and camps"
       },
       {
-        "to": "/campus-life/enrichment-parent-sessions",
+        "to": "/parenting-workshops-in-bangalore",
         "active": true,
         "label": "Enrichment and parents"
       }
@@ -1862,19 +1862,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/additional-services",
+        "to": "/after-school-programs-in-bangalore",
         "kicker": "Section overview",
         "title": "Additional services",
         "desc": "Plan your family's week"
       },
       {
-        "to": "/campus-life/after-school-camps-care",
+        "to": "/summer-camp-for-kids-in-bangalore",
         "kicker": "In this section",
         "title": "After school and camps",
         "desc": "A sample afternoon"
       },
       {
-        "to": "/samskriti-vidya",
+        "to": "/arts-culture-school-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Samskriti Vidya",
         "desc": "Music, dance and languages in school"
@@ -1964,11 +1964,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Events",
-        "to": "/campus-life/events-achievements"
+        "to": "/school-events-achievements-in-bangalore"
       },
       {
         "label": "Overview"
@@ -1980,17 +1980,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Yearly celebrations, science and robotics, educational trips and academic awards.",
     "subnav": [
       {
-        "to": "/campus-life/events-achievements",
+        "to": "/school-events-achievements-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/celebrations-exhibitions-trips",
+        "to": "/school-field-trips-exhibitions-in-bangalore",
         "active": false,
         "label": "Celebrations and trips"
       },
       {
-        "to": "/campus-life/recognition-tours-initiatives",
+        "to": "/school-awards-recognition-in-bangalore",
         "active": false,
         "label": "Recognition and tours"
       }
@@ -2106,19 +2106,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/celebrations-exhibitions-trips",
+        "to": "/school-field-trips-exhibitions-in-bangalore",
         "kicker": "In this section",
         "title": "Celebrations, exhibitions and trips",
         "desc": "Trips by age"
       },
       {
-        "to": "/campus-life/recognition-tours-initiatives",
+        "to": "/school-awards-recognition-in-bangalore",
         "kicker": "In this section",
         "title": "Recognition and tours",
         "desc": "Awards and the study tour map"
       },
       {
-        "to": "/samskriti-vidya",
+        "to": "/arts-culture-school-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Samskriti Vidya",
         "desc": "The festival calendar and Annual Day"
@@ -2210,11 +2210,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Experiential learning",
-        "to": "/experiential-learning"
+        "to": "/experiential-learning-schools-in-bangalore"
       },
       {
         "label": "Overview"
@@ -2226,17 +2226,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Applying classroom concepts in practice, to build critical thinking, engagement and lifelong curiosity.",
     "subnav": [
       {
-        "to": "/experiential-learning",
+        "to": "/experiential-learning-schools-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/immersive-discovery-zones",
+        "to": "/international-schools-with-vr-rooms-in-bangalore",
         "active": false,
         "label": "Immersive zones"
       },
       {
-        "to": "/campus-life/creative-speech-enterprise",
+        "to": "/cbse-school-public-speaking-programs-in-bangalore",
         "active": false,
         "label": "Creative, speech and enterprise"
       }
@@ -2304,19 +2304,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/immersive-discovery-zones",
+        "to": "/international-schools-with-vr-rooms-in-bangalore",
         "kicker": "In this section",
         "title": "Immersive and discovery zones",
         "desc": "VR, AR, astronomy, innovation and sustainability"
       },
       {
-        "to": "/campus-life/creative-speech-enterprise",
+        "to": "/cbse-school-public-speaking-programs-in-bangalore",
         "kicker": "In this section",
         "title": "Creative, speech and enterprise",
         "desc": "Art studio, debate centre, business and heritage"
       },
       {
-        "to": "/anubhav-vidya",
+        "to": "/stem-schools-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Anubhav Vidya",
         "desc": "Walk the floor plan and try the stall simulator"
@@ -2479,11 +2479,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Welfare and facilities",
-        "to": "/campus-life/student-welfare"
+        "to": "/safe-cbse-schools-in-bangalore"
       },
       {
         "label": "Health and safety"
@@ -2495,17 +2495,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Wellbeing comes first, supported by a medical room, dedicated counselling, strict sanitation and campus security.",
     "subnav": [
       {
-        "to": "/campus-life/student-welfare",
+        "to": "/safe-cbse-schools-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/learning-campus-infrastructure",
+        "to": "/smart-classroom-schools-in-bangalore",
         "active": false,
         "label": "Campus infrastructure"
       },
       {
-        "to": "/campus-life/health-support-safety",
+        "to": "/school-health-safety-in-bangalore",
         "active": true,
         "label": "Health and safety"
       }
@@ -2611,19 +2611,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/student-welfare",
+        "to": "/safe-cbse-schools-in-bangalore",
         "kicker": "Section overview",
         "title": "Student welfare",
         "desc": "Layers of care"
       },
       {
-        "to": "/campus-life/learning-campus-infrastructure",
+        "to": "/smart-classroom-schools-in-bangalore",
         "kicker": "In this section",
         "title": "Campus infrastructure",
         "desc": "A day on campus"
       },
       {
-        "to": "/khel-vidya",
+        "to": "/school-sports-programs-in-bangalore",
         "kicker": "Co-curricular",
         "title": "Khel Vidya",
         "desc": "Safety in sport"
@@ -2728,11 +2728,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Experiential learning",
-        "to": "/experiential-learning"
+        "to": "/experiential-learning-schools-in-bangalore"
       },
       {
         "label": "Immersive zones"
@@ -2744,17 +2744,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Hands on spaces for VR, AR, astronomy, innovation and sustainability, beyond textbook learning.",
     "subnav": [
       {
-        "to": "/experiential-learning",
+        "to": "/experiential-learning-schools-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/immersive-discovery-zones",
+        "to": "/international-schools-with-vr-rooms-in-bangalore",
         "active": true,
         "label": "Immersive zones"
       },
       {
-        "to": "/campus-life/creative-speech-enterprise",
+        "to": "/cbse-school-public-speaking-programs-in-bangalore",
         "active": false,
         "label": "Creative, speech and enterprise"
       }
@@ -2848,19 +2848,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/experiential-learning",
+        "to": "/experiential-learning-schools-in-bangalore",
         "kicker": "Section overview",
         "title": "Experiential learning",
         "desc": "All zones and labs"
       },
       {
-        "to": "/campus-life/creative-speech-enterprise",
+        "to": "/cbse-school-public-speaking-programs-in-bangalore",
         "kicker": "In this section",
         "title": "Creative, speech and enterprise",
         "desc": "Art, debate, business and heritage"
       },
       {
-        "to": "/krishi-vidya",
+        "to": "/schools-with-organic-farming-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Krishi Vidya",
         "desc": "The sustainability zone's gardens"
@@ -3147,11 +3147,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Sports",
-        "to": "/sports"
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore"
       },
       {
         "label": "Indoor, wellness and Olympic"
@@ -3163,17 +3163,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Strategic indoor games, yoga and meditation, aerobics and martial arts, and Olympic disciplines from athletics to archery.",
     "subnav": [
       {
-        "to": "/sports",
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/outdoor-sports",
+        "to": "/outdoor-sports-coaching-schools-in-bangalore",
         "active": false,
         "label": "Coaching and outdoor"
       },
       {
-        "to": "/campus-life/indoor-wellness-olympic-sports",
+        "to": "/indoor-sports-yoga-schools-in-bangalore",
         "active": true,
         "label": "Indoor, wellness and Olympic"
       }
@@ -3295,19 +3295,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/sports",
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore",
         "kicker": "Section overview",
         "title": "Sports and physical education",
         "desc": "All disciplines and the sport finder"
       },
       {
-        "to": "/campus-life/outdoor-sports",
+        "to": "/outdoor-sports-coaching-schools-in-bangalore",
         "kicker": "In this section",
         "title": "Coaching and outdoor sports",
         "desc": "Team games and adventure"
       },
       {
-        "to": "/khel-vidya",
+        "to": "/school-sports-programs-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Khel Vidya",
         "desc": "Try the breathing exercise and see a sample week"
@@ -3453,11 +3453,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Competitive exams",
-        "to": "/competitive-exams"
+        "to": "/competitive-exam-school-in-bangalore"
       },
       {
         "label": "International exams"
@@ -3469,17 +3469,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Test readiness and counselling for overseas university goals, covering major US and English proficiency exams.",
     "subnav": [
       {
-        "to": "/competitive-exams",
+        "to": "/competitive-exam-school-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/national-exams",
+        "to": "/neet-jee-cuet-coaching-school-in-bangalore",
         "active": false,
         "label": "National exams"
       },
       {
-        "to": "/campus-life/international-exams",
+        "to": "/sat-ielts-coaching-school-in-bangalore",
         "active": true,
         "label": "International exams"
       }
@@ -3586,19 +3586,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/competitive-exams",
+        "to": "/competitive-exam-school-in-bangalore",
         "kicker": "Section overview",
         "title": "Competitive exams",
         "desc": "The exam ladder"
       },
       {
-        "to": "/campus-life/national-exams",
+        "to": "/neet-jee-cuet-coaching-school-in-bangalore",
         "kicker": "In this section",
         "title": "National exams",
         "desc": "NEET, JEE and CUET"
       },
       {
-        "to": "/senior-secondary",
+        "to": "/cbse-class-11-12-schools-in-bangalore",
         "kicker": "Academics",
         "title": "Senior Secondary",
         "desc": "Pathways after Grade 12"
@@ -3742,11 +3742,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Olympiads",
-        "to": "/campus-life/olympiad-preparation"
+        "to": "/olympiad-coaching-schools-in-bangalore"
       },
       {
         "label": "International and MUN"
@@ -3758,17 +3758,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Focused preparation for IMO, NSO, IEO, ICSO, IGKO and MUN, covering research, diplomacy and public speaking.",
     "subnav": [
       {
-        "to": "/campus-life/olympiad-preparation",
+        "to": "/olympiad-coaching-schools-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/olympiad-tracks",
+        "to": "/imo-nso-olympiad-classes-in-bangalore",
         "active": false,
         "label": "Grade 4+ tracks"
       },
       {
-        "to": "/campus-life/international-olympiads-mun",
+        "to": "/model-united-nations-schools-in-bangalore",
         "active": true,
         "label": "International and MUN"
       }
@@ -3867,19 +3867,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/olympiad-preparation",
+        "to": "/olympiad-coaching-schools-in-bangalore",
         "kicker": "Section overview",
         "title": "Olympiad preparation",
         "desc": "The full programme"
       },
       {
-        "to": "/campus-life/olympiad-tracks",
+        "to": "/imo-nso-olympiad-classes-in-bangalore",
         "kicker": "In this section",
         "title": "Grade 4+ tracks",
         "desc": "Try a sample puzzle"
       },
       {
-        "to": "/campus-life/creative-speech-enterprise",
+        "to": "/cbse-school-public-speaking-programs-in-bangalore",
         "kicker": "Experiential learning",
         "title": "Public speaking and debate",
         "desc": "Practise in the debate centre"
@@ -3973,11 +3973,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Laboratories",
-        "to": "/campus-life/laboratories"
+        "to": "/cbse-school-labs-in-bangalore"
       },
       {
         "label": "Overview"
@@ -3989,17 +3989,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Foundational science labs plus robotics, AI, coding, electronics and maker spaces, where students learn by experimenting.",
     "subnav": [
       {
-        "to": "/campus-life/laboratories",
+        "to": "/cbse-school-labs-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/core-science-math-labs",
+        "to": "/cbse-school-science-labs-in-bangalore",
         "active": false,
         "label": "Core science and maths"
       },
       {
-        "to": "/campus-life/technology-ai-maker-labs",
+        "to": "/cbse-school-coding-classes-in-bangalore",
         "active": false,
         "label": "Technology, AI and maker"
       }
@@ -4083,19 +4083,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/core-science-math-labs",
+        "to": "/cbse-school-science-labs-in-bangalore",
         "kicker": "In this section",
         "title": "Core science and maths labs",
         "desc": "Seven foundational spaces"
       },
       {
-        "to": "/campus-life/technology-ai-maker-labs",
+        "to": "/cbse-school-coding-classes-in-bangalore",
         "kicker": "In this section",
         "title": "Technology, AI and maker labs",
         "desc": "Seven future ready spaces"
       },
       {
-        "to": "/anubhav-vidya",
+        "to": "/stem-schools-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Anubhav Vidya",
         "desc": "See all thirteen labs in a sideways scroll"
@@ -4307,11 +4307,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Clubs and development",
-        "to": "/campus-life/student-development"
+        "to": "/personality-development-school-in-bangalore"
       },
       {
         "label": "Leadership and life skills"
@@ -4323,17 +4323,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Confidence, communication, critical thinking, emotional intelligence, career clarity and community responsibility.",
     "subnav": [
       {
-        "to": "/campus-life/student-development",
+        "to": "/personality-development-school-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/leadership-life-skills",
+        "to": "/life-skills-leadership-school-in-bangalore",
         "active": true,
         "label": "Leadership and life skills"
       },
       {
-        "to": "/campus-life/clubs-arts-expression",
+        "to": "/school-clubs-arts-activities-in-bangalore",
         "active": false,
         "label": "Clubs and arts"
       }
@@ -4464,19 +4464,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/student-development",
+        "to": "/personality-development-school-in-bangalore",
         "kicker": "Section overview",
         "title": "Student development",
         "desc": "The whole child compass"
       },
       {
-        "to": "/campus-life/clubs-arts-expression",
+        "to": "/school-clubs-arts-activities-in-bangalore",
         "kicker": "In this section",
         "title": "Clubs and arts",
         "desc": "Find your child's club"
       },
       {
-        "to": "/senior-secondary",
+        "to": "/cbse-class-11-12-schools-in-bangalore",
         "kicker": "Academics",
         "title": "Senior Secondary",
         "desc": "Career counselling and the stream finder"
@@ -4526,11 +4526,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Welfare and facilities",
-        "to": "/campus-life/student-welfare"
+        "to": "/safe-cbse-schools-in-bangalore"
       },
       {
         "label": "Campus infrastructure"
@@ -4542,17 +4542,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Smart classrooms, libraries, school transport and hygienic cafeteria facilities.",
     "subnav": [
       {
-        "to": "/campus-life/student-welfare",
+        "to": "/safe-cbse-schools-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/learning-campus-infrastructure",
+        "to": "/smart-classroom-schools-in-bangalore",
         "active": true,
         "label": "Campus infrastructure"
       },
       {
-        "to": "/campus-life/health-support-safety",
+        "to": "/school-health-safety-in-bangalore",
         "active": false,
         "label": "Health and safety"
       }
@@ -4666,13 +4666,13 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/student-welfare",
+        "to": "/safe-cbse-schools-in-bangalore",
         "kicker": "Section overview",
         "title": "Student welfare",
         "desc": "Layers of care"
       },
       {
-        "to": "/campus-life/health-support-safety",
+        "to": "/school-health-safety-in-bangalore",
         "kicker": "In this section",
         "title": "Health and safety",
         "desc": "What happens if..."
@@ -4767,11 +4767,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Competitive exams",
-        "to": "/competitive-exams"
+        "to": "/competitive-exam-school-in-bangalore"
       },
       {
         "label": "National exams"
@@ -4783,17 +4783,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Concept first NEET and JEE foundation programmes from Grade 6, built into the regular school day.",
     "subnav": [
       {
-        "to": "/competitive-exams",
+        "to": "/competitive-exam-school-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/national-exams",
+        "to": "/neet-jee-cuet-coaching-school-in-bangalore",
         "active": true,
         "label": "National exams"
       },
       {
-        "to": "/campus-life/international-exams",
+        "to": "/sat-ielts-coaching-school-in-bangalore",
         "active": false,
         "label": "International exams"
       }
@@ -4912,19 +4912,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/competitive-exams",
+        "to": "/competitive-exam-school-in-bangalore",
         "kicker": "Section overview",
         "title": "Competitive exams",
         "desc": "The exam ladder and sample mock report"
       },
       {
-        "to": "/campus-life/international-exams",
+        "to": "/sat-ielts-coaching-school-in-bangalore",
         "kicker": "In this section",
         "title": "International exams",
         "desc": "SAT, ACT, AP and English tests"
       },
       {
-        "to": "/senior-secondary",
+        "to": "/cbse-class-11-12-schools-in-bangalore",
         "kicker": "Academics",
         "title": "Senior Secondary",
         "desc": "Streams and the stream finder"
@@ -5033,11 +5033,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Olympiads",
-        "to": "/campus-life/olympiad-preparation"
+        "to": "/olympiad-coaching-schools-in-bangalore"
       },
       {
         "label": "Overview"
@@ -5049,17 +5049,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Early analytical exposure from Grade 4 in Maths, Science, English, Cyber and GK Olympiads, plus Model United Nations.",
     "subnav": [
       {
-        "to": "/campus-life/olympiad-preparation",
+        "to": "/olympiad-coaching-schools-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/olympiad-tracks",
+        "to": "/imo-nso-olympiad-classes-in-bangalore",
         "active": false,
         "label": "Grade 4+ tracks"
       },
       {
-        "to": "/campus-life/international-olympiads-mun",
+        "to": "/model-united-nations-schools-in-bangalore",
         "active": false,
         "label": "International and MUN"
       }
@@ -5175,19 +5175,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/olympiad-tracks",
+        "to": "/imo-nso-olympiad-classes-in-bangalore",
         "kicker": "In this section",
         "title": "Grade 4+ tracks",
         "desc": "Try a sample puzzle in each subject"
       },
       {
-        "to": "/campus-life/international-olympiads-mun",
+        "to": "/model-united-nations-schools-in-bangalore",
         "kicker": "In this section",
         "title": "International Olympiads and MUN",
         "desc": "Six flagship programmes"
       },
       {
-        "to": "/competitive-exams",
+        "to": "/competitive-exam-school-in-bangalore",
         "kicker": "Academics",
         "title": "Competitive exams",
         "desc": "The full exam ladder by grade"
@@ -5269,11 +5269,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Olympiads",
-        "to": "/campus-life/olympiad-preparation"
+        "to": "/olympiad-coaching-schools-in-bangalore"
       },
       {
         "label": "Grade 4+ tracks"
@@ -5285,17 +5285,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Step by step methodology, subject wise study plans, regular mock tests and Grade 4+ tracks across five core subjects.",
     "subnav": [
       {
-        "to": "/campus-life/olympiad-preparation",
+        "to": "/olympiad-coaching-schools-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/olympiad-tracks",
+        "to": "/imo-nso-olympiad-classes-in-bangalore",
         "active": true,
         "label": "Grade 4+ tracks"
       },
       {
-        "to": "/campus-life/international-olympiads-mun",
+        "to": "/model-united-nations-schools-in-bangalore",
         "active": false,
         "label": "International and MUN"
       }
@@ -5428,19 +5428,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/olympiad-preparation",
+        "to": "/olympiad-coaching-schools-in-bangalore",
         "kicker": "Section overview",
         "title": "Olympiad preparation",
         "desc": "The full programme"
       },
       {
-        "to": "/campus-life/international-olympiads-mun",
+        "to": "/model-united-nations-schools-in-bangalore",
         "kicker": "In this section",
         "title": "International Olympiads and MUN",
         "desc": "Six flagship programmes"
       },
       {
-        "to": "/primary",
+        "to": "/cbse-class-5-4-3-schools-in-bangalore",
         "kicker": "Academics",
         "title": "Primary",
         "desc": "Olympiads start in Grade 4"
@@ -5543,11 +5543,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Sports",
-        "to": "/sports"
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore"
       },
       {
         "label": "Coaching and outdoor"
@@ -5559,17 +5559,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Trained coaches, large playgrounds, structured PE, inter-school tournaments and a wide range of outdoor team and adventure sports.",
     "subnav": [
       {
-        "to": "/sports",
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/outdoor-sports",
+        "to": "/outdoor-sports-coaching-schools-in-bangalore",
         "active": true,
         "label": "Coaching and outdoor"
       },
       {
-        "to": "/campus-life/indoor-wellness-olympic-sports",
+        "to": "/indoor-sports-yoga-schools-in-bangalore",
         "active": false,
         "label": "Indoor, wellness and Olympic"
       }
@@ -5691,19 +5691,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/sports",
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore",
         "kicker": "Section overview",
         "title": "Sports and physical education",
         "desc": "All 25 disciplines and the sport finder"
       },
       {
-        "to": "/campus-life/indoor-wellness-olympic-sports",
+        "to": "/indoor-sports-yoga-schools-in-bangalore",
         "kicker": "In this section",
         "title": "Indoor, wellness and Olympic",
         "desc": "Chess, yoga, martial arts and more"
       },
       {
-        "to": "/khel-vidya",
+        "to": "/school-sports-programs-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Khel Vidya",
         "desc": "Sports Day, the athlete pathway and a sample week"
@@ -5837,11 +5837,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Events",
-        "to": "/campus-life/events-achievements"
+        "to": "/school-events-achievements-in-bangalore"
       },
       {
         "label": "Recognition and tours"
@@ -5853,17 +5853,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Olympiad and academic achievements, international tours, school newsletters and student led projects.",
     "subnav": [
       {
-        "to": "/campus-life/events-achievements",
+        "to": "/school-events-achievements-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/celebrations-exhibitions-trips",
+        "to": "/school-field-trips-exhibitions-in-bangalore",
         "active": false,
         "label": "Celebrations and trips"
       },
       {
-        "to": "/campus-life/recognition-tours-initiatives",
+        "to": "/school-awards-recognition-in-bangalore",
         "active": true,
         "label": "Recognition and tours"
       }
@@ -5971,19 +5971,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/events-achievements",
+        "to": "/school-events-achievements-in-bangalore",
         "kicker": "Section overview",
         "title": "Events and achievements",
         "desc": "The school year"
       },
       {
-        "to": "/campus-life/celebrations-exhibitions-trips",
+        "to": "/school-field-trips-exhibitions-in-bangalore",
         "kicker": "In this section",
         "title": "Celebrations and trips",
         "desc": "Trips by age"
       },
       {
-        "to": "/campus-life/olympiad-preparation",
+        "to": "/olympiad-coaching-schools-in-bangalore",
         "kicker": "Olympiads",
         "title": "Olympiad preparation",
         "desc": "How students prepare"
@@ -6106,11 +6106,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Sports",
-        "to": "/sports"
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore"
       },
       {
         "label": "Overview"
@@ -6122,17 +6122,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Sport is central to holistic development at HKS, with professional coaching, large grounds and inter-school competitions.",
     "subnav": [
       {
-        "to": "/sports",
+        "to": "/cbse-schools-with-sports-facilities-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/outdoor-sports",
+        "to": "/outdoor-sports-coaching-schools-in-bangalore",
         "active": false,
         "label": "Coaching and outdoor"
       },
       {
-        "to": "/campus-life/indoor-wellness-olympic-sports",
+        "to": "/indoor-sports-yoga-schools-in-bangalore",
         "active": false,
         "label": "Indoor, wellness and Olympic"
       }
@@ -6217,19 +6217,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/khel-vidya",
+        "to": "/school-sports-programs-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Khel Vidya",
         "desc": "The full sports track: pathway, sample week and Sports Day"
       },
       {
-        "to": "/campus-life/outdoor-sports",
+        "to": "/outdoor-sports-coaching-schools-in-bangalore",
         "kicker": "In this section",
         "title": "Coaching and outdoor sports",
         "desc": "Team games, traditional sports and adventure"
       },
       {
-        "to": "/campus-life/indoor-wellness-olympic-sports",
+        "to": "/indoor-sports-yoga-schools-in-bangalore",
         "kicker": "In this section",
         "title": "Indoor, wellness and Olympic",
         "desc": "Chess to archery, yoga to gymnastics"
@@ -6517,11 +6517,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Clubs and development",
-        "to": "/campus-life/student-development"
+        "to": "/personality-development-school-in-bangalore"
       },
       {
         "label": "Overview"
@@ -6533,17 +6533,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Personality development, leadership, public speaking, emotional intelligence, organic farming, community service and student led clubs.",
     "subnav": [
       {
-        "to": "/campus-life/student-development",
+        "to": "/personality-development-school-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/leadership-life-skills",
+        "to": "/life-skills-leadership-school-in-bangalore",
         "active": false,
         "label": "Leadership and life skills"
       },
       {
-        "to": "/campus-life/clubs-arts-expression",
+        "to": "/school-clubs-arts-activities-in-bangalore",
         "active": false,
         "label": "Clubs and arts"
       }
@@ -6628,19 +6628,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/leadership-life-skills",
+        "to": "/life-skills-leadership-school-in-bangalore",
         "kicker": "In this section",
         "title": "Leadership and life skills",
         "desc": "Nine core programmes and a skills check"
       },
       {
-        "to": "/campus-life/clubs-arts-expression",
+        "to": "/school-clubs-arts-activities-in-bangalore",
         "kicker": "In this section",
         "title": "Clubs and arts",
         "desc": "Find your child's club"
       },
       {
-        "to": "/krishi-vidya",
+        "to": "/schools-with-organic-farming-in-bangalore",
         "kicker": "Co-curricular track",
         "title": "Krishi Vidya",
         "desc": "Life skills in the garden"
@@ -6784,11 +6784,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Welfare and facilities",
-        "to": "/campus-life/student-welfare"
+        "to": "/safe-cbse-schools-in-bangalore"
       },
       {
         "label": "Overview"
@@ -6800,17 +6800,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Smart classrooms, libraries, school transport, hygienic dining, medical care, counselling and campus wide safety.",
     "subnav": [
       {
-        "to": "/campus-life/student-welfare",
+        "to": "/safe-cbse-schools-in-bangalore",
         "active": true,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/learning-campus-infrastructure",
+        "to": "/smart-classroom-schools-in-bangalore",
         "active": false,
         "label": "Campus infrastructure"
       },
       {
-        "to": "/campus-life/health-support-safety",
+        "to": "/school-health-safety-in-bangalore",
         "active": false,
         "label": "Health and safety"
       }
@@ -6936,19 +6936,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/learning-campus-infrastructure",
+        "to": "/smart-classroom-schools-in-bangalore",
         "kicker": "In this section",
         "title": "Campus infrastructure",
         "desc": "Follow a day on campus"
       },
       {
-        "to": "/campus-life/health-support-safety",
+        "to": "/school-health-safety-in-bangalore",
         "kicker": "In this section",
         "title": "Health and safety",
         "desc": "What happens if..."
       },
       {
-        "to": "/campus-life",
+        "to": "/co-curricular-activities-in-schools-in-bangalore",
         "kicker": "Co-curricular",
         "title": "Overview",
         "desc": "All co-curricular areas"
@@ -7024,11 +7024,11 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
       },
       {
         "label": "Co-curricular",
-        "to": "/campus-life"
+        "to": "/co-curricular-activities-in-schools-in-bangalore"
       },
       {
         "label": "Laboratories",
-        "to": "/campus-life/laboratories"
+        "to": "/cbse-school-labs-in-bangalore"
       },
       {
         "label": "Technology, AI and maker"
@@ -7040,17 +7040,17 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     "lede": "Future ready labs for computer science, coding, robotics, AI, electronics prototyping, tinkering and maker design.",
     "subnav": [
       {
-        "to": "/campus-life/laboratories",
+        "to": "/cbse-school-labs-in-bangalore",
         "active": false,
         "label": "Overview"
       },
       {
-        "to": "/campus-life/core-science-math-labs",
+        "to": "/cbse-school-science-labs-in-bangalore",
         "active": false,
         "label": "Core science and maths"
       },
       {
-        "to": "/campus-life/technology-ai-maker-labs",
+        "to": "/cbse-school-coding-classes-in-bangalore",
         "active": true,
         "label": "Technology, AI and maker"
       }
@@ -7162,19 +7162,19 @@ export const COCURRICULAR_PAGES: Record<string, CoCurricularPageData> = {
     ],
     "related": [
       {
-        "to": "/campus-life/laboratories",
+        "to": "/cbse-school-labs-in-bangalore",
         "kicker": "Section overview",
         "title": "Laboratories",
         "desc": "All 14 labs"
       },
       {
-        "to": "/campus-life/core-science-math-labs",
+        "to": "/cbse-school-science-labs-in-bangalore",
         "kicker": "In this section",
         "title": "Core science and maths labs",
         "desc": "Seven foundational spaces"
       },
       {
-        "to": "/competitive-exams",
+        "to": "/competitive-exam-school-in-bangalore",
         "kicker": "Academics",
         "title": "Olympiads and exams",
         "desc": "Cyber Olympiad and ICSO readiness"

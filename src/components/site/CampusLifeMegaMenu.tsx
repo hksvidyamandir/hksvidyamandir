@@ -57,7 +57,7 @@ export function CampusLifeMegaMenu({ onNavigate }: { onNavigate?: () => void }) 
           </div>
 
           <Link
-            to="/campus-life"
+            to="/co-curricular-activities-in-schools-in-bangalore"
             onClick={onNavigate}
             className="inline-flex w-fit items-center justify-center rounded-lg border-2 border-navy/80 bg-transparent px-4 py-2 text-sm font-bold text-navy transition hover:bg-navy hover:text-navy-foreground"
           >

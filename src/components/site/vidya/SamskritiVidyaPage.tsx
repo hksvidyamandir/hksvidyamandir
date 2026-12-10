@@ -310,7 +310,7 @@ export function SamskritiVidyaPage() {
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/85">
             <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/campus-life" className="transition-colors hover:text-white">Co-Curricular</Link>
+            <Link to="/co-curricular-activities-in-schools-in-bangalore" className="transition-colors hover:text-white">Co-Curricular</Link>
             <span aria-hidden="true">/</span>
             <span className="font-medium text-[#ffd27a]">Samskriti Vidya</span>
           </nav>

@@ -223,7 +223,7 @@ export function SeniorSecondaryPage() {
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/80">
             <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/academics" className="transition-colors hover:text-white">Academics</Link>
+            <Link to="/cbse-school-academics-in-bangalore" className="transition-colors hover:text-white">Academics</Link>
             <span aria-hidden="true">/</span>
             <span className="font-medium text-[#ffd27a]">Senior Secondary</span>
           </nav>

@@ -8,9 +8,9 @@ import { ScrollTop } from "@/components/site/ScrollTop";
 
 const COLS = [
   { label: "Home", links: [
-    { label: "About Us", to: "/about" },
-    { label: "Experiential Learning", to: "/experiential-learning" },
-    { label: "Competitive Exams", to: "/competitive-exams" },
+    { label: "About Us", to: "/international-schools-in-bangalore" },
+    { label: "Experiential Learning", to: "/experiential-learning-schools-in-bangalore" },
+    { label: "Competitive Exams", to: "/competitive-exam-school-in-bangalore" },
     { label: "Mandatory Public Disclosure", to: "/mandatory-public-disclosure" },
     { label: "Careers", to: "/careers" },
     { label: "Contact Us", to: "/contact" },

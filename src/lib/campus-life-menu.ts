@@ -18,12 +18,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "experiential-learning",
     label: "Experiential Learning",
-    to: "/experiential-learning",
+    to: "/experiential-learning-schools-in-bangalore",
     ctaLabel: "Explore Experiential Learning",
     columns: [
       {
         title: "Immersive & Discovery Zones",
-        to: "/campus-life/immersive-discovery-zones",
+        to: "/international-schools-with-vr-rooms-in-bangalore",
         badges: ["9 Areas", "Hands-On"],
         items: [
           "Virtual Reality (VR) Room",
@@ -35,7 +35,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Creative, Speech & Enterprise",
-        to: "/campus-life/creative-speech-enterprise",
+        to: "/cbse-school-public-speaking-programs-in-bangalore",
         badges: ["Studios & Centres", "All Grades"],
         items: [
           "Creative Arts and Design Studio",
@@ -49,12 +49,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "laboratories",
     label: "Laboratories",
-    to: "/campus-life/laboratories",
+    to: "/cbse-school-labs-in-bangalore",
     ctaLabel: "Explore All Laboratories",
     columns: [
       {
         title: "Core Science & Math Labs",
-        to: "/campus-life/core-science-math-labs",
+        to: "/cbse-school-science-labs-in-bangalore",
         badges: ["13+ Labs", "Practical Learning"],
         items: [
           "Physics Laboratory",
@@ -68,7 +68,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Technology, AI & Maker Labs",
-        to: "/campus-life/technology-ai-maker-labs",
+        to: "/cbse-school-coding-classes-in-bangalore",
         badges: ["Future Skills", "STEM & Robotics"],
         items: [
           "Computer Science Laboratory",
@@ -85,12 +85,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "olympiad-preparation",
     label: "Olympiad Preparation",
-    to: "/campus-life/olympiad-preparation",
+    to: "/olympiad-coaching-schools-in-bangalore",
     ctaLabel: "Explore Olympiad Preparation",
     columns: [
       {
         title: "Preparation & Grade 4+ Tracks",
-        to: "/campus-life/olympiad-tracks",
+        to: "/imo-nso-olympiad-classes-in-bangalore",
         badges: ["15 Areas", "Grade 4 Onwards"],
         items: [
           "Olympiad Preparation Methodology",
@@ -106,7 +106,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "International Olympiads & MUN",
-        to: "/campus-life/international-olympiads-mun",
+        to: "/model-united-nations-schools-in-bangalore",
         badges: ["Global Benchmarks", "Competitions"],
         items: [
           "International Mathematics Olympiad (IMO)",
@@ -122,12 +122,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "sports-pe",
     label: "Sports & Physical Education",
-    to: "/sports",
+    to: "/cbse-schools-with-sports-facilities-in-bangalore",
     ctaLabel: "Explore Sports & Fitness",
     columns: [
       {
         title: "Coaching & Outdoor Sports",
-        to: "/campus-life/outdoor-sports",
+        to: "/outdoor-sports-coaching-schools-in-bangalore",
         badges: ["25 Areas", "Outdoor & PE"],
         items: [
           "Professional Coaching and Training",
@@ -142,7 +142,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Indoor, Wellness & Olympic Sports",
-        to: "/campus-life/indoor-wellness-olympic-sports",
+        to: "/indoor-sports-yoga-schools-in-bangalore",
         badges: ["Indoor Games", "Olympic Sports"],
         items: [
           "Chess, Table Tennis, Badminton & Carrom",
@@ -159,12 +159,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "competitive-exams",
     label: "Competitive Exams",
-    to: "/competitive-exams",
+    to: "/competitive-exam-school-in-bangalore",
     ctaLabel: "Explore Competitive Exams",
     columns: [
       {
         title: "National Exams & Foundations",
-        to: "/campus-life/national-exams",
+        to: "/neet-jee-cuet-coaching-school-in-bangalore",
         badges: ["National Exams", "Grade 6 Onwards"],
         items: [
           "Integrated Competitive Examination Preparation",
@@ -176,7 +176,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "International Exams & Admissions",
-        to: "/campus-life/international-exams",
+        to: "/sat-ielts-coaching-school-in-bangalore",
         badges: ["International Exams", "14 Areas"],
         items: [
           "Guidance for International University Admissions",
@@ -192,12 +192,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "student-development",
     label: "Student Development & Clubs",
-    to: "/campus-life/student-development",
+    to: "/personality-development-school-in-bangalore",
     ctaLabel: "Explore Student Development",
     columns: [
       {
         title: "Leadership & Life Skills",
-        to: "/campus-life/leadership-life-skills",
+        to: "/life-skills-leadership-school-in-bangalore",
         badges: ["21 Areas", "Whole Child"],
         items: [
           "Personality Development Programmes",
@@ -213,7 +213,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Clubs, Arts & Expression",
-        to: "/campus-life/clubs-arts-expression",
+        to: "/school-clubs-arts-activities-in-bangalore",
         badges: ["Student Clubs", "Co-Curricular"],
         items: [
           "Debate and Public Speaking Club",
@@ -232,12 +232,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "student-welfare",
     label: "Student Welfare & Facilities",
-    to: "/campus-life/student-welfare",
+    to: "/safe-cbse-schools-in-bangalore",
     ctaLabel: "Explore Student Welfare & Facilities",
     columns: [
       {
         title: "Learning & Campus Infrastructure",
-        to: "/campus-life/learning-campus-infrastructure",
+        to: "/smart-classroom-schools-in-bangalore",
         badges: ["8 Areas", "Campus"],
         items: [
           "Smart Classrooms",
@@ -248,7 +248,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Health, Support & Safety",
-        to: "/campus-life/health-support-safety",
+        to: "/school-health-safety-in-bangalore",
         badges: ["Wellbeing", "Safe Campus"],
         items: [
           "Medical and First-Aid Facilities / Medical Room",
@@ -262,12 +262,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "events-achievements",
     label: "Events & Achievements",
-    to: "/campus-life/events-achievements",
+    to: "/school-events-achievements-in-bangalore",
     ctaLabel: "Explore Events & Achievements",
     columns: [
       {
         title: "Celebrations, Exhibitions & Trips",
-        to: "/campus-life/celebrations-exhibitions-trips",
+        to: "/school-field-trips-exhibitions-in-bangalore",
         badges: ["15 Areas", "Annual Calendar"],
         items: [
           "Annual Day Celebrations & Sports Day",
@@ -281,7 +281,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Recognition, Tours & Initiatives",
-        to: "/campus-life/recognition-tours-initiatives",
+        to: "/school-awards-recognition-in-bangalore",
         badges: ["Achievements", "Global Exposure"],
         items: [
           "Olympiad Achievements",
@@ -297,12 +297,12 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
   {
     id: "additional-services",
     label: "Additional Services",
-    to: "/campus-life/additional-services",
+    to: "/after-school-programs-in-bangalore",
     ctaLabel: "Explore Additional Services",
     columns: [
       {
         title: "After-School, Camps & Care",
-        to: "/campus-life/after-school-camps-care",
+        to: "/summer-camp-for-kids-in-bangalore",
         badges: ["Extended Support", "Proposed"],
         items: [
           "After-school programmes",
@@ -314,7 +314,7 @@ export const CAMPUS_LIFE_MEGA_MENU: CampusLifeCategory[] = [
       },
       {
         title: "Enrichment & Parent Sessions",
-        to: "/campus-life/enrichment-parent-sessions",
+        to: "/parenting-workshops-in-bangalore",
         badges: ["Skill Building", "Community"],
         items: [
           "Music and dance classes",

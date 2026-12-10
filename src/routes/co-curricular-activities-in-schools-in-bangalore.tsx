@@ -2,18 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { VIDYA_ASSETS } from "@/lib/vidya-gallery";
 import { seo } from "@/lib/seo";
+import { ROUTES } from "@/lib/seo-routes";
 import { COCURRICULAR_PAGES } from "@/lib/cocurricular-pages-data";
 import { CardGrid, CtaBand, PillList, Section, SectionHead, Split } from "@/components/site/blocks";
 import { HeroEnquiryCard } from "@/components/site/CroEnquiryBanner";
 import { DoodleUnderline } from "@/components/site/EducationDoodles";
 import { CoCurricularWidget } from "@/components/site/cocurricular/CoCurricularWidgets";
 
-export const Route = createFileRoute("/campus-life")({
+export const Route = createFileRoute("/co-curricular-activities-in-schools-in-bangalore")({
   head: () =>
     seo(
-      "Co-Curricular — Four Vidyas & Student Development",
-      "Co-curricular life at HKS Vidyamandir: Krishi Vidya, Khel Vidya, Anubhav Vidya and Samskriti Vidya, alongside student clubs, leadership and arts.",
-      "/campus-life",
+      "Co-Curricular Activities in Schools in Bangalore | HKS",
+      "Extracurricular activities in schools in Bangalore and CBSE student development beyond the syllabus at HKS, Kengeri, for South & West. Admissions open.",
+      ROUTES.campusLife,
     ),
   component: Life,
 });
@@ -24,7 +25,7 @@ const TRACK_PANELS = [
     num: "01",
     label: "Farming, horticulture & ecology",
     name: "Krishi Vidya",
-    to: "/krishi-vidya" as const,
+    to: "/schools-with-organic-farming-in-bangalore" as const,
     image: VIDYA_ASSETS.krishiPlanting,
     text: "Organic farming, horticulture, composting and environmental science in our campus gardens.",
   },
@@ -33,7 +34,7 @@ const TRACK_PANELS = [
     num: "02",
     label: "Sports, fitness & wellbeing",
     name: "Khel Vidya",
-    to: "/khel-vidya" as const,
+    to: "/school-sports-programs-in-bangalore" as const,
     image: VIDYA_ASSETS.khelRunningRace,
     text: "Twenty-four sports and disciplines with trained coaches, plus yoga, meditation and Sports Day.",
   },
@@ -42,7 +43,7 @@ const TRACK_PANELS = [
     num: "03",
     label: "Experiential learning & labs",
     name: "Anubhav Vidya",
-    to: "/anubhav-vidya" as const,
+    to: "/stem-schools-in-bangalore" as const,
     image: VIDYA_ASSETS.labVr,
     text: "Nine experiential zones and thirteen labs: VR, AR, astronomy, robotics, business and debate.",
   },
@@ -51,7 +52,7 @@ const TRACK_PANELS = [
     num: "04",
     label: "Culture, arts & heritage",
     name: "Samskriti Vidya",
-    to: "/samskriti-vidya" as const,
+    to: "/arts-culture-school-in-bangalore" as const,
     image: VIDYA_ASSETS.samDanceStudio,
     text: "Music, dance, theatre, art, three languages, the festival year and Karnataka's heritage.",
   },

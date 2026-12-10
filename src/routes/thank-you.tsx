@@ -37,17 +37,13 @@ export const Route = createFileRoute("/thank-you")({
     const ref = typeof search["ref"] === "string" ? search["ref"] : undefined;
     return { type, ref };
   },
-  head: () => {
-    const base = seo(
+  head: () =>
+    seo(
       "Thank You — Submission Received",
       "Thank you for contacting HKS Vidyamandir. Connect with our team directly on WhatsApp or by phone.",
       "/thank-you",
-    );
-    return {
-      ...base,
-      meta: [...base.meta, { name: "robots", content: "noindex, nofollow" }],
-    };
-  },
+      { noIndex: true },
+    ),
   component: ThankYouRoutePage,
 });
 

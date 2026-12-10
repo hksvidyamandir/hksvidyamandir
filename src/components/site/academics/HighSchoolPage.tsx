@@ -276,7 +276,7 @@ export function HighSchoolPage() {
           <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-sm text-white/80">
             <Link to="/" className="transition-colors hover:text-white">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/academics" className="transition-colors hover:text-white">Academics</Link>
+            <Link to="/cbse-school-academics-in-bangalore" className="transition-colors hover:text-white">Academics</Link>
             <span aria-hidden="true">/</span>
             <span className="font-medium text-[#ffd27a]">High School</span>
           </nav>
@@ -686,10 +686,10 @@ export function HighSchoolPage() {
           </div>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild variant="outline" className="h-11 rounded-lg bg-card px-5 text-sm font-semibold">
-              <Link to="/anubhav-vidya">Experiential learning &amp; labs</Link>
+              <Link to="/stem-schools-in-bangalore">Experiential learning &amp; labs</Link>
             </Button>
             <Button asChild variant="outline" className="h-11 rounded-lg bg-card px-5 text-sm font-semibold">
-              <Link to="/competitive-exams">NEET, JEE foundation &amp; Olympiads</Link>
+              <Link to="/competitive-exam-school-in-bangalore">NEET, JEE foundation &amp; Olympiads</Link>
             </Button>
           </div>
         </div>

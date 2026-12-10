@@ -68,21 +68,21 @@ export const ACADEMIC_STAGES: {
   id: AcademicStageId;
   name: string;
   to:
-    | "/academics"
-    | "/early-years"
-    | "/primary"
-    | "/high-school"
-    | "/senior-secondary"
-    | "/competitive-exams";
+    | "/cbse-school-academics-in-bangalore"
+    | "/preschool-in-bangalore"
+    | "/cbse-class-5-4-3-schools-in-bangalore"
+    | "/cbse-class-10-9-8-7-6-schools-in-bangalore"
+    | "/cbse-class-11-12-schools-in-bangalore"
+    | "/competitive-exam-school-in-bangalore";
   color: string;
   sub: string;
 }[] = [
-  { id: "cbse", name: "CBSE Curriculum", to: "/academics", color: "#23286b", sub: "All stages" },
-  { id: "early", name: "Early Years", to: "/early-years", color: "#0f8a84", sub: "Nursery – Grade 2" },
-  { id: "primary", name: "Primary School", to: "/primary", color: "#2c6fd1", sub: "Grades 3 – 5" },
-  { id: "high", name: "High School", to: "/high-school", color: "#b4451f", sub: "Grades 6 – 10" },
-  { id: "senior", name: "Senior Secondary", to: "/senior-secondary", color: "#0e5a8a", sub: "Grades 11 – 12" },
-  { id: "compete", name: "Competitive Exams", to: "/competitive-exams", color: "#a16207", sub: "Olympiads, NEET, JEE, SAT" },
+  { id: "cbse", name: "CBSE Curriculum", to: "/cbse-school-academics-in-bangalore", color: "#23286b", sub: "All stages" },
+  { id: "early", name: "Early Years", to: "/preschool-in-bangalore", color: "#0f8a84", sub: "Nursery – Grade 2" },
+  { id: "primary", name: "Primary School", to: "/cbse-class-5-4-3-schools-in-bangalore", color: "#2c6fd1", sub: "Grades 3 – 5" },
+  { id: "high", name: "High School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore", color: "#b4451f", sub: "Grades 6 – 10" },
+  { id: "senior", name: "Senior Secondary", to: "/cbse-class-11-12-schools-in-bangalore", color: "#0e5a8a", sub: "Grades 11 – 12" },
+  { id: "compete", name: "Competitive Exams", to: "/competitive-exam-school-in-bangalore", color: "#a16207", sub: "Olympiads, NEET, JEE, SAT" },
 ];
 
 export function AcademicPhotoGallery({

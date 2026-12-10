@@ -34,14 +34,14 @@ export type VidyaTrackId = "krishi" | "khel" | "anubhav" | "samskriti";
 export const VIDYA_TRACKS: {
   id: VidyaTrackId;
   name: string;
-  to: "/krishi-vidya" | "/khel-vidya" | "/anubhav-vidya" | "/samskriti-vidya";
+  to: "/schools-with-organic-farming-in-bangalore" | "/school-sports-programs-in-bangalore" | "/stem-schools-in-bangalore" | "/arts-culture-school-in-bangalore";
   dotVar: string;
   sub: string;
 }[] = [
-  { id: "krishi", name: "Krishi Vidya", to: "/krishi-vidya", dotVar: "#2f7d4a", sub: "Farming, horticulture & ecology" },
-  { id: "khel", name: "Khel Vidya", to: "/khel-vidya", dotVar: "#d9482b", sub: "Sports, fitness & wellbeing" },
-  { id: "anubhav", name: "Anubhav Vidya", to: "/anubhav-vidya", dotVar: "#4352d1", sub: "Experiential learning & labs" },
-  { id: "samskriti", name: "Samskriti Vidya", to: "/samskriti-vidya", dotVar: "#a3264f", sub: "Culture, arts & heritage" },
+  { id: "krishi", name: "Krishi Vidya", to: "/schools-with-organic-farming-in-bangalore", dotVar: "#2f7d4a", sub: "Farming, horticulture & ecology" },
+  { id: "khel", name: "Khel Vidya", to: "/school-sports-programs-in-bangalore", dotVar: "#d9482b", sub: "Sports, fitness & wellbeing" },
+  { id: "anubhav", name: "Anubhav Vidya", to: "/stem-schools-in-bangalore", dotVar: "#4352d1", sub: "Experiential learning & labs" },
+  { id: "samskriti", name: "Samskriti Vidya", to: "/arts-culture-school-in-bangalore", dotVar: "#a3264f", sub: "Culture, arts & heritage" },
 ];
 
 export type GlanceIconKey =

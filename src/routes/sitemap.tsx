@@ -19,7 +19,7 @@ const DIRECTORY_GROUPS = [
     title: "School & Admissions",
     links: [
       { label: "Home", to: "/" },
-      { label: "About HKS Vidyamandir", to: "/about" },
+      { label: "About HKS Vidyamandir", to: "/international-schools-in-bangalore" },
       { label: "Admissions Overview & Enquiry", to: "/admissions" },
       { label: "Application Form (Online Admission Kit)", to: "/application-form" },
       { label: "Campus & Infrastructure", to: "/campus" },
@@ -31,24 +31,25 @@ const DIRECTORY_GROUPS = [
     code: "02",
     title: "Academics & Programmes",
     links: [
-      { label: "CBSE Curriculum Overview", to: "/academics" },
-      { label: "Early Years (Nursery – Grade 2)", to: "/early-years" },
-      { label: "Primary School (Grades 3 – 5)", to: "/primary" },
-      { label: "High School (Grades 6 – 10)", to: "/high-school" },
-      { label: "Senior Secondary (Grades 11 – 12)", to: "/senior-secondary" },
-      { label: "Experiential Learning", to: "/experiential-learning" },
-      { label: "Competitive Exams & Olympiads", to: "/competitive-exams" },
-      { label: "Sports & Physical Education", to: "/sports" },
+      { label: "CBSE Academics Overview", to: "/cbse-school-academics-in-bangalore" },
+      { label: "International CBSE Curriculum & Syllabus", to: "/international-cbse-schools-curriculum-in-bangalore" },
+      { label: "Early Years (Nursery – Grade 2)", to: "/preschool-in-bangalore" },
+      { label: "Primary School (Grades 3 – 5)", to: "/cbse-class-5-4-3-schools-in-bangalore" },
+      { label: "High School (Grades 6 – 10)", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore" },
+      { label: "Senior Secondary (Grades 11 – 12)", to: "/cbse-class-11-12-schools-in-bangalore" },
+      { label: "Experiential Learning", to: "/experiential-learning-schools-in-bangalore" },
+      { label: "Competitive Exams & Olympiads", to: "/competitive-exam-school-in-bangalore" },
+      { label: "Sports & Physical Education", to: "/cbse-schools-with-sports-facilities-in-bangalore" },
     ],
   },
   {
     code: "03",
     title: "The Four Vidyas",
     links: [
-      { label: "Krishi Vidya — Farming & Ecology", to: "/krishi-vidya" },
-      { label: "Khel Vidya — Sports & Fitness", to: "/khel-vidya" },
-      { label: "Anubhav Vidya — Skills, Labs & Innovation", to: "/anubhav-vidya" },
-      { label: "Samskriti Vidya — Arts, Culture & Leadership", to: "/samskriti-vidya" },
+      { label: "Krishi Vidya — Farming & Ecology", to: "/schools-with-organic-farming-in-bangalore" },
+      { label: "Khel Vidya — Sports & Fitness", to: "/school-sports-programs-in-bangalore" },
+      { label: "Anubhav Vidya — Skills, Labs & Innovation", to: "/stem-schools-in-bangalore" },
+      { label: "Samskriti Vidya — Arts, Culture & Leadership", to: "/arts-culture-school-in-bangalore" },
     ],
   },
   {
@@ -127,7 +128,7 @@ function HtmlSitemapPage() {
               </h2>
             </div>
             <Link
-              to="/campus-life"
+              to="/co-curricular-activities-in-schools-in-bangalore"
               className="text-sm font-medium text-navy underline underline-offset-4 hover:text-cta"
             >
               View Co-Curricular overview

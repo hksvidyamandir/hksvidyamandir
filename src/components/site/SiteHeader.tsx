@@ -181,7 +181,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <Link
-              to="/academics"
+              to="/cbse-school-academics-in-bangalore"
               onClick={closeMenu}
               className="hidden whitespace-nowrap transition-colors hover:text-navy min-[1600px]:inline"
             >
@@ -416,7 +416,7 @@ export function SiteHeader() {
                         {g.label === "Co-Curricular" ? (
                           <>
                             <Link
-                              to="/campus-life"
+                              to="/co-curricular-activities-in-schools-in-bangalore"
                               onClick={closeMenu}
                               className="flex min-h-11 items-center rounded-lg bg-muted/60 px-3 py-2 text-sm font-semibold text-navy"
                             >

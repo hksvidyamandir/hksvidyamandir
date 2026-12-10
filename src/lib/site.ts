@@ -25,39 +25,40 @@ import { AnubhavIcon, KhelIcon, KrishiIcon, SamskritiIcon } from "@/components/s
 // The school's four learning verticals, shown above the main menu.
 export const VIDYA: {
   label: string;
-  to: "/krishi-vidya" | "/khel-vidya" | "/anubhav-vidya" | "/samskriti-vidya";
+  to: "/schools-with-organic-farming-in-bangalore" | "/school-sports-programs-in-bangalore" | "/stem-schools-in-bangalore" | "/arts-culture-school-in-bangalore";
   icon: typeof KrishiIcon;
   tone: string;
 }[] = [
-  { label: "Krishi Vidya", to: "/krishi-vidya", icon: KrishiIcon, tone: "text-teal" },
-  { label: "Khel Vidya", to: "/khel-vidya", icon: KhelIcon, tone: "text-gold" },
-  { label: "Anubhav Vidya", to: "/anubhav-vidya", icon: AnubhavIcon, tone: "text-navy" },
-  { label: "Samskriti Vidya", to: "/samskriti-vidya", icon: SamskritiIcon, tone: "text-ink" },
+  { label: "Krishi Vidya", to: "/schools-with-organic-farming-in-bangalore", icon: KrishiIcon, tone: "text-teal" },
+  { label: "Khel Vidya", to: "/school-sports-programs-in-bangalore", icon: KhelIcon, tone: "text-gold" },
+  { label: "Anubhav Vidya", to: "/stem-schools-in-bangalore", icon: AnubhavIcon, tone: "text-navy" },
+  { label: "Samskriti Vidya", to: "/arts-culture-school-in-bangalore", icon: SamskritiIcon, tone: "text-ink" },
 ];
 export type NavGroup = { label: string; to: string; children?: NavItem[] };
 
 export const NAV: NavGroup[] = [
-  { label: "About", to: "/about" },
+  { label: "About", to: "/international-schools-in-bangalore" },
   {
     label: "Academics",
-    to: "/academics",
+    to: "/cbse-school-academics-in-bangalore",
     children: [
-      { label: "CBSE Curriculum", to: "/academics", desc: "Nursery to Grade 12, stage by stage" },
-      { label: "Early Years", to: "/early-years", desc: "Nursery to Grade 2 · Play & inquiry-led foundation" },
-      { label: "Primary", to: "/primary", desc: "Grades 3 to 5 · Literacy, numeracy & discovery" },
-      { label: "High School", to: "/high-school", desc: "Grades 6 to 10 · Subject depth & innovation" },
-      { label: "Senior Secondary", to: "/senior-secondary", desc: "Grades 11 & 12 · Science, Commerce & career readiness" },
-      { label: "Competitive Exams & Olympiads", to: "/competitive-exams", desc: "NEET/JEE foundation, Olympiads, SAT & IELTS" },
+      { label: "CBSE Academics", to: "/cbse-school-academics-in-bangalore", desc: "Nursery to Grade 12, stage by stage" },
+      { label: "International CBSE Curriculum", to: "/international-cbse-schools-curriculum-in-bangalore", desc: "NEP 2020 syllabus, Vedic Maths, AI & labs" },
+      { label: "Early Years", to: "/preschool-in-bangalore", desc: "Nursery to Grade 2 · Play & inquiry-led foundation" },
+      { label: "Primary", to: "/cbse-class-5-4-3-schools-in-bangalore", desc: "Grades 3 to 5 · Literacy, numeracy & discovery" },
+      { label: "High School", to: "/cbse-class-10-9-8-7-6-schools-in-bangalore", desc: "Grades 6 to 10 · Subject depth & innovation" },
+      { label: "Senior Secondary", to: "/cbse-class-11-12-schools-in-bangalore", desc: "Grades 11 & 12 · Science, Commerce & career readiness" },
+      { label: "Competitive Exams & Olympiads", to: "/competitive-exam-school-in-bangalore", desc: "NEET/JEE foundation, Olympiads, SAT & IELTS" },
     ],
   },
   {
     label: "Co-Curricular",
-    to: "/campus-life",
+    to: "/co-curricular-activities-in-schools-in-bangalore",
     children: [
-      { label: "Krishi Vidya", to: "/krishi-vidya", desc: "Organic farming, horticulture & sustainability" },
-      { label: "Khel Vidya", to: "/khel-vidya", desc: "Sports, fitness, yoga & Olympic disciplines" },
-      { label: "Anubhav Vidya", to: "/anubhav-vidya", desc: "Skills, VR/AR, robotics, STEM & labs" },
-      { label: "Samskriti Vidya", to: "/samskriti-vidya", desc: "Art, culture, clubs & leadership" },
+      { label: "Krishi Vidya", to: "/schools-with-organic-farming-in-bangalore", desc: "Organic farming, horticulture & sustainability" },
+      { label: "Khel Vidya", to: "/school-sports-programs-in-bangalore", desc: "Sports, fitness, yoga & Olympic disciplines" },
+      { label: "Anubhav Vidya", to: "/stem-schools-in-bangalore", desc: "Skills, VR/AR, robotics, STEM & labs" },
+      { label: "Samskriti Vidya", to: "/arts-culture-school-in-bangalore", desc: "Art, culture, clubs & leadership" },
       { label: "Campus & Gallery", to: "/campus", desc: "Explore our infrastructure" },
     ],
   },

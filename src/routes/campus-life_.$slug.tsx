@@ -1,22 +1,16 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
-import { COCURRICULAR_PAGES } from "@/lib/cocurricular-pages-data";
-import { seo } from "@/lib/seo";
-import { CoCurricularSubpage } from "@/components/site/cocurricular/CoCurricularSubpage";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
+import { ROUTES, resolveLegacyRedirect } from "@/lib/seo-routes";
 
 export const Route = createFileRoute("/campus-life_/$slug")({
   loader: ({ params }) => {
-    const page = COCURRICULAR_PAGES[params.slug];
-    if (!page || params.slug === "index") throw notFound();
-    return page;
+    const target = resolveLegacyRedirect(`/campus-life/${params.slug}`);
+    if (target) {
+      throw redirect({ to: target as never, statusCode: 301 });
+    }
+    if (params.slug === "index") {
+      throw redirect({ to: ROUTES.campusLife, statusCode: 301 });
+    }
+    throw notFound();
   },
-  head: ({ loaderData }) =>
-    loaderData
-      ? seo(loaderData.seoTitle, loaderData.seoDescription, `/campus-life/${loaderData.slug}`)
-      : seo("Co-Curricular", "Explore co-curricular life at HKS Vidyamandir.", "/campus-life"),
-  component: CampusLifeSubpageRoute,
+  component: () => null,
 });
-
-function CampusLifeSubpageRoute() {
-  const page = Route.useLoaderData();
-  return <CoCurricularSubpage data={page} />;
-}

@@ -6,10 +6,16 @@ import cbse from "@/assets/recognitions/cbse.asset.json";
 import microsoft from "@/assets/recognitions/microsoft.asset.json";
 import fit from "@/assets/recognitions/fit-india.asset.json";
 import { seo } from "@/lib/seo";
+import { ROUTES } from "@/lib/seo-routes";
 import { CardGrid, CheckList, CtaBand, PageHero, Section, SectionHead, Split } from "@/components/site/blocks";
 
-export const Route = createFileRoute("/about")({
-  head: () => seo("About Us - Our Story, Leadership & Why HKS", "Learn about HKS Vidyamandir: our story since 2010, vision, mission, leadership messages, faculty, why families choose HKS, and school life in Kengeri, Bengaluru.", "/about"),
+export const Route = createFileRoute("/international-schools-in-bangalore")({
+  head: () =>
+    seo(
+      "International Schools in Bangalore | HKS Vidyamandir",
+      "Discover HKS Vidyamandir, one of the best international schools in Bangalore for South Bangalore, West Bangalore & Kengeri. Global outlook, CBSE curriculum.",
+      ROUTES.about,
+    ),
   component: About,
 });
 
@@ -243,7 +249,7 @@ function About() {
       <Section>
         <SectionHead center eyebrow="Explore further" title="Discover more about HKS" />
         <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {([["/academics", "Academics", "Our CBSE curriculum, stage by stage."], ["/campus-life", "Campus Life", "Clubs, sports, labs and student growth."], ["/campus", "Our campus", "Classrooms, labs, library and playgrounds."]] as const).map(([to, t, d]) => (
+          {([["/cbse-school-academics-in-bangalore", "Academics", "Our CBSE curriculum, stage by stage."], ["/co-curricular-activities-in-schools-in-bangalore", "Campus Life", "Clubs, sports, labs and student growth."], ["/campus", "Our campus", "Classrooms, labs, library and playgrounds."]] as const).map(([to, t, d]) => (
             <Link key={to} to={to} className="group rounded-3xl bg-navy p-8 text-navy-foreground"><BookOpen className="h-6 w-6 text-gold" /><h3 className="mt-3 text-2xl font-semibold">{t}</h3><p className="mt-2 text-navy-foreground/75">{d}</p><span className="mt-4 inline-flex items-center gap-1 font-bold text-gold">Explore <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span></Link>
           ))}
         </div>

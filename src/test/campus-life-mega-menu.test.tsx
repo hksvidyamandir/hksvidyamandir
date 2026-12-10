@@ -2,7 +2,8 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { CampusLifeMegaMenu } from "@/components/site/CampusLifeMegaMenu";
 import { CAMPUS_LIFE_MEGA_MENU } from "@/lib/campus-life-menu";
-import { CAMPUS_LIFE_PAGES_BY_SLUG } from "@/lib/campus-life-pages";
+import { COCURRICULAR_PAGES } from "@/lib/cocurricular-pages-data";
+import { ALL_INDEXABLE_PATHS, FINAL_SLUG_TO_COCURRICULAR_KEY } from "@/lib/seo-routes";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ children, to, ...props }: { children: React.ReactNode; to: string }) => <a href={to} {...props}>{children}</a>,
@@ -33,16 +34,19 @@ describe("Campus Life mega menu", () => {
   });
 
   it("maps every mega-menu category and sub-section column to an existing page", () => {
-    const topLevel = new Set(["/experiential-learning", "/sports", "/competitive-exams", "/campus-life", "/campus"]);
+    const indexable = new Set(ALL_INDEXABLE_PATHS);
     for (const cat of CAMPUS_LIFE_MEGA_MENU) {
-      if (cat.to.startsWith("/campus-life/")) {
-        expect(CAMPUS_LIFE_PAGES_BY_SLUG[cat.to.replace("/campus-life/", "")]).toBeDefined();
-      } else {
-        expect(topLevel.has(cat.to)).toBe(true);
+      expect(indexable.has(cat.to), `Unknown category route: ${cat.to}`).toBe(true);
+      const catSlug = cat.to.replace(/^\//, "");
+      if (FINAL_SLUG_TO_COCURRICULAR_KEY[catSlug]) {
+        expect(COCURRICULAR_PAGES[FINAL_SLUG_TO_COCURRICULAR_KEY[catSlug]!]).toBeDefined();
       }
       for (const col of cat.columns) {
-        expect(col.to.startsWith("/campus-life/")).toBe(true);
-        expect(CAMPUS_LIFE_PAGES_BY_SLUG[col.to.replace("/campus-life/", "")]).toBeDefined();
+        expect(indexable.has(col.to), `Unknown column route: ${col.to}`).toBe(true);
+        const colSlug = col.to.replace(/^\//, "");
+        const key = FINAL_SLUG_TO_COCURRICULAR_KEY[colSlug];
+        expect(key, `Missing co-curricular slug mapping for ${col.to}`).toBeDefined();
+        expect(COCURRICULAR_PAGES[key!]).toBeDefined();
       }
     }
   });

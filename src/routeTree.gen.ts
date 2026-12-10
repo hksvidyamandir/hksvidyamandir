@@ -10,28 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as AcademicsRouteImport } from './routes/academics'
+import { Route as SlugRouteImport } from './routes/$slug'
 import { Route as AdmissionsRouteImport } from './routes/admissions'
-import { Route as AnubhavVidyaRouteImport } from './routes/anubhav-vidya'
 import { Route as ApplicationFormRouteImport } from './routes/application-form'
+import { Route as ArtsCultureSchoolInBangaloreRouteImport } from './routes/arts-culture-school-in-bangalore'
 import { Route as CampusRouteImport } from './routes/campus'
-import { Route as CampusLifeRouteImport } from './routes/campus-life'
 import { Route as CareersRouteImport } from './routes/careers'
-import { Route as CompetitiveExamsRouteImport } from './routes/competitive-exams'
+import { Route as CbseClass109876SchoolsInBangaloreRouteImport } from './routes/cbse-class-10-9-8-7-6-schools-in-bangalore'
+import { Route as CbseClass1112SchoolsInBangaloreRouteImport } from './routes/cbse-class-11-12-schools-in-bangalore'
+import { Route as CbseClass543SchoolsInBangaloreRouteImport } from './routes/cbse-class-5-4-3-schools-in-bangalore'
+import { Route as CbseSchoolAcademicsInBangaloreRouteImport } from './routes/cbse-school-academics-in-bangalore'
+import { Route as CbseSchoolsWithSportsFacilitiesInBangaloreRouteImport } from './routes/cbse-schools-with-sports-facilities-in-bangalore'
+import { Route as CoCurricularActivitiesInSchoolsInBangaloreRouteImport } from './routes/co-curricular-activities-in-schools-in-bangalore'
+import { Route as CompetitiveExamSchoolInBangaloreRouteImport } from './routes/competitive-exam-school-in-bangalore'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as EarlyYearsRouteImport } from './routes/early-years'
-import { Route as ExperientialLearningRouteImport } from './routes/experiential-learning'
-import { Route as HighSchoolRouteImport } from './routes/high-school'
-import { Route as KhelVidyaRouteImport } from './routes/khel-vidya'
-import { Route as KrishiVidyaRouteImport } from './routes/krishi-vidya'
+import { Route as ExperientialLearningSchoolsInBangaloreRouteImport } from './routes/experiential-learning-schools-in-bangalore'
+import { Route as InternationalCbseSchoolsCurriculumInBangaloreRouteImport } from './routes/international-cbse-schools-curriculum-in-bangalore'
+import { Route as InternationalSchoolsInBangaloreRouteImport } from './routes/international-schools-in-bangalore'
 import { Route as MandatoryPublicDisclosureRouteImport } from './routes/mandatory-public-disclosure'
-import { Route as PrimaryRouteImport } from './routes/primary'
+import { Route as PreschoolInBangaloreRouteImport } from './routes/preschool-in-bangalore'
 import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as SamskritiVidyaRouteImport } from './routes/samskriti-vidya'
-import { Route as SeniorSecondaryRouteImport } from './routes/senior-secondary'
+import { Route as SchoolSportsProgramsInBangaloreRouteImport } from './routes/school-sports-programs-in-bangalore'
+import { Route as SchoolsWithOrganicFarmingInBangaloreRouteImport } from './routes/schools-with-organic-farming-in-bangalore'
 import { Route as SitemapRouteImport } from './routes/sitemap'
-import { Route as SportsRouteImport } from './routes/sports'
+import { Route as StemSchoolsInBangaloreRouteImport } from './routes/stem-schools-in-bangalore'
 import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as CampusLifeSlugRouteImport } from './routes/campus-life_.$slug'
@@ -41,14 +43,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AcademicsRoute = AcademicsRouteImport.update({
-  id: '/academics',
-  path: '/academics',
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdmissionsRoute = AdmissionsRouteImport.update({
@@ -56,24 +53,20 @@ const AdmissionsRoute = AdmissionsRouteImport.update({
   path: '/admissions',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AnubhavVidyaRoute = AnubhavVidyaRouteImport.update({
-  id: '/anubhav-vidya',
-  path: '/anubhav-vidya',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApplicationFormRoute = ApplicationFormRouteImport.update({
   id: '/application-form',
   path: '/application-form',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArtsCultureSchoolInBangaloreRoute =
+  ArtsCultureSchoolInBangaloreRouteImport.update({
+    id: '/arts-culture-school-in-bangalore',
+    path: '/arts-culture-school-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const CampusRoute = CampusRouteImport.update({
   id: '/campus',
   path: '/campus',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CampusLifeRoute = CampusLifeRouteImport.update({
-  id: '/campus-life',
-  path: '/campus-life',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareersRoute = CareersRouteImport.update({
@@ -81,50 +74,80 @@ const CareersRoute = CareersRouteImport.update({
   path: '/careers',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CompetitiveExamsRoute = CompetitiveExamsRouteImport.update({
-  id: '/competitive-exams',
-  path: '/competitive-exams',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const CbseClass109876SchoolsInBangaloreRoute =
+  CbseClass109876SchoolsInBangaloreRouteImport.update({
+    id: '/cbse-class-10-9-8-7-6-schools-in-bangalore',
+    path: '/cbse-class-10-9-8-7-6-schools-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CbseClass1112SchoolsInBangaloreRoute =
+  CbseClass1112SchoolsInBangaloreRouteImport.update({
+    id: '/cbse-class-11-12-schools-in-bangalore',
+    path: '/cbse-class-11-12-schools-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CbseClass543SchoolsInBangaloreRoute =
+  CbseClass543SchoolsInBangaloreRouteImport.update({
+    id: '/cbse-class-5-4-3-schools-in-bangalore',
+    path: '/cbse-class-5-4-3-schools-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CbseSchoolAcademicsInBangaloreRoute =
+  CbseSchoolAcademicsInBangaloreRouteImport.update({
+    id: '/cbse-school-academics-in-bangalore',
+    path: '/cbse-school-academics-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CbseSchoolsWithSportsFacilitiesInBangaloreRoute =
+  CbseSchoolsWithSportsFacilitiesInBangaloreRouteImport.update({
+    id: '/cbse-schools-with-sports-facilities-in-bangalore',
+    path: '/cbse-schools-with-sports-facilities-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CoCurricularActivitiesInSchoolsInBangaloreRoute =
+  CoCurricularActivitiesInSchoolsInBangaloreRouteImport.update({
+    id: '/co-curricular-activities-in-schools-in-bangalore',
+    path: '/co-curricular-activities-in-schools-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const CompetitiveExamSchoolInBangaloreRoute =
+  CompetitiveExamSchoolInBangaloreRouteImport.update({
+    id: '/competitive-exam-school-in-bangalore',
+    path: '/competitive-exam-school-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const EarlyYearsRoute = EarlyYearsRouteImport.update({
-  id: '/early-years',
-  path: '/early-years',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExperientialLearningRoute = ExperientialLearningRouteImport.update({
-  id: '/experiential-learning',
-  path: '/experiential-learning',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HighSchoolRoute = HighSchoolRouteImport.update({
-  id: '/high-school',
-  path: '/high-school',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KhelVidyaRoute = KhelVidyaRouteImport.update({
-  id: '/khel-vidya',
-  path: '/khel-vidya',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const KrishiVidyaRoute = KrishiVidyaRouteImport.update({
-  id: '/krishi-vidya',
-  path: '/krishi-vidya',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const ExperientialLearningSchoolsInBangaloreRoute =
+  ExperientialLearningSchoolsInBangaloreRouteImport.update({
+    id: '/experiential-learning-schools-in-bangalore',
+    path: '/experiential-learning-schools-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InternationalCbseSchoolsCurriculumInBangaloreRoute =
+  InternationalCbseSchoolsCurriculumInBangaloreRouteImport.update({
+    id: '/international-cbse-schools-curriculum-in-bangalore',
+    path: '/international-cbse-schools-curriculum-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InternationalSchoolsInBangaloreRoute =
+  InternationalSchoolsInBangaloreRouteImport.update({
+    id: '/international-schools-in-bangalore',
+    path: '/international-schools-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const MandatoryPublicDisclosureRoute =
   MandatoryPublicDisclosureRouteImport.update({
     id: '/mandatory-public-disclosure',
     path: '/mandatory-public-disclosure',
     getParentRoute: () => rootRouteImport,
   } as any)
-const PrimaryRoute = PrimaryRouteImport.update({
-  id: '/primary',
-  path: '/primary',
+const PreschoolInBangaloreRoute = PreschoolInBangaloreRouteImport.update({
+  id: '/preschool-in-bangalore',
+  path: '/preschool-in-bangalore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
@@ -132,24 +155,26 @@ const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
   path: '/privacy-policy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SamskritiVidyaRoute = SamskritiVidyaRouteImport.update({
-  id: '/samskriti-vidya',
-  path: '/samskriti-vidya',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SeniorSecondaryRoute = SeniorSecondaryRouteImport.update({
-  id: '/senior-secondary',
-  path: '/senior-secondary',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const SchoolSportsProgramsInBangaloreRoute =
+  SchoolSportsProgramsInBangaloreRouteImport.update({
+    id: '/school-sports-programs-in-bangalore',
+    path: '/school-sports-programs-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SchoolsWithOrganicFarmingInBangaloreRoute =
+  SchoolsWithOrganicFarmingInBangaloreRouteImport.update({
+    id: '/schools-with-organic-farming-in-bangalore',
+    path: '/schools-with-organic-farming-in-bangalore',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SitemapRoute = SitemapRouteImport.update({
   id: '/sitemap',
   path: '/sitemap',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SportsRoute = SportsRouteImport.update({
-  id: '/sports',
-  path: '/sports',
+const StemSchoolsInBangaloreRoute = StemSchoolsInBangaloreRouteImport.update({
+  id: '/stem-schools-in-bangalore',
+  path: '/stem-schools-in-bangalore',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
@@ -170,56 +195,60 @@ const CampusLifeSlugRoute = CampusLifeSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/academics': typeof AcademicsRoute
+  '/$slug': typeof SlugRoute
   '/admissions': typeof AdmissionsRoute
-  '/anubhav-vidya': typeof AnubhavVidyaRoute
   '/application-form': typeof ApplicationFormRoute
+  '/arts-culture-school-in-bangalore': typeof ArtsCultureSchoolInBangaloreRoute
   '/campus': typeof CampusRoute
-  '/campus-life': typeof CampusLifeRoute
   '/careers': typeof CareersRoute
-  '/competitive-exams': typeof CompetitiveExamsRoute
+  '/cbse-class-10-9-8-7-6-schools-in-bangalore': typeof CbseClass109876SchoolsInBangaloreRoute
+  '/cbse-class-11-12-schools-in-bangalore': typeof CbseClass1112SchoolsInBangaloreRoute
+  '/cbse-class-5-4-3-schools-in-bangalore': typeof CbseClass543SchoolsInBangaloreRoute
+  '/cbse-school-academics-in-bangalore': typeof CbseSchoolAcademicsInBangaloreRoute
+  '/cbse-schools-with-sports-facilities-in-bangalore': typeof CbseSchoolsWithSportsFacilitiesInBangaloreRoute
+  '/co-curricular-activities-in-schools-in-bangalore': typeof CoCurricularActivitiesInSchoolsInBangaloreRoute
+  '/competitive-exam-school-in-bangalore': typeof CompetitiveExamSchoolInBangaloreRoute
   '/contact': typeof ContactRoute
-  '/early-years': typeof EarlyYearsRoute
-  '/experiential-learning': typeof ExperientialLearningRoute
-  '/high-school': typeof HighSchoolRoute
-  '/khel-vidya': typeof KhelVidyaRoute
-  '/krishi-vidya': typeof KrishiVidyaRoute
+  '/experiential-learning-schools-in-bangalore': typeof ExperientialLearningSchoolsInBangaloreRoute
+  '/international-cbse-schools-curriculum-in-bangalore': typeof InternationalCbseSchoolsCurriculumInBangaloreRoute
+  '/international-schools-in-bangalore': typeof InternationalSchoolsInBangaloreRoute
   '/mandatory-public-disclosure': typeof MandatoryPublicDisclosureRoute
-  '/primary': typeof PrimaryRoute
+  '/preschool-in-bangalore': typeof PreschoolInBangaloreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/samskriti-vidya': typeof SamskritiVidyaRoute
-  '/senior-secondary': typeof SeniorSecondaryRoute
+  '/school-sports-programs-in-bangalore': typeof SchoolSportsProgramsInBangaloreRoute
+  '/schools-with-organic-farming-in-bangalore': typeof SchoolsWithOrganicFarmingInBangaloreRoute
   '/sitemap': typeof SitemapRoute
-  '/sports': typeof SportsRoute
+  '/stem-schools-in-bangalore': typeof StemSchoolsInBangaloreRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/thank-you': typeof ThankYouRoute
   '/campus-life/$slug': typeof CampusLifeSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/academics': typeof AcademicsRoute
+  '/$slug': typeof SlugRoute
   '/admissions': typeof AdmissionsRoute
-  '/anubhav-vidya': typeof AnubhavVidyaRoute
   '/application-form': typeof ApplicationFormRoute
+  '/arts-culture-school-in-bangalore': typeof ArtsCultureSchoolInBangaloreRoute
   '/campus': typeof CampusRoute
-  '/campus-life': typeof CampusLifeRoute
   '/careers': typeof CareersRoute
-  '/competitive-exams': typeof CompetitiveExamsRoute
+  '/cbse-class-10-9-8-7-6-schools-in-bangalore': typeof CbseClass109876SchoolsInBangaloreRoute
+  '/cbse-class-11-12-schools-in-bangalore': typeof CbseClass1112SchoolsInBangaloreRoute
+  '/cbse-class-5-4-3-schools-in-bangalore': typeof CbseClass543SchoolsInBangaloreRoute
+  '/cbse-school-academics-in-bangalore': typeof CbseSchoolAcademicsInBangaloreRoute
+  '/cbse-schools-with-sports-facilities-in-bangalore': typeof CbseSchoolsWithSportsFacilitiesInBangaloreRoute
+  '/co-curricular-activities-in-schools-in-bangalore': typeof CoCurricularActivitiesInSchoolsInBangaloreRoute
+  '/competitive-exam-school-in-bangalore': typeof CompetitiveExamSchoolInBangaloreRoute
   '/contact': typeof ContactRoute
-  '/early-years': typeof EarlyYearsRoute
-  '/experiential-learning': typeof ExperientialLearningRoute
-  '/high-school': typeof HighSchoolRoute
-  '/khel-vidya': typeof KhelVidyaRoute
-  '/krishi-vidya': typeof KrishiVidyaRoute
+  '/experiential-learning-schools-in-bangalore': typeof ExperientialLearningSchoolsInBangaloreRoute
+  '/international-cbse-schools-curriculum-in-bangalore': typeof InternationalCbseSchoolsCurriculumInBangaloreRoute
+  '/international-schools-in-bangalore': typeof InternationalSchoolsInBangaloreRoute
   '/mandatory-public-disclosure': typeof MandatoryPublicDisclosureRoute
-  '/primary': typeof PrimaryRoute
+  '/preschool-in-bangalore': typeof PreschoolInBangaloreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/samskriti-vidya': typeof SamskritiVidyaRoute
-  '/senior-secondary': typeof SeniorSecondaryRoute
+  '/school-sports-programs-in-bangalore': typeof SchoolSportsProgramsInBangaloreRoute
+  '/schools-with-organic-farming-in-bangalore': typeof SchoolsWithOrganicFarmingInBangaloreRoute
   '/sitemap': typeof SitemapRoute
-  '/sports': typeof SportsRoute
+  '/stem-schools-in-bangalore': typeof StemSchoolsInBangaloreRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/thank-you': typeof ThankYouRoute
   '/campus-life/$slug': typeof CampusLifeSlugRoute
@@ -227,28 +256,30 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/academics': typeof AcademicsRoute
+  '/$slug': typeof SlugRoute
   '/admissions': typeof AdmissionsRoute
-  '/anubhav-vidya': typeof AnubhavVidyaRoute
   '/application-form': typeof ApplicationFormRoute
+  '/arts-culture-school-in-bangalore': typeof ArtsCultureSchoolInBangaloreRoute
   '/campus': typeof CampusRoute
-  '/campus-life': typeof CampusLifeRoute
   '/careers': typeof CareersRoute
-  '/competitive-exams': typeof CompetitiveExamsRoute
+  '/cbse-class-10-9-8-7-6-schools-in-bangalore': typeof CbseClass109876SchoolsInBangaloreRoute
+  '/cbse-class-11-12-schools-in-bangalore': typeof CbseClass1112SchoolsInBangaloreRoute
+  '/cbse-class-5-4-3-schools-in-bangalore': typeof CbseClass543SchoolsInBangaloreRoute
+  '/cbse-school-academics-in-bangalore': typeof CbseSchoolAcademicsInBangaloreRoute
+  '/cbse-schools-with-sports-facilities-in-bangalore': typeof CbseSchoolsWithSportsFacilitiesInBangaloreRoute
+  '/co-curricular-activities-in-schools-in-bangalore': typeof CoCurricularActivitiesInSchoolsInBangaloreRoute
+  '/competitive-exam-school-in-bangalore': typeof CompetitiveExamSchoolInBangaloreRoute
   '/contact': typeof ContactRoute
-  '/early-years': typeof EarlyYearsRoute
-  '/experiential-learning': typeof ExperientialLearningRoute
-  '/high-school': typeof HighSchoolRoute
-  '/khel-vidya': typeof KhelVidyaRoute
-  '/krishi-vidya': typeof KrishiVidyaRoute
+  '/experiential-learning-schools-in-bangalore': typeof ExperientialLearningSchoolsInBangaloreRoute
+  '/international-cbse-schools-curriculum-in-bangalore': typeof InternationalCbseSchoolsCurriculumInBangaloreRoute
+  '/international-schools-in-bangalore': typeof InternationalSchoolsInBangaloreRoute
   '/mandatory-public-disclosure': typeof MandatoryPublicDisclosureRoute
-  '/primary': typeof PrimaryRoute
+  '/preschool-in-bangalore': typeof PreschoolInBangaloreRoute
   '/privacy-policy': typeof PrivacyPolicyRoute
-  '/samskriti-vidya': typeof SamskritiVidyaRoute
-  '/senior-secondary': typeof SeniorSecondaryRoute
+  '/school-sports-programs-in-bangalore': typeof SchoolSportsProgramsInBangaloreRoute
+  '/schools-with-organic-farming-in-bangalore': typeof SchoolsWithOrganicFarmingInBangaloreRoute
   '/sitemap': typeof SitemapRoute
-  '/sports': typeof SportsRoute
+  '/stem-schools-in-bangalore': typeof StemSchoolsInBangaloreRoute
   '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/thank-you': typeof ThankYouRoute
   '/campus-life_/$slug': typeof CampusLifeSlugRoute
@@ -257,84 +288,90 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/about'
-    | '/academics'
+    | '/$slug'
     | '/admissions'
-    | '/anubhav-vidya'
     | '/application-form'
+    | '/arts-culture-school-in-bangalore'
     | '/campus'
-    | '/campus-life'
     | '/careers'
-    | '/competitive-exams'
+    | '/cbse-class-10-9-8-7-6-schools-in-bangalore'
+    | '/cbse-class-11-12-schools-in-bangalore'
+    | '/cbse-class-5-4-3-schools-in-bangalore'
+    | '/cbse-school-academics-in-bangalore'
+    | '/cbse-schools-with-sports-facilities-in-bangalore'
+    | '/co-curricular-activities-in-schools-in-bangalore'
+    | '/competitive-exam-school-in-bangalore'
     | '/contact'
-    | '/early-years'
-    | '/experiential-learning'
-    | '/high-school'
-    | '/khel-vidya'
-    | '/krishi-vidya'
+    | '/experiential-learning-schools-in-bangalore'
+    | '/international-cbse-schools-curriculum-in-bangalore'
+    | '/international-schools-in-bangalore'
     | '/mandatory-public-disclosure'
-    | '/primary'
+    | '/preschool-in-bangalore'
     | '/privacy-policy'
-    | '/samskriti-vidya'
-    | '/senior-secondary'
+    | '/school-sports-programs-in-bangalore'
+    | '/schools-with-organic-farming-in-bangalore'
     | '/sitemap'
-    | '/sports'
+    | '/stem-schools-in-bangalore'
     | '/terms-and-conditions'
     | '/thank-you'
     | '/campus-life/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/about'
-    | '/academics'
+    | '/$slug'
     | '/admissions'
-    | '/anubhav-vidya'
     | '/application-form'
+    | '/arts-culture-school-in-bangalore'
     | '/campus'
-    | '/campus-life'
     | '/careers'
-    | '/competitive-exams'
+    | '/cbse-class-10-9-8-7-6-schools-in-bangalore'
+    | '/cbse-class-11-12-schools-in-bangalore'
+    | '/cbse-class-5-4-3-schools-in-bangalore'
+    | '/cbse-school-academics-in-bangalore'
+    | '/cbse-schools-with-sports-facilities-in-bangalore'
+    | '/co-curricular-activities-in-schools-in-bangalore'
+    | '/competitive-exam-school-in-bangalore'
     | '/contact'
-    | '/early-years'
-    | '/experiential-learning'
-    | '/high-school'
-    | '/khel-vidya'
-    | '/krishi-vidya'
+    | '/experiential-learning-schools-in-bangalore'
+    | '/international-cbse-schools-curriculum-in-bangalore'
+    | '/international-schools-in-bangalore'
     | '/mandatory-public-disclosure'
-    | '/primary'
+    | '/preschool-in-bangalore'
     | '/privacy-policy'
-    | '/samskriti-vidya'
-    | '/senior-secondary'
+    | '/school-sports-programs-in-bangalore'
+    | '/schools-with-organic-farming-in-bangalore'
     | '/sitemap'
-    | '/sports'
+    | '/stem-schools-in-bangalore'
     | '/terms-and-conditions'
     | '/thank-you'
     | '/campus-life/$slug'
   id:
     | '__root__'
     | '/'
-    | '/about'
-    | '/academics'
+    | '/$slug'
     | '/admissions'
-    | '/anubhav-vidya'
     | '/application-form'
+    | '/arts-culture-school-in-bangalore'
     | '/campus'
-    | '/campus-life'
     | '/careers'
-    | '/competitive-exams'
+    | '/cbse-class-10-9-8-7-6-schools-in-bangalore'
+    | '/cbse-class-11-12-schools-in-bangalore'
+    | '/cbse-class-5-4-3-schools-in-bangalore'
+    | '/cbse-school-academics-in-bangalore'
+    | '/cbse-schools-with-sports-facilities-in-bangalore'
+    | '/co-curricular-activities-in-schools-in-bangalore'
+    | '/competitive-exam-school-in-bangalore'
     | '/contact'
-    | '/early-years'
-    | '/experiential-learning'
-    | '/high-school'
-    | '/khel-vidya'
-    | '/krishi-vidya'
+    | '/experiential-learning-schools-in-bangalore'
+    | '/international-cbse-schools-curriculum-in-bangalore'
+    | '/international-schools-in-bangalore'
     | '/mandatory-public-disclosure'
-    | '/primary'
+    | '/preschool-in-bangalore'
     | '/privacy-policy'
-    | '/samskriti-vidya'
-    | '/senior-secondary'
+    | '/school-sports-programs-in-bangalore'
+    | '/schools-with-organic-farming-in-bangalore'
     | '/sitemap'
-    | '/sports'
+    | '/stem-schools-in-bangalore'
     | '/terms-and-conditions'
     | '/thank-you'
     | '/campus-life_/$slug'
@@ -342,28 +379,30 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  AcademicsRoute: typeof AcademicsRoute
+  SlugRoute: typeof SlugRoute
   AdmissionsRoute: typeof AdmissionsRoute
-  AnubhavVidyaRoute: typeof AnubhavVidyaRoute
   ApplicationFormRoute: typeof ApplicationFormRoute
+  ArtsCultureSchoolInBangaloreRoute: typeof ArtsCultureSchoolInBangaloreRoute
   CampusRoute: typeof CampusRoute
-  CampusLifeRoute: typeof CampusLifeRoute
   CareersRoute: typeof CareersRoute
-  CompetitiveExamsRoute: typeof CompetitiveExamsRoute
+  CbseClass109876SchoolsInBangaloreRoute: typeof CbseClass109876SchoolsInBangaloreRoute
+  CbseClass1112SchoolsInBangaloreRoute: typeof CbseClass1112SchoolsInBangaloreRoute
+  CbseClass543SchoolsInBangaloreRoute: typeof CbseClass543SchoolsInBangaloreRoute
+  CbseSchoolAcademicsInBangaloreRoute: typeof CbseSchoolAcademicsInBangaloreRoute
+  CbseSchoolsWithSportsFacilitiesInBangaloreRoute: typeof CbseSchoolsWithSportsFacilitiesInBangaloreRoute
+  CoCurricularActivitiesInSchoolsInBangaloreRoute: typeof CoCurricularActivitiesInSchoolsInBangaloreRoute
+  CompetitiveExamSchoolInBangaloreRoute: typeof CompetitiveExamSchoolInBangaloreRoute
   ContactRoute: typeof ContactRoute
-  EarlyYearsRoute: typeof EarlyYearsRoute
-  ExperientialLearningRoute: typeof ExperientialLearningRoute
-  HighSchoolRoute: typeof HighSchoolRoute
-  KhelVidyaRoute: typeof KhelVidyaRoute
-  KrishiVidyaRoute: typeof KrishiVidyaRoute
+  ExperientialLearningSchoolsInBangaloreRoute: typeof ExperientialLearningSchoolsInBangaloreRoute
+  InternationalCbseSchoolsCurriculumInBangaloreRoute: typeof InternationalCbseSchoolsCurriculumInBangaloreRoute
+  InternationalSchoolsInBangaloreRoute: typeof InternationalSchoolsInBangaloreRoute
   MandatoryPublicDisclosureRoute: typeof MandatoryPublicDisclosureRoute
-  PrimaryRoute: typeof PrimaryRoute
+  PreschoolInBangaloreRoute: typeof PreschoolInBangaloreRoute
   PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  SamskritiVidyaRoute: typeof SamskritiVidyaRoute
-  SeniorSecondaryRoute: typeof SeniorSecondaryRoute
+  SchoolSportsProgramsInBangaloreRoute: typeof SchoolSportsProgramsInBangaloreRoute
+  SchoolsWithOrganicFarmingInBangaloreRoute: typeof SchoolsWithOrganicFarmingInBangaloreRoute
   SitemapRoute: typeof SitemapRoute
-  SportsRoute: typeof SportsRoute
+  StemSchoolsInBangaloreRoute: typeof StemSchoolsInBangaloreRoute
   TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   ThankYouRoute: typeof ThankYouRoute
   CampusLifeSlugRoute: typeof CampusLifeSlugRoute
@@ -378,18 +417,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/academics': {
-      id: '/academics'
-      path: '/academics'
-      fullPath: '/academics'
-      preLoaderRoute: typeof AcademicsRouteImport
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admissions': {
@@ -399,18 +431,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdmissionsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/anubhav-vidya': {
-      id: '/anubhav-vidya'
-      path: '/anubhav-vidya'
-      fullPath: '/anubhav-vidya'
-      preLoaderRoute: typeof AnubhavVidyaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/application-form': {
       id: '/application-form'
       path: '/application-form'
       fullPath: '/application-form'
       preLoaderRoute: typeof ApplicationFormRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/arts-culture-school-in-bangalore': {
+      id: '/arts-culture-school-in-bangalore'
+      path: '/arts-culture-school-in-bangalore'
+      fullPath: '/arts-culture-school-in-bangalore'
+      preLoaderRoute: typeof ArtsCultureSchoolInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/campus': {
@@ -420,13 +452,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CampusRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/campus-life': {
-      id: '/campus-life'
-      path: '/campus-life'
-      fullPath: '/campus-life'
-      preLoaderRoute: typeof CampusLifeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/careers': {
       id: '/careers'
       path: '/careers'
@@ -434,11 +459,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CareersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/competitive-exams': {
-      id: '/competitive-exams'
-      path: '/competitive-exams'
-      fullPath: '/competitive-exams'
-      preLoaderRoute: typeof CompetitiveExamsRouteImport
+    '/cbse-class-10-9-8-7-6-schools-in-bangalore': {
+      id: '/cbse-class-10-9-8-7-6-schools-in-bangalore'
+      path: '/cbse-class-10-9-8-7-6-schools-in-bangalore'
+      fullPath: '/cbse-class-10-9-8-7-6-schools-in-bangalore'
+      preLoaderRoute: typeof CbseClass109876SchoolsInBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cbse-class-11-12-schools-in-bangalore': {
+      id: '/cbse-class-11-12-schools-in-bangalore'
+      path: '/cbse-class-11-12-schools-in-bangalore'
+      fullPath: '/cbse-class-11-12-schools-in-bangalore'
+      preLoaderRoute: typeof CbseClass1112SchoolsInBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cbse-class-5-4-3-schools-in-bangalore': {
+      id: '/cbse-class-5-4-3-schools-in-bangalore'
+      path: '/cbse-class-5-4-3-schools-in-bangalore'
+      fullPath: '/cbse-class-5-4-3-schools-in-bangalore'
+      preLoaderRoute: typeof CbseClass543SchoolsInBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cbse-school-academics-in-bangalore': {
+      id: '/cbse-school-academics-in-bangalore'
+      path: '/cbse-school-academics-in-bangalore'
+      fullPath: '/cbse-school-academics-in-bangalore'
+      preLoaderRoute: typeof CbseSchoolAcademicsInBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cbse-schools-with-sports-facilities-in-bangalore': {
+      id: '/cbse-schools-with-sports-facilities-in-bangalore'
+      path: '/cbse-schools-with-sports-facilities-in-bangalore'
+      fullPath: '/cbse-schools-with-sports-facilities-in-bangalore'
+      preLoaderRoute: typeof CbseSchoolsWithSportsFacilitiesInBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/co-curricular-activities-in-schools-in-bangalore': {
+      id: '/co-curricular-activities-in-schools-in-bangalore'
+      path: '/co-curricular-activities-in-schools-in-bangalore'
+      fullPath: '/co-curricular-activities-in-schools-in-bangalore'
+      preLoaderRoute: typeof CoCurricularActivitiesInSchoolsInBangaloreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/competitive-exam-school-in-bangalore': {
+      id: '/competitive-exam-school-in-bangalore'
+      path: '/competitive-exam-school-in-bangalore'
+      fullPath: '/competitive-exam-school-in-bangalore'
+      preLoaderRoute: typeof CompetitiveExamSchoolInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -448,39 +515,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/early-years': {
-      id: '/early-years'
-      path: '/early-years'
-      fullPath: '/early-years'
-      preLoaderRoute: typeof EarlyYearsRouteImport
+    '/experiential-learning-schools-in-bangalore': {
+      id: '/experiential-learning-schools-in-bangalore'
+      path: '/experiential-learning-schools-in-bangalore'
+      fullPath: '/experiential-learning-schools-in-bangalore'
+      preLoaderRoute: typeof ExperientialLearningSchoolsInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/experiential-learning': {
-      id: '/experiential-learning'
-      path: '/experiential-learning'
-      fullPath: '/experiential-learning'
-      preLoaderRoute: typeof ExperientialLearningRouteImport
+    '/international-cbse-schools-curriculum-in-bangalore': {
+      id: '/international-cbse-schools-curriculum-in-bangalore'
+      path: '/international-cbse-schools-curriculum-in-bangalore'
+      fullPath: '/international-cbse-schools-curriculum-in-bangalore'
+      preLoaderRoute: typeof InternationalCbseSchoolsCurriculumInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/high-school': {
-      id: '/high-school'
-      path: '/high-school'
-      fullPath: '/high-school'
-      preLoaderRoute: typeof HighSchoolRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/khel-vidya': {
-      id: '/khel-vidya'
-      path: '/khel-vidya'
-      fullPath: '/khel-vidya'
-      preLoaderRoute: typeof KhelVidyaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/krishi-vidya': {
-      id: '/krishi-vidya'
-      path: '/krishi-vidya'
-      fullPath: '/krishi-vidya'
-      preLoaderRoute: typeof KrishiVidyaRouteImport
+    '/international-schools-in-bangalore': {
+      id: '/international-schools-in-bangalore'
+      path: '/international-schools-in-bangalore'
+      fullPath: '/international-schools-in-bangalore'
+      preLoaderRoute: typeof InternationalSchoolsInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mandatory-public-disclosure': {
@@ -490,11 +543,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MandatoryPublicDisclosureRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/primary': {
-      id: '/primary'
-      path: '/primary'
-      fullPath: '/primary'
-      preLoaderRoute: typeof PrimaryRouteImport
+    '/preschool-in-bangalore': {
+      id: '/preschool-in-bangalore'
+      path: '/preschool-in-bangalore'
+      fullPath: '/preschool-in-bangalore'
+      preLoaderRoute: typeof PreschoolInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy-policy': {
@@ -504,18 +557,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyPolicyRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/samskriti-vidya': {
-      id: '/samskriti-vidya'
-      path: '/samskriti-vidya'
-      fullPath: '/samskriti-vidya'
-      preLoaderRoute: typeof SamskritiVidyaRouteImport
+    '/school-sports-programs-in-bangalore': {
+      id: '/school-sports-programs-in-bangalore'
+      path: '/school-sports-programs-in-bangalore'
+      fullPath: '/school-sports-programs-in-bangalore'
+      preLoaderRoute: typeof SchoolSportsProgramsInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/senior-secondary': {
-      id: '/senior-secondary'
-      path: '/senior-secondary'
-      fullPath: '/senior-secondary'
-      preLoaderRoute: typeof SeniorSecondaryRouteImport
+    '/schools-with-organic-farming-in-bangalore': {
+      id: '/schools-with-organic-farming-in-bangalore'
+      path: '/schools-with-organic-farming-in-bangalore'
+      fullPath: '/schools-with-organic-farming-in-bangalore'
+      preLoaderRoute: typeof SchoolsWithOrganicFarmingInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap': {
@@ -525,11 +578,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sports': {
-      id: '/sports'
-      path: '/sports'
-      fullPath: '/sports'
-      preLoaderRoute: typeof SportsRouteImport
+    '/stem-schools-in-bangalore': {
+      id: '/stem-schools-in-bangalore'
+      path: '/stem-schools-in-bangalore'
+      fullPath: '/stem-schools-in-bangalore'
+      preLoaderRoute: typeof StemSchoolsInBangaloreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms-and-conditions': {
@@ -558,28 +611,36 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  AcademicsRoute: AcademicsRoute,
+  SlugRoute: SlugRoute,
   AdmissionsRoute: AdmissionsRoute,
-  AnubhavVidyaRoute: AnubhavVidyaRoute,
   ApplicationFormRoute: ApplicationFormRoute,
+  ArtsCultureSchoolInBangaloreRoute: ArtsCultureSchoolInBangaloreRoute,
   CampusRoute: CampusRoute,
-  CampusLifeRoute: CampusLifeRoute,
   CareersRoute: CareersRoute,
-  CompetitiveExamsRoute: CompetitiveExamsRoute,
+  CbseClass109876SchoolsInBangaloreRoute:
+    CbseClass109876SchoolsInBangaloreRoute,
+  CbseClass1112SchoolsInBangaloreRoute: CbseClass1112SchoolsInBangaloreRoute,
+  CbseClass543SchoolsInBangaloreRoute: CbseClass543SchoolsInBangaloreRoute,
+  CbseSchoolAcademicsInBangaloreRoute: CbseSchoolAcademicsInBangaloreRoute,
+  CbseSchoolsWithSportsFacilitiesInBangaloreRoute:
+    CbseSchoolsWithSportsFacilitiesInBangaloreRoute,
+  CoCurricularActivitiesInSchoolsInBangaloreRoute:
+    CoCurricularActivitiesInSchoolsInBangaloreRoute,
+  CompetitiveExamSchoolInBangaloreRoute: CompetitiveExamSchoolInBangaloreRoute,
   ContactRoute: ContactRoute,
-  EarlyYearsRoute: EarlyYearsRoute,
-  ExperientialLearningRoute: ExperientialLearningRoute,
-  HighSchoolRoute: HighSchoolRoute,
-  KhelVidyaRoute: KhelVidyaRoute,
-  KrishiVidyaRoute: KrishiVidyaRoute,
+  ExperientialLearningSchoolsInBangaloreRoute:
+    ExperientialLearningSchoolsInBangaloreRoute,
+  InternationalCbseSchoolsCurriculumInBangaloreRoute:
+    InternationalCbseSchoolsCurriculumInBangaloreRoute,
+  InternationalSchoolsInBangaloreRoute: InternationalSchoolsInBangaloreRoute,
   MandatoryPublicDisclosureRoute: MandatoryPublicDisclosureRoute,
-  PrimaryRoute: PrimaryRoute,
+  PreschoolInBangaloreRoute: PreschoolInBangaloreRoute,
   PrivacyPolicyRoute: PrivacyPolicyRoute,
-  SamskritiVidyaRoute: SamskritiVidyaRoute,
-  SeniorSecondaryRoute: SeniorSecondaryRoute,
+  SchoolSportsProgramsInBangaloreRoute: SchoolSportsProgramsInBangaloreRoute,
+  SchoolsWithOrganicFarmingInBangaloreRoute:
+    SchoolsWithOrganicFarmingInBangaloreRoute,
   SitemapRoute: SitemapRoute,
-  SportsRoute: SportsRoute,
+  StemSchoolsInBangaloreRoute: StemSchoolsInBangaloreRoute,
   TermsAndConditionsRoute: TermsAndConditionsRoute,
   ThankYouRoute: ThankYouRoute,
   CampusLifeSlugRoute: CampusLifeSlugRoute,

@@ -37,7 +37,7 @@ const galleries = [
 function Heading({ label, title, text }: { label: string; title: string; text?: string }) {
   return <div className="home-heading"><span className="home-kicker">{label}</span><h2>{title}</h2>{text && <p>{text}</p>}</div>;
 }
-function Action({ to, children, light = false }: { to: "/about" | "/academics" | "/admissions" | "/contact" | "/campus" | "/campus-life"; children: React.ReactNode; light?: boolean }) {
+function Action({ to, children, light = false }: { to: "/international-schools-in-bangalore" | "/cbse-school-academics-in-bangalore" | "/admissions" | "/contact" | "/campus" | "/co-curricular-activities-in-schools-in-bangalore"; children: React.ReactNode; light?: boolean }) {
   return <Button asChild variant={light ? "secondary" : "default"} className="home-action"><Link to={to}>{children}<ArrowUpRight /></Link></Button>;
 }
 
@@ -66,7 +66,7 @@ export function HomePage() {
 
     <LifeGallery />
 
-    <nav className="qk-band" aria-label="Explore HKS"><div className="container-site qk-inner"><div className="qk-tiles">{([{ t: "Admissions", to: "/admissions", Icon: Users }, { t: "Curriculum", to: "/academics", Icon: BookOpen }, { t: "Co-Curricular", to: "/campus-life", Icon: Compass }, { t: "Sports & Fitness", to: "/sports", Icon: Trophy }] as const).map(({ t, to, Icon }, i) => <Link key={t} to={to} className="qk-tile" data-motion-step={i}><span className="qk-icon"><Icon aria-hidden="true" strokeWidth={1.5} /></span><span className="qk-title">{t}</span></Link>)}</div><div className="qk-actions"><Button asChild className="qk-cta"><a href="/hks-prospectus.pdf" download>Download our prospectus <ArrowRight aria-hidden="true" /></a></Button><Button asChild className="qk-cta"><Link to="/admissions">Apply for admission <ArrowRight aria-hidden="true" /></Link></Button></div></div></nav>
+    <nav className="qk-band" aria-label="Explore HKS"><div className="container-site qk-inner"><div className="qk-tiles">{([{ t: "Admissions", to: "/admissions", Icon: Users }, { t: "Curriculum", to: "/cbse-school-academics-in-bangalore", Icon: BookOpen }, { t: "Co-Curricular", to: "/co-curricular-activities-in-schools-in-bangalore", Icon: Compass }, { t: "Sports & Fitness", to: "/cbse-schools-with-sports-facilities-in-bangalore", Icon: Trophy }] as const).map(({ t, to, Icon }, i) => <Link key={t} to={to} className="qk-tile" data-motion-step={i}><span className="qk-icon"><Icon aria-hidden="true" strokeWidth={1.5} /></span><span className="qk-title">{t}</span></Link>)}</div><div className="qk-actions"><Button asChild className="qk-cta"><a href="/hks-prospectus.pdf" download>Download our prospectus <ArrowRight aria-hidden="true" /></a></Button><Button asChild className="qk-cta"><Link to="/admissions">Apply for admission <ArrowRight aria-hidden="true" /></Link></Button></div></div></nav>
 
     <StudentsSpeak />
     <VideoStack />
